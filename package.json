@@ -1,11 +1,11 @@
 {
   "name": "sarembok",
   "version": "3.0.2",
-  "description": "SarembokVE (Sarembok) — AI-native execution runtime, distributed compute mesh, deterministic agent orchestration, and OpenAPI contract governance.",
+  "description": "SarembokVE (Sarembok) \u2014 AI-native execution runtime, distributed compute mesh, deterministic agent orchestration, and OpenAPI contract governance.",
   "type": "module",
-  "main": "bin/sarembok-cli.js",
+  "main": "SDK/index.js",
   "exports": {
-    ".": "./bin/sarembok-cli.js",
+    ".": "./SDK/index.js",
     "./openshell": "./Runtime/openshell/index.js",
     "./fabric": "./fabric/index.js",
     "./contract": "./Tools/contract/index.js",
@@ -63,7 +63,7 @@
     "reverse-engineering"
   ],
   "author": "Tim Hall (@jetsontech)",
-  "license": "BSL-1.1",
+  "license": "BUSL-1.1",
   "devDependencies": {
     "playwright": "^1.64.1"
   },

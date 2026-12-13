@@ -284,7 +284,7 @@ switch (command) {
       let pathPrefix = process.cwd();
       let ttl = 3600;
       let agentId = 'worker';
-      let secret = process.env.SAREMBOK_CAPABILITY_SECRET || 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01';
+      let secret = process.env.SAREMBOK_CAPABILITY_SECRET;
 
       for (let i = 2; i < args.length; i++) {
         if (args[i] === '--scope' && i + 1 < args.length) {
@@ -305,6 +305,7 @@ switch (command) {
         }
       }
 
+      if (!secret?.trim()) throw new Error("Configure SAREMBOK_CAPABILITY_SECRET before issuing cross-process tokens.");
       const factory = new CapabilityTokenFactory(secret);
       const token = factory.mintToken({
         agentId,

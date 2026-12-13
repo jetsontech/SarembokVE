@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   publish-npm:
+    if: github.repository == 'jetsontech/SarembokVE' && !github.event.release.prerelease
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -33,7 +34,9 @@ jobs:
 
       - name: Install dependencies & run fast tests
         run: |
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); if (!(a>11 || a===11 && (b>5 || b===5 && c>=1))) process.exit(1)" "$(npm --version)"
           npm ci
+          node scripts/check-release.mjs --tag
           npm run test:fast
 
       - name: Publish to npm with OIDC Provenance

@@ -21,6 +21,7 @@
  * - Constant-time timingSafeEqual verification
  */
 
+import { defaultSigningSecret } from './signing_secret.js';
 import crypto from 'node:crypto';
 import path from 'node:path';
 
@@ -38,7 +39,7 @@ export class CapabilityTokenFactory {
   /**
    * @param {string} signingSecret - Sovereign secret key used to sign capability tokens
    */
-  constructor(signingSecret = 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01') {
+  constructor(signingSecret = defaultSigningSecret()) {
     this.signingSecret = signingSecret;
   }
 
@@ -213,7 +214,7 @@ export class CapabilityTokenFactory {
   /**
    * Static convenience verifier
    */
-  static verify(token, context = {}, secret = 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01') {
+  static verify(token, context = {}, secret = defaultSigningSecret()) {
     const factory = new CapabilityTokenFactory(secret);
     return factory.verify(token, context);
   }

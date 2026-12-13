@@ -346,6 +346,8 @@ test('Raft HTTP RPC Network Transport: Multi-Node Localhost Peer Replication & M
 });
 
 test('OpenShell Macaroon CLI Enforcement: Token Mint & Execution Verification / Rejection', async () => {
+  const { randomBytes } = await import('node:crypto');
+  const env = {...process.env, SAREMBOK_CAPABILITY_SECRET: randomBytes(32).toString('hex')};
   const rootDir = path.resolve(__dirname, '..');
   const cliPath = path.join(rootDir, 'bin', 'sarembok-cli.js');
 
@@ -354,7 +356,7 @@ test('OpenShell Macaroon CLI Enforcement: Token Mint & Execution Verification / 
   // 1. Mint valid capability token via CLI
   const mintOutput = execSync(`node "${cliPath}" token mint --scope execute --ttl 60`, {
     encoding: 'utf8',
-    cwd: rootDir
+    env, cwd: rootDir
   });
 
   const cleanMint = stripAnsi(mintOutput);
@@ -366,7 +368,7 @@ test('OpenShell Macaroon CLI Enforcement: Token Mint & Execution Verification / 
   // 2. Execute command with valid token -> Must succeed
   const runOutput = execSync(`node "${cliPath}" openshell run "echo macaroon_verified_success" --token "${validTokenB64}"`, {
     encoding: 'utf8',
-    cwd: rootDir
+    env, cwd: rootDir
   });
   assert.ok(runOutput.includes('macaroon_verified_success'), 'Command must execute when token is valid');
 
@@ -375,7 +377,7 @@ test('OpenShell Macaroon CLI Enforcement: Token Mint & Execution Verification / 
     () => {
       execSync(`node "${cliPath}" openshell run "echo should_fail" --token "tampered_invalid_token_xyz"`, {
         encoding: 'utf8',
-        cwd: rootDir,
+        env, cwd: rootDir,
         stdio: 'pipe'
       });
     },
@@ -387,7 +389,7 @@ test('OpenShell Macaroon CLI Enforcement: Token Mint & Execution Verification / 
   // 4. Expired token -> Must reject with exit code 1
   const expiredOutput = execSync(`node "${cliPath}" token mint --scope execute --ttl -10`, {
     encoding: 'utf8',
-    cwd: rootDir
+    env, cwd: rootDir
   });
   const cleanExpired = stripAnsi(expiredOutput);
   const expiredB64Match = cleanExpired.match(/Base64 Encoded Token:\s*\n+([A-Za-z0-9+/=]+)/);
@@ -398,7 +400,7 @@ test('OpenShell Macaroon CLI Enforcement: Token Mint & Execution Verification / 
     () => {
       execSync(`node "${cliPath}" openshell run "echo should_fail_expired" --token "${expiredTokenB64}"`, {
         encoding: 'utf8',
-        cwd: rootDir,
+        env, cwd: rootDir,
         stdio: 'pipe'
       });
     },

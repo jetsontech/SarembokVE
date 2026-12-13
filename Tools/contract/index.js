@@ -14,4 +14,4 @@
 
 export { fingerprint, diff } from '../../bin/contract-diff.js';
 export { generateHtmlAuditReport } from '../AuditReportGenerator.js';
-export { generateVisualMatrixSvg, generateDefaultVisualMatrix } from '../Visualizer.js';
+export { generateDefaultVisualMatrix as generateVisualMatrixSvg, generateDefaultVisualMatrix } from '../Visualizer.js';

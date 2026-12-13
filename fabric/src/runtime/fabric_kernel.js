@@ -20,6 +20,7 @@
  * - Defensive guardrails: Token budget hard-cap, structural isolation & Shannon entropy traps
  */
 
+import { defaultSigningSecret } from '../guardrails/signing_secret.js';
 import { WalStore } from '../memory/wal_store.js';
 import { DistributedStateMesh } from '../memory/distributed_state_mesh.js';
 import { StateMachineProjector } from '../memory/state_machine.js';
@@ -52,7 +53,7 @@ export class FabricKernel {
   constructor(options = {}) {
     this.dbPath = options.dbPath || ':memory:';
     this.auditSecret = options.auditSecret || 'SOVEREIGN_AUDIT_SECRET_DIRECTIVE_01';
-    this.signingSecret = options.signingSecret || 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01';
+    this.signingSecret = options.signingSecret || defaultSigningSecret();
     this.containmentProfile = options.containmentProfile || 'enterprise';
 
     // 1. Core Memory Substrate & Distributed State Mesh (Pillar 1)

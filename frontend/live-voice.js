@@ -44,6 +44,7 @@
     var nativeHistory = [];
     var nativeReconnectTimer = null;
     var nativeStartPromise = null;
+    var currentCapture = null;
     var nativeConnectionGeneration = 0;
     var nativeDiscardAudioUntil = 0;
     var nativeBargeInConsecutive = 0;
@@ -194,6 +195,10 @@
     }
 
     function setNativeLiveStatus(state, hint) {
+        if (/^LISTENING/.test(state) && !nativeLiveMediaStream) {
+            state = "MICROPHONE UNAVAILABLE";
+            hint = "Check microphone access in site settings. Stop and restart voice to retry.";
+        }
         try {
             if (typeof setLiveConvUI === "function") setLiveConvUI(state, hint);
         } catch (_) {}
@@ -1200,20 +1205,15 @@
                 latencyHint: "interactive"
             });
         }
-        if (nativeOutputContext.state !== "running") {
-            await nativeOutputContext.resume();
-        }
+        // Both audio devices must be unlocked in the original tap.
+        if (!nativeInputContext) nativeInputContext = new AudioContext({latencyHint:"interactive"});
+        await Promise.all([nativeOutputContext, nativeInputContext].map(function (ctx) {
+            return ctx.state === "running" ? undefined : ctx.resume();
+        }));
+    }
 
+    async function prepareInputWorklet() {
         if (nativeLiveMediaStream) {
-            if (!nativeInputContext) {
-                nativeInputContext = new AudioContext({
-                    latencyHint: "interactive"
-                });
-            }
-            if (nativeInputContext.state !== "running") {
-                await nativeInputContext.resume();
-            }
-
             if (!nativeWorkletUrl) {
                 var blob = new Blob(
                     [makeInputWorkletSource()],
@@ -1337,6 +1337,8 @@
         // Gemini socket. Any other Sarembok page will be forced to stop.
         claimLiveAuthority();
 
+        var attempt = currentCapture = {cancelled:false};
+        var cancelled = new Promise(function (resolve) { attempt.cancel = resolve; });
         nativeStartPromise = (async function () {
             nativeLiveMode = mode === "agentic" ? "agentic" : "conversational";
             nativeLiveStopping = false;
@@ -1379,19 +1381,34 @@
                         },
                         video: false
                     }).catch(function (micErr) {
+                        if (attempt.cancelled || currentCapture !== attempt) return null;
                         console.warn("[LiveVoice] Microphone capture unavailable, operating in Text & Spoken Audio mode:", micErr);
                         return null;
                     })
                     : Promise.resolve(null);
 
-                var tokenPromise = fetchLiveToken(nativeLiveMode);
-
-                // Unlock/initialize the browser audio pipeline while this call still
-                // originates from the user's gesture. Do not wait for the token
-                // network round-trip before starting the audio contexts.
-                nativeLiveMediaStream = await mediaPromise;
-                await ensureAudioContexts();
-                nativeLiveConfig = await tokenPromise;
+                var capture = mediaPromise.then(function (stream) {
+                    if (!nativeLiveActive || nativeLiveStopping || attempt.cancelled || currentCapture !== attempt) {
+                        if (stream) stream.getTracks().forEach(t => t.stop());
+                        return;
+                    }
+                    nativeLiveMediaStream = stream;
+                    if (stream) stream.getAudioTracks().forEach(function (track) {
+                        track.addEventListener("ended", function () {
+                            if (nativeLiveMediaStream !== stream) return;
+                            void stopNativeLive().then(function () {
+                                setNativeLiveStatus("MIC DISCONNECTED", "Reconnect the microphone and tap to retry.");
+                            });
+                        }, {once:true});
+                    });
+                });
+                var results = await Promise.race([cancelled,
+                    Promise.all([fetchLiveToken(nativeLiveMode), ensureAudioContexts(), capture])
+                ]);
+                if (attempt.cancelled || !nativeLiveActive) return;
+                await prepareInputWorklet();
+                if (attempt.cancelled || !nativeLiveActive) return;
+                nativeLiveConfig = results[0];
 
                 if (nativeOutputContext) nativeOutputContext.resume().catch(function () {});
                 if (nativeInputContext) nativeInputContext.resume().catch(function () {});
@@ -1542,6 +1559,8 @@
                     "Native audio session negotiating…"
                 );
             } catch (err) {
+                if (attempt.cancelled) return;
+                attempt.cancelled = true;
                 nativeLiveActive = false;
                 window.nativeLiveActive = false;
                 window.liveConversationActive = false;
@@ -1636,6 +1655,7 @@
     }
 
     async function stopNativeLive() {
+        if (currentCapture) { currentCapture.cancelled = true; currentCapture.cancel(); }
         nativeLiveStopping = true;
         releaseLiveAuthority();
         nativeLiveActive = false;

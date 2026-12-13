@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.0.2] - Unreleased
+
+- Expose the SDK on package import without starting the CLI. Both executable names remain unchanged. Repair SDK tool calls and contract SVG exports.
+- Separate GitHub Packages from trusted npm publication. Check release identity and distribution contents.
+- Install composite action dependencies and propagate profile errors.
+- Align crawler files, improve mobile controls and handle cancelled microphone requests.
+- Public CLI and action only. Enterprise deployment requires separate qualification.
+
+## [3.0.1] - Historical tag
+
+- The npm registry lists 3.0.1. No separate GitHub Release was found.
+- Registry gitHead b27795d differs from tag f70d0d2. Verify artifact lineage before attributing changes.
+
 ## [3.0.0] - 2026-10-27
 
 ### Added

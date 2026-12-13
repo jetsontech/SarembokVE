@@ -1,5 +1,5 @@
 # Public product and policy pages are discoverable.
-# Administrative, session, and runtime endpoints should not be indexed.
+# Administrative, session and runtime endpoints should not be indexed.
 User-agent: *
 Allow: /
 Disallow: /api/
