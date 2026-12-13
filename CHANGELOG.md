@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [3.0.2] - Unreleased
+## [3.0.2] - 2026-12-13
 
 - Expose the SDK on package import without starting the CLI. Both executable names remain unchanged. Repair SDK tool calls and contract SVG exports.
 - Separate GitHub Packages from trusted npm publication. Check release identity and distribution contents.
