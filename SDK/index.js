@@ -17,7 +17,8 @@
  * - WebSocket JSON-RPC 2.0 communication for platform RPC facets
  */
 
-import { McpServer } from '../fabric/src/protocols/mcp_server.js';
+import { defaultSigningSecret } from '../fabric/src/guardrails/signing_secret.js';
+import { SarembokMcpServer as McpServer } from '../fabric/src/protocols/mcp_server.js';
 import { CapabilityTokenFactory, CapabilityType } from '../fabric/src/guardrails/capability_token.js';
 
 export { CapabilityTokenFactory, CapabilityType };
@@ -33,7 +34,7 @@ export class SarembokClient {
     this.host = options.host || '127.0.0.1';
     this.port = options.port || 9000;
     this.url = `ws://${this.host}:${this.port}`;
-    this.signingSecret = options.signingSecret || process.env.SAREMBOK_CAPABILITY_SECRET || 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01';
+    this.signingSecret = options.signingSecret || defaultSigningSecret();
     this.tokenFactory = new CapabilityTokenFactory(this.signingSecret);
     this.mcpServer = new McpServer();
     this.ws = null;
@@ -50,7 +51,9 @@ export class SarembokClient {
    * @returns {Promise<any>}
    */
   async invokeMcpTool(name, args = {}) {
-    return await this.mcpServer.handleCallTool(name, args);
+    const reply = await this.mcpServer.handleJsonRpc({jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name, arguments: args}});
+    if (reply.error) throw new Error(reply.error.message);
+    return reply.result;
   }
 
   /**
