@@ -254,14 +254,10 @@ async function handleAudit(args) {
 }
 
 async function handleHealth() {
-    try {
-        const data = await fetchJson(`${SAREMBOK_HOST}/session`);
-        console.log(`\x1b[32m✔ Sarembok Cluster Online: ${SAREMBOK_HOST}\x1b[0m`);
-        console.log(`\x1b[36m  Available Scopes:\x1b[0m ${(data.scope || []).length} methods enabled`);
-    } catch (err) {
-        console.error(`\x1b[31m✖ Cluster unreachable: ${err.message}\x1b[0m`);
-        process.exit(1);
-    }
+    const { session } = await import('../Runtime/Diagnostics.js');
+    const result = await session(SAREMBOK_HOST);
+    console.log(JSON.stringify(result));
+    if (!result.ok) process.exitCode = 1;
 }
 
 function handleWorker() {
@@ -296,7 +292,7 @@ async function main() {
   sarembok audit <url> [--baseline <file>] [--update-baseline] [--no-fail]
                              (Diffs the live contract against a committed baseline;
                               exit 1 on breaking changes. First run creates the baseline.)
-  sarembok health            (Checks cluster latency & session broker)
+  sarembok health            (Checks session broker only)
   sarembok worker            (Prints sovereign GPU worker launcher)
             `);
             break;
