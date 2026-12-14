@@ -21,3 +21,27 @@ jobs:
         run: |
           node bin/sarembok.js help
           node bin/sarembok-cli.js --help
+
+  windows-package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install and exercise packed Windows launchers outside the checkout
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $prefix = Join-Path $env:RUNNER_TEMP 'cli-prefix'
+          $archive = npm.cmd pack --silent
+          npm.cmd install --global --prefix $prefix (Resolve-Path $archive).Path
+          Set-Location $env:RUNNER_TEMP
+          $env:Path = "$prefix;$env:Path"
+          sarembok.cmd --help
+          sarembok-legacy.cmd --help
+          $doctor = sarembok.cmd doctor --json | ConvertFrom-Json
+          $mcp = sarembok.cmd mcp info | ConvertFrom-Json
+          if (!$doctor.version -or $doctor.version -ne $mcp.serverInfo.version) { throw 'Version mismatch' }

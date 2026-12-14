@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.0.3] - Unreleased
+
+- Add doctor, structured session checks and opt-in Gemini metadata checks. Health now emits JSON and reports advertised methods only.
+- Read registry and cluster observations from an explicitly configured local runtime. Missing and stale snapshots never report healthy.
+- Preserve cached payloads on upgrade. Reset counters that included writes. Savings estimates apply to retained rows only.
+- Isolate evaluation cache and router fixtures. Report fallback attempt timing and use configurable Flash Lite defaults.
+- Use the packaged SQLite driver in the fabric store and read the MCP version from the distribution.
+
 ## [3.0.2] - 2026-12-13
 
 - Expose the SDK on package import without starting the CLI. Both executable names remain unchanged. Repair SDK tool calls and contract SVG exports.

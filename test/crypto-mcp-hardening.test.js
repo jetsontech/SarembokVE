@@ -194,7 +194,7 @@ test('MCP JSON-RPC 2.0 Server: initialize, tools/list, tools/call & notification
   assert.equal(initResp.id, 101);
   assert.equal(initResp.result.protocolVersion, '2024-11-05');
   assert.equal(initResp.result.serverInfo.name, 'sarembok-ve-mcp');
-  assert.equal(initResp.result.serverInfo.version, '3.0.0');
+  assert.equal(initResp.result.serverInfo.version, JSON.parse((await import('node:fs')).readFileSync(new URL('../package.json', import.meta.url))).version);
 
   // 2. notifications/initialized (notification -> no response)
   const notifResp = await mcp.handleJsonRpc({

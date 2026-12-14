@@ -41,7 +41,7 @@ test('SemanticCache caches prompt results and calculates savings', () => {
 
   const stats = cache.getStats();
   assert.strictEqual(stats.total_cached_entries, 1);
-  assert.strictEqual(stats.total_tokens_saved, 1000);
+  assert.strictEqual(stats.total_tokens_saved, 500);
 
   cache.close();
   if (fs.existsSync(testDb)) fs.unlinkSync(testDb);
@@ -56,15 +56,16 @@ test('ModelFallbackRouter degrades gracefully across tiers', async () => {
   let callCount = 0;
   const result = await router.executeWithFallback(async (model) => {
     callCount++;
-    if (model === 'gemini-3.1-flash') {
+    if (model === router.primaryModel) {
       throw new Error('429 Rate limit exceeded');
     }
     return { data: `Response from ${model}` };
   });
 
   assert.strictEqual(result.tier, 'SECONDARY');
-  assert.strictEqual(result.modelUsed, 'gemini-2.5-flash');
+  assert.strictEqual(result.modelUsed, router.secondaryModel);
   assert.strictEqual(callCount, 2);
+  assert.deepEqual(result.attempts.map(a => a.ok), [false,true]);
 
   router.close();
   if (fs.existsSync(testDb)) fs.unlinkSync(testDb);

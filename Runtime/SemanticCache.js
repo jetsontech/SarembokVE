@@ -25,6 +25,13 @@ export class SemanticCache {
     this.ttlSeconds = options.ttlSeconds || 86400; // 24 hours default
     this.db = new sqlite3(this.dbPath, { fileMustExist: false });
     this.initCache();
+    // Old writes counted as hits. Keep the payload and isolate unverifiable totals.
+    this.db.transaction(() => {
+      if (!this.db.pragma('table_info(semantic_cache)').some(c => c.name === 'saved_on_reads')) {
+        this.db.exec('ALTER TABLE semantic_cache ADD COLUMN saved_on_reads INTEGER NOT NULL DEFAULT 0');
+        this.db.exec('UPDATE semantic_cache SET tokens_saved=0, hit_count=0');
+      }
+    }).immediate();
   }
 
   initCache() {
@@ -63,29 +70,24 @@ export class SemanticCache {
    */
   get(promptOrTask) {
     const key = this.computeSignature(promptOrTask);
+    const now = Date.now();
     const row = this.db.prepare(`
-      SELECT * FROM semantic_cache WHERE cache_key = ?
-    `).get(key);
+      UPDATE semantic_cache SET hit_count=hit_count+1,
+        saved_on_reads=saved_on_reads+tokens_saved, last_accessed=CURRENT_TIMESTAMP
+      WHERE cache_key=? AND expires_at>?
+      RETURNING *
+    `).get(key, now);
 
-    if (!row) return null;
-
-    if (Date.now() > row.expires_at) {
-      this.db.prepare('DELETE FROM semantic_cache WHERE cache_key = ?').run(key);
+    if (!row) {
+      this.db.prepare('DELETE FROM semantic_cache WHERE cache_key=? AND expires_at<=?').run(key, now);
       return null;
     }
-
-    // Increment hit counter and update access timestamp
-    this.db.prepare(`
-      UPDATE semantic_cache 
-      SET hit_count = hit_count + 1, last_accessed = CURRENT_TIMESTAMP 
-      WHERE cache_key = ?
-    `).run(key);
 
     try {
       return {
         cached: true,
         key: row.cache_key,
-        hitCount: row.hit_count + 1,
+        hitCount: row.hit_count,
         tokensSaved: row.tokens_saved,
         data: JSON.parse(row.cached_response)
       };
@@ -93,7 +95,7 @@ export class SemanticCache {
       return {
         cached: true,
         key: row.cache_key,
-        hitCount: row.hit_count + 1,
+        hitCount: row.hit_count,
         tokensSaved: row.tokens_saved,
         data: row.cached_response
       };
@@ -109,16 +111,17 @@ export class SemanticCache {
   set(promptOrTask, response, tokensSaved = 250) {
     const key = this.computeSignature(promptOrTask);
     const signature = typeof promptOrTask === 'string' ? promptOrTask.slice(0, 200) : 'structured_task';
+    if (!Number.isSafeInteger(tokensSaved) || tokensSaved < 0) throw new RangeError("Invalid token estimate");
     const payload = typeof response === 'string' ? response : JSON.stringify(response);
     const expiresAt = Date.now() + (this.ttlSeconds * 1000);
 
     this.db.prepare(`
       INSERT INTO semantic_cache (
         cache_key, prompt_signature, cached_response, tokens_saved, hit_count, expires_at
-      ) VALUES (?, ?, ?, ?, 1, ?)
+      ) VALUES (?, ?, ?, ?, 0, ?)
       ON CONFLICT(cache_key) DO UPDATE SET
         cached_response = excluded.cached_response,
-        tokens_saved = semantic_cache.tokens_saved + excluded.tokens_saved,
+        tokens_saved = excluded.tokens_saved,
         last_accessed = CURRENT_TIMESTAMP,
         expires_at = excluded.expires_at
     `).run(key, signature, payload, tokensSaved, expiresAt);
@@ -129,23 +132,25 @@ export class SemanticCache {
   /**
    * Returns cache metrics (hits, total tokens saved, estimated cost reduction)
    */
-  getStats() {
+  getStats(usdPerThousand = 0.003) {
+    if (!Number.isFinite(usdPerThousand) || usdPerThousand < 0) throw new RangeError("Invalid rate");
     const summary = this.db.prepare(`
       SELECT 
         COUNT(*) as total_entries,
         SUM(hit_count) as total_hits,
-        SUM(tokens_saved * hit_count) as total_tokens_saved
+        SUM(saved_on_reads) as total_tokens_saved
       FROM semantic_cache
     `).get();
 
     const tokens = summary.total_tokens_saved || 0;
     // Estimated at $0.003 per 1K tokens for frontier models
-    const estimatedCostSavingsUsd = ((tokens / 1000) * 0.003).toFixed(4);
+    const estimatedCostSavingsUsd = ((tokens / 1000) * usdPerThousand).toFixed(4);
 
     return {
       total_cached_entries: summary.total_entries || 0,
       total_cache_hits: summary.total_hits || 0,
       total_tokens_saved: tokens,
+      usd_per_thousand: usdPerThousand,
       estimated_savings_usd: `$${estimatedCostSavingsUsd}`
     };
   }

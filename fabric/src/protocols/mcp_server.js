@@ -11,7 +11,7 @@
 /**
  * SarembokVE Model Context Protocol (MCP) Standard Server
  * Spec-Compliant MCP JSON-RPC 2.0 Server over stdio and programmatic dispatch
- * Protocol Version: 2024-11-05 | Server: sarembok-ve-mcp v3.0.0
+ * Protocol Version: 2024-11-05 | Server: sarembok-ve-mcp
  * 
  * Exposes Sarembok's sovereign capabilities (OpenShell verification, contract spec,
  * entropy evaluation, WAL Merkle verification, memory query, state reconstitution,
@@ -19,6 +19,8 @@
  */
 
 import { EventEmitter } from 'node:events';
+import { createRequire } from 'node:module';
+const packageVersion = createRequire(import.meta.url)('../../../package.json').version;
 import readline from 'node:readline';
 import { OpenShellSandbox } from '../../../Runtime/OpenShellSandbox.js';
 import { SchemaRegistry } from '../registry/schema_registry.js';
@@ -32,13 +34,13 @@ export class SarembokMcpServer extends EventEmitter {
    * @param {Object} options
    * @param {import('../runtime/fabric_kernel.js').FabricKernel} [options.kernel]
    * @param {string} [options.serverName='sarembok-ve-mcp']
-   * @param {string} [options.version='3.0.0']
+   * @param {string} [options.version]
    */
   constructor(options = {}) {
     super();
     this.kernel = options.kernel || null;
     this.serverName = options.serverName || 'sarembok-ve-mcp';
-    this.version = options.version || '3.0.0';
+    this.version = options.version || packageVersion;
 
     this.tools = new Map();
     this.resources = new Map();
@@ -361,7 +363,7 @@ export class SarembokMcpServer extends EventEmitter {
               },
               serverInfo: {
                 name: 'sarembok-ve-mcp',
-                version: '3.0.0'
+                version: this.version
               }
             }
           };
