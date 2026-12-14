@@ -22,6 +22,7 @@
 
 import { defaultSigningSecret } from '../guardrails/signing_secret.js';
 import { WalStore } from '../memory/wal_store.js';
+import { attachDiagnostics } from '../../../Runtime/Diagnostics.js';
 import { DistributedStateMesh } from '../memory/distributed_state_mesh.js';
 import { StateMachineProjector } from '../memory/state_machine.js';
 import { EntropyEvaluator } from '../guardrails/entropy_evaluator.js';
@@ -110,6 +111,7 @@ export class FabricKernel {
     // 7. Centralized API Schema Registry & eBPF Telemetry (Pillar 4)
     this.schemaRegistry = new SchemaRegistry();
     this.ebpfTracer = new EbpfTrafficTracer({ registry: this.schemaRegistry });
+    if (options.diagnosticsPath) this.stopDiagnostics = attachDiagnostics(this, options.diagnosticsPath);
   }
 
   /**
@@ -289,6 +291,8 @@ export class FabricKernel {
    * Close kernel, storage, and mesh
    */
   close() {
+    this.stopDiagnostics?.();
+    this.stopDiagnostics = null;
     if (this.mesh) {
       this.mesh.close();
     } else if (this.walStore) {
