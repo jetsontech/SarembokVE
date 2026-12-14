@@ -510,7 +510,7 @@
                         <div class="timeline-step">
                             <div class="timeline-dot done"></div>
                             <div class="step-title">2. Headless Audit Query</div>
-                            <div class="step-desc">Runner curls <code>https://sarembok.com/api/spec</code> against staging URL.</div>
+                            <div class="step-desc">Runner curls <code>https://sarembok.com/api/spec</code> against an authorized public URL.</div>
                         </div>
                         <div class="timeline-step">
                             <div class="timeline-dot done"></div>
@@ -525,7 +525,7 @@
                     </div>
                     <div class="project-actions">
                         <a href="/docs#cicd-integration" class="btn-action">📖 View CI/CD Docs</a>
-                        <button class="btn-action" onclick="navigator.clipboard.writeText('curl -sf https://sarembok.com/api/spec?target=https://api.internal | jq .verified')">📋 Copy CI Check Command</button>
+                        <button class="btn-action" onclick="navigator.clipboard.writeText('curl -sf https://sarembok.com/api/spec?target=https://example.com/ | jq .verified')">📋 Copy CI Check Command</button>
                     </div>
                 </div>
                 <div class="trace-screen">
