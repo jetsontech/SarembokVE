@@ -28,28 +28,32 @@ SarembokVE is built with a **3-Tier Progressive Adoption Architecture**—rangin
 
 ---
 
-## Quickstart in 10 Seconds
+## Reproducible contract checks from this checkout
 
-Add SarembokVE to any React/Next.js/Node repository:
+Fingerprint format 2 requires a reviewed baseline refresh. Keep the original baseline for comparison. Local references, parameter types, required parameters and enum changes are checked conservatively. Composed schemas, route equivalence and complete request body compatibility are outside this check.
+
+Use Node 24 and run `npm ci`. Use only a public URL you are authorized to inspect. Never include secrets in the path. Authenticated extraction is disabled. Initialize once locally, review the observed operations, then commit the baseline.
+
+```sh
+node bin/sarembok.js audit https://example.org --update-baseline
+```
+
+In this repository, replace the example URL in both steps with the same approved target. Missing or invalid baselines and extraction errors exit 2. Breaking findings exit 1 by default. Coverage depends on observed traffic. Review the license before production use.
 
 ```yaml
-name: SarembokVE Security & Contract Gate
+name: Observed contract check
 on: [push, pull_request]
-
 jobs:
-  sarembok-check:
+  compare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: jetsontech/SarembokVE@v1
+      - uses: actions/setup-node@v4
         with:
-          profile: strict
-          audit-report: true
+          node-version: '24'
+      - run: npm ci
+      - run: node bin/sarembok.js audit https://example.org
 ```
-
----
-
-## Live Interactive Simulation & Video Tour
 
 Watch the full automated walkthrough of all 16 commands in action with real-time zero-trust policy checks, Macaroon token minting, and SQLite-WAL state machines:
 
@@ -107,7 +111,7 @@ Test coverage includes:
 - **Shannon Entropy Evaluator & Voice Fabric**: 4 tests verifying loop defense and vector rollback SVG generation.
 - **NVIDIA OpenShell Supervisor & HITL**: 4 tests verifying deny-patterns, profile switching, and credential masking.
 - **Distributed Fabric & Memory Subsystem**: Raft leader election, WAL replay, capability tokens, and state machine projection.
-- **Cognitive Router & Visualizer**: Multi-provider circuit breakers, semantic caching, and tamper-proof HTML audit reports.
+- **Cognitive Router & Visualizer**: Multi-provider circuit breakers, semantic caching, and HTML audit reports.
 
 ---
 

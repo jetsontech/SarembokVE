@@ -17,24 +17,29 @@
 
 import fs from 'fs';
 import path from 'path';
-import { generateDefaultVisualMatrix } from './Visualizer.js';
+
 
 export function generateHtmlAuditReport({
   targetUrl,
   breaking = [],
   additive = [],
-  entropy = 0.14,
   timestamp = new Date().toISOString()
 }) {
   const driftDetected = breaking.length > 0;
   const statusColor = driftDetected ? '#f43f5e' : '#10b981';
-  const statusText = driftDetected ? 'CRITICAL CONTRACT DRIFT DETECTED' : 'CONTRACT COMPLIANT (0 BREAKING CHANGES)';
+  const statusText = driftDetected ? 'CRITICAL CONTRACT DRIFT DETECTED' : 'NO BREAKING CHANGES OBSERVED';
   
-  const embeddedSvg = generateDefaultVisualMatrix({
-    driftDetected,
-    entropy,
-    timestamp
-  });
+  const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  targetUrl = escape(targetUrl);
+  timestamp = escape(timestamp);
+  const total = breaking.length + additive.length;
+  const label = `Breaking findings: ${breaking.length} · Additions: ${additive.length}`;
+  const summary = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" viewBox="0 0 420 54">
+    <text x="0" y="18" fill="currentColor" font-size="14">${label}</text>
+    <rect y="30" width="420" height="10" fill="#334155"/>
+    <rect y="30" width="${420 * breaking.length / (total || 1)}" height="10" fill="#f43f5e"/>
+    <rect y="30" x="${420 * breaking.length / (total || 1)}" width="${420 * additive.length / (total || 1)}" height="10" fill="#10b981"/>
+  </svg>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -131,7 +136,7 @@ export function generateHtmlAuditReport({
     </header>
 
     <div class="visualizer-container">
-      ${embeddedSvg}
+      ${summary}
     </div>
 
     <div class="grid">
@@ -139,7 +144,7 @@ export function generateHtmlAuditReport({
         <h2 style="color:var(--danger);">&#10006; Breaking Mutations (${breaking.length})</h2>
         ${breaking.length === 0 ? '<p style="color:var(--text-muted); font-size:0.9rem;">No breaking contract drift detected. Baseline integrity intact.</p>' : ''}
         <ul>
-          ${breaking.map(b => `<li class="breaking-item">&#8211; ${b}</li>`).join('')}
+          ${breaking.map(b => `<li class="breaking-item">&#8211; ${escape(b)}</li>`).join('')}
         </ul>
       </div>
 
@@ -147,7 +152,7 @@ export function generateHtmlAuditReport({
         <h2 style="color:var(--success);">&#10004; Additive Endpoints & Fields (${additive.length})</h2>
         ${additive.length === 0 ? '<p style="color:var(--text-muted); font-size:0.9rem;">No new additive endpoints detected.</p>' : ''}
         <ul>
-          ${additive.map(a => `<li class="additive-item">+ ${a}</li>`).join('')}
+          ${additive.map(a => `<li class="additive-item">+ ${escape(a)}</li>`).join('')}
         </ul>
       </div>
     </div>
