@@ -147,7 +147,7 @@ if (!command || args.includes('--help') || args.includes('-h')) {
 
 function runProcess(cmd, procArgs, options = {}) {
   const child = spawn(cmd, procArgs, {
-    cwd: ROOT_DIR,
+    cwd: options.cwd ?? ROOT_DIR,
     stdio: 'inherit',
     env: { ...process.env, ...options.env },
     shell: false
@@ -452,7 +452,7 @@ switch (command) {
       process.exit(1);
     }
     const forwardArgs = args.slice(1);
-    runProcess('node', [path.join(ROOT_DIR, 'bin', 'sarembok.js'), 'spec', ...forwardArgs]);
+    runProcess('node', [path.join(ROOT_DIR, 'bin', 'sarembok.js'), 'spec', ...forwardArgs], { cwd: process.cwd() });
     break;
   }
 
@@ -464,7 +464,7 @@ switch (command) {
       const exporter = new AuditExporter();
       const res = exporter.writeToFile(out, format);
       exporter.close();
-      console.log(`\x1b[32m✔ Audit trail exported successfully:\x1b[0m ${res.path} (${res.records} tamper-proof records)`);
+      console.log(`\x1b[32m✔ Audit trail exported successfully:\x1b[0m ${res.path} (${res.records} records)`);
       break;
     }
 
@@ -474,7 +474,7 @@ switch (command) {
       process.exit(1);
     }
     const forwardArgs = args.slice(1);
-    runProcess('node', [path.join(ROOT_DIR, 'bin', 'sarembok.js'), 'audit', ...forwardArgs]);
+    runProcess('node', [path.join(ROOT_DIR, 'bin', 'sarembok.js'), 'audit', ...forwardArgs], { cwd: process.cwd() });
     break;
   }
 
