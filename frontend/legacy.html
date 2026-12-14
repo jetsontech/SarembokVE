@@ -7525,6 +7525,39 @@ button,
  body .cyber-header .header-hud-group #hud-live-2way-btn,body .cyber-header .header-hud-group #hud-auth-wrap{order:-1!important}
 }
 </style>
+<style id="focus-legacy">
+body .cyber-header{box-shadow:none!important}
+body .cyber-header .hud-badge.latency,body .cyber-header .hud-badge.health,body .header-brand-sub,body.mode-simple .simple-starter-desc,body.mode-simple .simple-starter-icon{display:none!important}
+body.mode-simple .simple-starter-grid{display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:center;max-width:570px;margin:auto}
+body.mode-simple .simple-starter-card{width:auto!important;min-height:44px!important;display:flex!important;align-items:center;padding:8px 15px!important;border-radius:24px!important;box-shadow:none!important}
+body.mode-simple .simple-starter-title{font:500 14px system-ui!important;margin:0!important}
+@media(max-width:768px){
+body .cyber-header .hud-badge.system{display:none!important}
+body #directive-input,body #ws-prompt-input{font-size:16px!important;min-width:0!important}
+body.mode-simple .simple-starter-grid{max-width:100%}
+body.mode-simple .simple-starter-card:nth-child(n+3){display:none!important}
+body.mode-simple #simple-chat-hero{padding:12px!important}
+body.mode-simple:has(#directive-input:focus) #simple-chat-hero{display:none!important}
+}
+</style>
+<style id="sarembok-clay">
+body.mode-simple{--cyan:#a8431f!important;--cyan-glow:transparent!important;--cyan-dim:#fae4d4!important;--sl-accent:#943718!important;--sl-accent-bg:#fee0c9!important}
+body.mode-simple .cyber-header .hud-mode-pill-wrap .hud-mode-btn.active{background:#ff9568!important;color:#271f19!important;border-color:#ff9568!important}
+body.mode-simple .cyber-header .hud-mode-pill-wrap .hud-mode-btn:not(.active){color:#fff1de!important;background:#28231e!important}
+body.mode-simple .cyber-header .hud-mode-pill-wrap{background:#28231e!important;border-color:#594639!important}
+body.mode-simple .srbk-mobile-dialogue-composer{background:#28231e!important;border-color:#574437!important;box-shadow:none!important}
+body.mode-simple .srbk-mobile-dialogue-composer button{background:#392f29!important;color:#fff2db!important;border-color:#755643!important}
+body.mode-simple .srbk-mobile-dialogue-composer #execute-button{background:#ff9568!important;color:#241c13!important}
+
+body.mode-simple,body.mode-simple #app,body.mode-simple #dialogue-history,body.mode-simple .cyber-header{background:#f7f1e7!important;color:#29231e!important}
+body.mode-simple .simple-hero-title{font-family:Georgia,serif!important;letter-spacing:-.035em;color:#35271e!important}
+body.mode-simple .simple-hero-sub,body.mode-simple .simple-starter-title{color:#534339!important}
+body.mode-simple .simple-starter-card{background:#fffaf2!important;border-color:#cabda9!important}
+body.mode-simple .hud-mode-pill-wrap,body.mode-simple .dialogue-input-row{background:#28231e!important}
+body.mode-simple .hud-mode-btn.active,body.mode-simple #execute-button{background:#ff9568!important;color:#211b16!important;box-shadow:none!important}
+body.mode-simple .hud-mode-btn:not(.active){color:#fff1de!important}
+body.mode-simple .simple-hero-icon,body.mode-simple .glow-cyan{color:#a13d1a!important;text-shadow:none!important}
+</style>
 </head>
 <body>
 <form id="srbk-admin-passcode-form" style="display:none" onsubmit="return false;"></form>
@@ -8329,7 +8362,7 @@ button,
                     <div class="srbk-bubble assistant">
                         <div class="srbk-bubble-sender">SAREMBOK</div>
                         <div class="srbk-content">
-                            <p><strong>Sarembok V E runtime online.</strong> Runtime, memory, agents, tools, research, orchestration, and distributed compute are available through the control plane.</p>
+                            <p><strong>Welcome.</strong> What would you like to work on?</p>
                         </div>
                     </div>
                 </div>
@@ -9576,21 +9609,7 @@ button,
                     Google Colab provides a <strong>100% Free NVIDIA Tesla T4 (16GB VRAM)</strong>. In under 30 seconds, you can link it directly into your Sarembok cluster:
                 </div>
                 <div style="background:rgba(0,0,0,0.5); border-radius:8px; padding:16px; margin-bottom:16px; font-size:11px; line-height:1.8; color:var(--text-primary); font-family:var(--font-mono);">
-                    <div style="color:var(--amber); font-weight:700; margin-bottom:6px;">STEP 1: Open Free Colab Notebook</div>
-                    <a href="https://colab.research.google.com/github/jetsontech/SarembokVE/blob/main/Deployment/cloud/sarembok_gpu_worker.ipynb" target="_blank" rel="noopener noreferrer" class="browser-action-btn" style="display:inline-block; margin-bottom:12px; border-color:var(--cyan); background:rgba(0,240,255,0.12);">
-                        🚀 LAUNCH NOTEBOOK IN GOOGLE COLAB ↗
-                    </a>
-                    
-                    <div style="color:var(--amber); font-weight:700; margin-bottom:4px;">STEP 2: Set Runtime to GPU</div>
-                    <div style="color:var(--text-muted); margin-bottom:12px;">Go to <em>Runtime &gt; Change runtime type &gt; T4 GPU</em>, then click Save.</div>
-
-                    <div style="color:var(--amber); font-weight:700; margin-bottom:4px;">STEP 3: Run the 1-Liner Worker Command</div>
-                    <div style="background:rgba(0,240,255,0.06); padding:8px 12px; border-radius:6px; border:1px solid rgba(0,240,255,0.15); margin-bottom:8px; word-break:break-all;">
-                        !curl -sSL https://raw.githubusercontent.com/jetsontech/SarembokVE/main/Deployment/cloud/colab_worker.py | python3 - --ws-url wss://sarembok.com
-                    </div>
-                    <button class="browser-action-btn" style="padding:4px 12px; font-size:10px;" onclick="navigator.clipboard.writeText('!curl -sSL https://raw.githubusercontent.com/jetsontech/SarembokVE/main/Deployment/cloud/colab_worker.py | python3 - --ws-url wss://sarembok.com'); showToast('COPIED COLAB COMMAND');">
-                        📋 COPY COMMAND
-                    </button>
+                    <a style="color:#79dfca" href="/download/#worker">GPU worker availability →</a>
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:10px;">
                     <button class="browser-action-btn" onclick="closeColabModal(); loadWorkerFleet();">DONE &amp; REFRESH FLEET</button>
@@ -12295,6 +12314,13 @@ button,
                 const id = "rpc-" + rpcCounter++;
                 const rpcParams = { ...params };
                 if (window.browserSessionToken) rpcParams.sessionToken = window.browserSessionToken;
+                // Recheck after asynchronous reconnect, before sending a saved-chat request.
+                if (["ListUserChatSessions", "LoadUserChatSession", "SaveUserChatSession", "DeleteUserChatSession"].includes(method)
+                    && (!rpcParams.token || rpcParams.token !== historyAccountToken ||
+                        rpcParams.token !== localStorage.getItem("sarembok_auth_token"))) {
+                    reject(new Error("History account changed"));
+                    return;
+                }
                 const admToken = sessionStorage.getItem("srbk_admin_token");
                 if (admToken) rpcParams.adminToken = admToken;
 
@@ -12690,7 +12716,7 @@ button,
                         admin: isAdm,
                         imageFrame: frameToSend,
                         attachments: attachmentsToSend,
-                        sessionId: localStorage.getItem("sarembok_active_session_id") || "sess_main"
+                        sessionId: activeHistoryId()
                     },
                     delta => {
                         if (myTurnId !== currentTurnId) return;
@@ -14125,35 +14151,10 @@ button,
             }
         }
 
-        async function openMemoryConversation(memoryId) {
-            if (!memoryId) return;
-            try {
-                showToast("RETRIEVING ASSOCIATED CONVERSATION…");
-                const res = await sendRPC("GetMemoryConversation", { memoryId, limit: 200 });
-                if (!res?.success || !Array.isArray(res.messages) || !res.messages.length) {
-                    showToast("NO ASSOCIATED CONVERSATION FOUND");
-                    return;
-                }
-
-                const messages = res.messages.map(m => ({
-                    role: m.role === "user" ? "user" : "assistant",
-                    sender: m.role === "user" ? "YOU" : "SAREMBOK",
-                    text: m.content || "",
-                    html: escapeHtml(m.content || ""),
-                    timestamp: m.createdAt ? new Date(m.createdAt).getTime() : Date.now()
-                }));
-                const sessionId = res.sessionId || ("memory_" + memoryId);
-                const title = res.memory?.key || "Memory Conversation";
-                let sessions = {};
-                try { sessions = JSON.parse(localStorage.getItem("sarembok_chat_sessions") || "{}"); } catch (_) {}
-                sessions[sessionId] = { session_id: sessionId, title, messages, updated_at: Date.now() };
-                localStorage.setItem("sarembok_chat_sessions", JSON.stringify(sessions));
-                localStorage.setItem("sarembok_active_session_id", sessionId);
-                await resumeChatSession(sessionId);
-                showToast("MEMORY CONVERSATION RESTORED");
-            } catch (err) {
-                showToast("MEMORY RETRIEVAL FAILED: " + (err?.message || err));
-            }
+        function openMemoryConversation() {
+            showToast("Shared memories are unavailable. Open your saved chats instead.");
+            switchDrawerTab("sessions", false);
+            toggleTaskHistoryDrawer(true);
         }
 
         async function addCustomMemory() {
@@ -15535,7 +15536,7 @@ button,
                 }
                 
                 updateSimpleHeroVisibility();
-                showToast("SIMPLE CHAT VIEW ACTIVE");
+                // The selected mode is shown in the navigation.
             } else {
                 document.body.classList.remove('mode-simple');
                 document.documentElement.style.background = '';  // restore html bg
@@ -15587,7 +15588,7 @@ button,
                     <div class="srbk-bubble assistant">
                         <div class="srbk-bubble-sender">SAREMBOK</div>
                         <div class="srbk-content">
-                            <p><strong>Sarembok V E runtime online.</strong> Runtime, memory, agents, tools, research, orchestration, and distributed compute are available through the control plane.</p>
+                            <p><strong>Welcome.</strong> What would you like to work on?</p>
                         </div>
                     </div>
                 `;
@@ -15845,204 +15846,140 @@ button,
         }
 
         /* Session Persistence & Continuity */
+        let historyEpoch = 0;
+        // A storage event can arrive after the account token changes in another tab.
+        // Bind the displayed chat to the token that initialized its account.
+        let historyAccountToken = null;
+        let historyRequest = 0;
+        function activeHistoryId() {
+            let id = sessionStorage.getItem("sarembok_active_session_id");
+            if (!id) {
+                id = "sess_" + crypto.randomUUID();
+                sessionStorage.setItem("sarembok_active_session_id", id);
+            }
+            return id;
+        }
+        function clearHistoryView() {
+            historyEpoch++;
+            historyRequest++;
+            sessionStorage.removeItem("sarembok_active_session_id");
+            for (const id of ["drawer-sessions-list", "drawer-session-count", "dialogue-history", "drawer-current-session-id"])
+                document.getElementById(id)?.replaceChildren();
+        }
+        async function accountHistory(method, params = {}) {
+            const token = localStorage.getItem("sarembok_auth_token");
+            const epoch = historyEpoch;
+            if (!currentUser?.id) return null;
+            if (!token || token !== historyAccountToken) {
+                applyUserProfile(null, null);
+                return null;
+            }
+            try {
+                const result = await sendRPC(method, {...params, token});
+                if (epoch !== historyEpoch) return null;
+                if (token !== localStorage.getItem("sarembok_auth_token")) {
+                    applyUserProfile(null, null);
+                    return null;
+                }
+                if (result?.error === "sign_in_required") applyUserProfile(null, null);
+                return result?.success ? result : null;
+            } catch (_) { return null; }
+        }
         async function saveCurrentChatSession() {
-            const historyEl = document.getElementById("dialogue-history");
-            if (!historyEl) return;
-            const bubbles = historyEl.querySelectorAll(".srbk-bubble");
-            if (bubbles.length === 0) return;
-
-            const messages = [];
-            bubbles.forEach(b => {
-                const isUser = b.classList.contains("user");
-                const sender = b.querySelector(".srbk-bubble-sender")?.textContent?.trim() || (isUser ? "YOU" : "SAREMBOK");
-                const contentEl = b.querySelector(".srbk-content");
-                const html = contentEl ? contentEl.innerHTML : "";
-                const text = contentEl ? contentEl.innerText : "";
-                messages.push({
-                    role: isUser ? "user" : "assistant",
-                    sender,
-                    html,
-                    text,
-                    timestamp: Date.now()
-                });
+            if (!currentUser?.id) return;
+            const messages = Array.from(document.querySelectorAll("#dialogue-history .srbk-bubble"), el => ({
+                role: el.classList.contains("user") ? "user" : "assistant",
+                text: el.querySelector(".srbk-content")?.innerText || ""
+            }));
+            const first = messages.find(m => m.role === "user" && m.text.trim());
+            if (!first) return;
+            const result = await accountHistory("SaveUserChatSession", {
+                sessionId: activeHistoryId(), title: first.text.slice(0, 60), messages
             });
-
-            let currentSessionId = localStorage.getItem("sarembok_active_session_id");
-            if (!currentSessionId) {
-                currentSessionId = "sess_" + Date.now();
-                localStorage.setItem("sarembok_active_session_id", currentSessionId);
-            }
-
-            const currSessEl = document.getElementById("drawer-current-session-id");
-            if (currSessEl) currSessEl.textContent = currentSessionId;
-
-            const firstUser = messages.find(m => m.role === "user");
-            const title = firstUser ? (firstUser.text.slice(0, 42) + (firstUser.text.length > 42 ? "..." : "")) : "Conversation " + new Date().toLocaleDateString();
-
-            const sessionData = {
-                session_id: currentSessionId,
-                title,
-                messages,
-                updated_at: Date.now()
-            };
-
-            let sessions = {};
-            try {
-                sessions = JSON.parse(localStorage.getItem("sarembok_chat_sessions") || "{}");
-            } catch (e) { sessions = {}; }
-            sessions[currentSessionId] = sessionData;
-            localStorage.setItem("sarembok_chat_sessions", JSON.stringify(sessions));
-
-            try {
-                const result = await sendRPC("SaveUserChatSession", {
-                    sessionId: currentSessionId,
-                    title,
-                    messages
-                });
-                if (!result?.success) {
-                    console.warn("SaveUserChatSession failed:", result);
-                }
-            } catch (err) {
-                console.warn("SaveUserChatSession error:", err);
-            }
+            if (!result) showToast("Chat could not be saved. Check your sign-in.");
         }
-
         async function loadChatSessionsList() {
-            const listEl = document.getElementById("drawer-sessions-list");
-            const countEl = document.getElementById("drawer-session-count");
-            if (!listEl) return;
-
-            let sessions = {};
-            try {
-                sessions = JSON.parse(localStorage.getItem("sarembok_chat_sessions") || "{}");
-            } catch (e) { sessions = {}; }
-
-            try {
-                const data = await sendRPC("ListUserChatSessions", {});
-                if (data?.success && Array.isArray(data.sessions)) {
-                    data.sessions.forEach(s => {
-                        if (!sessions[s.session_id]) {
-                            sessions[s.session_id] = {
-                                session_id: s.session_id,
-                                title: s.title,
-                                messages: [],
-                                updated_at: new Date(s.updated_at).getTime()
-                            };
-                        }
-                    });
-                }
-            } catch (e) {
-                console.warn("ListUserChatSessions error:", e);
-            }
-
-            const sessionList = Object.values(sessions).sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0));
-            if (countEl) countEl.textContent = sessionList.length;
-
-            if (sessionList.length === 0) {
-                listEl.innerHTML = `<div style="color:var(--text-muted); font-size:11px; font-family:var(--font-mono); text-align:center; padding:24px;">No saved chat sessions found. Start chatting to create one!</div>`;
+            const list = document.getElementById("drawer-sessions-list");
+            const count = document.getElementById("drawer-session-count");
+            if (!list) return;
+            const request = ++historyRequest;
+            list.textContent = "Loading saved chats…";
+            if (count) count.textContent = "";
+            const data = await accountHistory("ListUserChatSessions");
+            if (request !== historyRequest) return;
+            if (!Array.isArray(data?.sessions)) {
+                list.textContent = currentUser?.id ? "Saved chats unavailable." : "Sign in to view saved chats.";
                 return;
             }
-
-            const activeId = localStorage.getItem("sarembok_active_session_id");
-            let html = "";
-            sessionList.forEach(s => {
-                const isActive = s.session_id === activeId;
-                const msgCount = s.messages ? s.messages.length : 0;
-                const dateStr = s.updated_at ? new Date(s.updated_at).toLocaleString() : "";
-                html += `
-                    <div class="drawer-card" style="${isActive ? 'border-color:var(--cyan); background:rgba(0,240,255,0.06);' : ''}">
-                        <div class="drawer-card-header">
-                            <span style="font-weight:700; color:#fff;">${escapeHtml(s.title || "Conversation")}</span>
-                            ${isActive ? '<span class="drawer-badge good">ACTIVE</span>' : ''}
-                        </div>
-                        <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-secondary);">${escapeHtml(s.session_id)} · ${msgCount} turns · ${dateStr}</div>
-                        <div style="display:flex; gap:8px; margin-top:4px;">
-                            ${!isActive ? `<button class="browser-action-btn" onclick="resumeChatSession('${escapeHtml(s.session_id)}')" style="padding:4px 10px; font-size:9.5px; border-color:var(--cyan); color:var(--cyan);">RESUME</button>` : ''}
-                            <button class="browser-action-btn" onclick="deleteChatSession('${escapeHtml(s.session_id)}')" style="padding:4px 10px; font-size:9.5px; border-color:rgba(239,68,68,0.3); color:#ef4444;">DELETE</button>
-                        </div>
-                    </div>
-                `;
-            });
-            listEl.innerHTML = html;
+            list.textContent = data.sessions.length ? "" : "No saved chats yet.";
+            if (count) count.textContent = String(data.sessions.length);
+            for (const row of data.sessions) {
+                const item = document.createElement("div");
+                item.className = "drawer-card";
+                const title = document.createElement("div");
+                title.textContent = row.title || "Conversation";
+                item.append(title);
+                for (const [label, action] of [["Resume", resumeChatSession], ["Delete", deleteChatSession]]) {
+                    const button = document.createElement("button");
+                    button.className = "browser-action-btn";
+                    button.textContent = label;
+                    button.onclick = () => action(row.session_id);
+                    item.append(button);
+                }
+                list.append(item);
+            }
         }
-
         async function resumeChatSession(sessionId) {
-            let sessions = {};
-            try {
-                sessions = JSON.parse(localStorage.getItem("sarembok_chat_sessions") || "{}");
-            } catch (e) { sessions = {}; }
-
-            let session = sessions[sessionId];
-            if (!session || !session.messages || session.messages.length === 0) {
-                try {
-                    const res = await fetch(`/api/chat-session-load?id=${encodeURIComponent(sessionId)}`);
-                    session = await res.json();
-                } catch (e) {}
-            }
-
-            if (!session || !session.messages) {
-                showToast("Could not load selected session.");
-                return;
-            }
-
-            localStorage.setItem("sarembok_active_session_id", sessionId);
+            const request = ++historyRequest;
+            const result = await accountHistory("LoadUserChatSession", {sessionId});
+            if (request !== historyRequest) return;
+            if (!Array.isArray(result?.messages) || result.sessionId !== sessionId)
+                return showToast("Saved chat unavailable.");
             const history = document.getElementById("dialogue-history");
-            if (history) {
-                history.innerHTML = "";
-                session.messages.forEach(m => {
-                    const div = document.createElement("div");
-                    div.className = `srbk-bubble ${m.role === 'user' ? 'user' : 'assistant'}`;
-                    div.innerHTML = `<div class="srbk-bubble-sender">${escapeHtml(m.sender || (m.role === 'user' ? 'YOU' : 'SAREMBOK'))}</div><div class="srbk-content">${m.html || escapeHtml(m.text || '')}</div>`;
-                    history.appendChild(div);
-                });
-                scrollDialogue();
+            if (!history) return;
+            const fragment = document.createDocumentFragment();
+            for (const message of result.messages) {
+                const user = message.role === "user";
+                const bubble = document.createElement("div");
+                bubble.className = "srbk-bubble " + (user ? "user" : "assistant");
+                const sender = document.createElement("div"), body = document.createElement("div");
+                sender.className = "srbk-bubble-sender";
+                sender.textContent = user ? "YOU" : "SAREMBOK";
+                body.className = "srbk-content";
+                body.style.whiteSpace = "pre-wrap";
+                body.textContent = message.text || "";
+                bubble.append(sender, body);
+                fragment.append(bubble);
             }
-
+            history.replaceChildren(fragment);
+            sessionStorage.setItem("sarembok_active_session_id", sessionId);
             toggleTaskHistoryDrawer(false);
-            switchTab('dialogue');
+            switchTab("dialogue");
             updateSimpleHeroVisibility();
-            showToast(`RESUMED SESSION: ${session.title || sessionId}`);
+            scrollDialogue();
         }
-
         function startNewConversation() {
-            saveCurrentChatSession();
-            const newId = "sess_" + Date.now();
-            localStorage.setItem("sarembok_active_session_id", newId);
+            void saveCurrentChatSession();
+            historyRequest++;
+            sessionStorage.removeItem("sarembok_active_session_id");
             resetSimpleChat();
-            const currSessEl = document.getElementById("drawer-current-session-id");
-            if (currSessEl) currSessEl.textContent = newId;
-            showToast("NEW CONVERSATION STARTED");
+            const label = document.getElementById("drawer-current-session-id");
+            if (label) label.textContent = activeHistoryId();
         }
-
-        function deleteChatSession(sessionId) {
-            let sessions = {};
-            try {
-                sessions = JSON.parse(localStorage.getItem("sarembok_chat_sessions") || "{}");
-            } catch (e) { sessions = {}; }
-            delete sessions[sessionId];
-            localStorage.setItem("sarembok_chat_sessions", JSON.stringify(sessions));
-
-            (async () => {
-                try {
-                    const result = await sendRPC("DeleteUserChatSession", { sessionId });
-                    if (!result?.success) {
-                        console.warn("DeleteUserChatSession failed:", result);
-                    }
-                } catch (err) {
-                    console.warn("DeleteUserChatSession error:", err);
-                }
-            })();
-
-            if (localStorage.getItem("sarembok_active_session_id") === sessionId) {
-                startNewConversation();
+        async function deleteChatSession(sessionId) {
+            if (!confirm("Delete this saved chat?")) return;
+            const result = await accountHistory("DeleteUserChatSession", {sessionId});
+            if (!result) return showToast("Could not delete this chat.");
+            if (sessionStorage.getItem("sarembok_active_session_id") === sessionId) {
+                sessionStorage.removeItem("sarembok_active_session_id");
+                resetSimpleChat();
             }
-            loadChatSessionsList();
-            showToast("SESSION DELETED");
+            await loadChatSessionsList();
         }
 
         function exportCurrentChatMarkdown() {
             const historyEl = document.getElementById("dialogue-history");
-            const activeId = localStorage.getItem("sarembok_active_session_id") || "sess_active";
+            const activeId = sessionStorage.getItem("sarembok_active_session_id") || "sess_active";
             const bubbles = historyEl ? historyEl.querySelectorAll(".srbk-bubble") : [];
             
             let mdContent = `# Sarembok VE Dialogue Transcript\n`;
@@ -16068,7 +16005,7 @@ button,
 
         function exportCurrentChatJson() {
             const historyEl = document.getElementById("dialogue-history");
-            const activeId = localStorage.getItem("sarembok_active_session_id") || "sess_active";
+            const activeId = sessionStorage.getItem("sarembok_active_session_id") || "sess_active";
             const bubbles = historyEl ? historyEl.querySelectorAll(".srbk-bubble") : [];
             const data = {
                 sessionId: activeId,
@@ -16093,7 +16030,7 @@ button,
 
         function exportCurrentChatTxt() {
             const historyEl = document.getElementById("dialogue-history");
-            const activeId = localStorage.getItem("sarembok_active_session_id") || "sess_active";
+            const activeId = sessionStorage.getItem("sarembok_active_session_id") || "sess_active";
             const bubbles = historyEl ? historyEl.querySelectorAll(".srbk-bubble") : [];
             let txt = `SAREMBOK VE CONVERSATION TRANSCRIPT\nSession ID: ${activeId}\nExported: ${new Date().toISOString()}\n========================================\n\n`;
             bubbles.forEach(b => {
@@ -16136,12 +16073,17 @@ button,
             showToast(`DOWNLOADED ${codeBlocks.length} CODE SNIPPETS`);
         }
 
-        function exportAllSessionsJson() {
-            let sessions = {};
-            try {
-                sessions = JSON.parse(localStorage.getItem("sarembok_chat_sessions") || "{}");
-            } catch (e) { sessions = {}; }
-
+        async function exportAllSessionsJson() {
+            const epoch = historyEpoch;
+            const data = await accountHistory("ListUserChatSessions");
+            if (!data?.sessions?.length) return showToast("No saved chats available.");
+            if (!confirm("Export up to 60 recent chats as plain text in a JSON file?")) return;
+            const sessions = [];
+            for (const row of data.sessions) {
+                const chat = await accountHistory("LoadUserChatSession", {sessionId:row.session_id});
+                if (!chat || epoch !== historyEpoch) return showToast("Export stopped.");
+                sessions.push({session_id:chat.sessionId, title:chat.title, messages:chat.messages});
+            }
             const blob = new Blob([JSON.stringify(sessions, null, 2)], { type: "application/json" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
@@ -16149,7 +16091,7 @@ button,
             a.download = `sarembok_all_sessions_${Date.now()}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast("EXPORTED ALL SESSIONS TO JSON");
+            showToast("EXPORTED RECENT SAVED CHATS");
         }
 
         async function exportWalLedgerJson() {
@@ -16169,62 +16111,35 @@ button,
             }
         }
 
-        function handleImportSessionFile(event) {
+        async function handleImportSessionFile(event) {
+            const epoch = historyEpoch;
             const file = event.target.files?.[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = e => {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    let sessions = {};
-                    try {
-                        sessions = JSON.parse(localStorage.getItem("sarembok_chat_sessions") || "{}");
-                    } catch (err) { sessions = {}; }
-
-                    if (parsed.session_id && parsed.messages) {
-                        sessions[parsed.session_id] = parsed;
-                        localStorage.setItem("sarembok_chat_sessions", JSON.stringify(sessions));
-                        resumeChatSession(parsed.session_id);
-                        showToast("SESSION IMPORTED AND RESUMED");
-                    } else if (typeof parsed === "object") {
-                        Object.assign(sessions, parsed);
-                        localStorage.setItem("sarembok_chat_sessions", JSON.stringify(sessions));
-                        loadChatSessionsList();
-                        showToast("IMPORTED SESSIONS ARCHIVE");
-                    }
-                } catch (err) {
-                    alert("Invalid session JSON file: " + err.message);
+            event.target.value = "";
+            if (!file || !currentUser?.id) return showToast("Sign in to import saved chats.");
+            if (file.size > 5000000) return showToast("Maximum archive size is 5 MB.");
+            let saved = 0;
+            try {
+                const raw = JSON.parse(await file.text());
+                const chats = raw.messages ? [raw] : Object.values(raw);
+                if (!chats.length || chats.length > 60 || !chats.every(c => Array.isArray(c?.messages)
+                    && c.messages.length && c.messages.every(m => typeof m?.text === "string")))
+                    throw Error();
+                if (epoch !== historyEpoch || !confirm("Save " + chats.length + " imported chats to your account?")) return;
+                for (const chat of chats) {
+                    if (epoch !== historyEpoch) return;
+                    const result = await accountHistory("SaveUserChatSession", {
+                        sessionId:"sess_" + crypto.randomUUID(), title:String(chat.title || "Imported chat").slice(0,120),
+                        messages:chat.messages.map(m=>({role:m.role === "user" ? "user" : "assistant",text:m.text}))
+                    });
+                    if (!result) throw Error();
+                    saved++;
                 }
-            };
-            reader.readAsText(file);
+                await loadChatSessionsList();
+                showToast("Imported " + saved + " chats.");
+            } catch (_) { showToast("Import stopped. Chats saved: " + saved); }
         }
 
-        function initSessionContinuity() {
-            const activeId = localStorage.getItem("sarembok_active_session_id");
-            if (activeId) {
-                let sessions = {};
-                try {
-                    sessions = JSON.parse(localStorage.getItem("sarembok_chat_sessions") || "{}");
-                } catch (e) { sessions = {}; }
-                const session = sessions[activeId];
-                if (session && session.messages && session.messages.length > 0) {
-                    const history = document.getElementById("dialogue-history");
-                    if (history && history.querySelectorAll(".srbk-bubble").length <= 1) {
-                        history.innerHTML = "";
-                        session.messages.forEach(m => {
-                            const div = document.createElement("div");
-                            div.className = `srbk-bubble ${m.role === 'user' ? 'user' : 'assistant'}`;
-                            div.innerHTML = `<div class="srbk-bubble-sender">${escapeHtml(m.sender || (m.role === 'user' ? 'YOU' : 'SAREMBOK'))}</div><div class="srbk-content">${m.html || escapeHtml(m.text || '')}</div>`;
-                            history.appendChild(div);
-                        });
-                        scrollDialogue();
-                        updateSimpleHeroVisibility();
-                    }
-                }
-            }
-        }
-        setTimeout(initSessionContinuity, 100);
+        // Restore only on explicit selection after server verification.
 
         /* ==================== SYSTEM SETTINGS & ENTERPRISE INTEGRATIONS CONTROLLER ==================== */
         const MCP_DEFINITIONS = {
@@ -16989,6 +16904,9 @@ button,
         }
 
         function applyUserProfile(user, token) {
+            const nextToken = user ? (token || localStorage.getItem("sarembok_auth_token")) : null;
+            if (user?.id !== currentUser?.id || nextToken !== historyAccountToken) clearHistoryView();
+            historyAccountToken = nextToken;
             currentUser = user;
             if (token) {
                 localStorage.setItem("sarembok_auth_token", token);
@@ -17050,27 +16968,26 @@ button,
         }
 
         function logoutUser() {
-            currentUser = null;
+            clearHistoryView();
             localStorage.removeItem("sarembok_auth_token");
             localStorage.removeItem("sarembok_user_profile");
             applyUserProfile(null, null);
             showToast("LOGGED OUT OF SAREMBOK");
         }
 
-        function initAuthState() {
+        async function initAuthState() {
+            const token = localStorage.getItem("sarembok_auth_token");
+            applyUserProfile(null, null);
+            if (!token) return;
             try {
-                const savedProfile = localStorage.getItem("sarembok_user_profile");
-                const savedToken = localStorage.getItem("sarembok_auth_token");
-                if (savedProfile && savedToken) {
-                    const parsed = JSON.parse(savedProfile);
-                    applyUserProfile(parsed, savedToken);
-                } else {
-                    applyUserProfile(null, null);
-                }
-            } catch (e) {
-                applyUserProfile(null, null);
-            }
+                const result = await sendRPC("GetCurrentUser", {token});
+                if (localStorage.getItem("sarembok_auth_token") === token && result?.success)
+                    applyUserProfile(result.user, null);
+            } catch (_) {}
         }
+        window.addEventListener("storage", e => {
+            if (e.key === "sarembok_auth_token" || !e.key) void initAuthState();
+        });
         setTimeout(initAuthState, 50);
 
         // Also ensure sendDirective hides simpleHero when sending
