@@ -6,7 +6,7 @@ import vm from 'node:vm';
 for (const page of ['index','projects','docs']) {
   test(page + ' avoids literal spec templates and internal examples', () => {
     const html = readFileSync('frontend/' + page + '.html','utf8');
-    assert.doesNotMatch(html, /staging\.internal|\/api\/spec(?:\/export)?\?target=\$\{/);
+    assert.doesNotMatch(html, /\.internal\b|\/api\/spec(?:\/export)?\?target=\$\{/);
     if (page === 'docs') return;
     const source = html.match(/function buildSpecRequestUrl[^]*?\n        }/)[0];
     const build = vm.runInNewContext('(' + source + ')', { URL, location: {origin:'https://example.com'} });
