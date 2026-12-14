@@ -1,4 +1,4 @@
-:root{--bg:#05080d;--panel:#0b1220;--line:rgba(255,255,255,.09);--text:#e8edf5;--mute:#8b98ad;--accent:#38e1f0;--ok:#34d399;--bad:#f87171;--warn:#fbbf24}
+:root{--bg:#030508;--panel:#0a0e18;--line:rgba(255,255,255,.09);--text:#f8fafc;--mute:#94a3b8;--accent:#00f0ff;--ok:#10b981;--bad:#f87171;--warn:#f59e0b}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 'Inter',system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}

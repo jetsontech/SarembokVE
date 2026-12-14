@@ -151,7 +151,7 @@
             gap: 0;
             overflow: hidden;
             transition: grid-template-columns 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            background: #020408;
+            background: #030508;
             position: relative;
         }
 
@@ -764,7 +764,7 @@
             font-family: var(--font-display);
             font-size: 17px;
             font-weight: 600;
-            color: #f1f5f9;
+            color: #f8fafc;
             letter-spacing: -0.01em;
             margin: 14px 0 8px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -974,7 +974,7 @@
             font-family: var(--font-mono);
             font-size: 13px;
             font-weight: 600;
-            color: #f1f5f9;
+            color: #f8fafc;
         }
 
         /* ====== REAL-TIME MULTI-SECTOR MATRIX TABLE ====== */
@@ -1362,7 +1362,7 @@
 
         .model-select-badge select option {
             background: #0b1120;
-            color: #f1f5f9;
+            color: #f8fafc;
         }
 
         .demo-action-btn {
@@ -1977,9 +1977,9 @@
             letter-spacing: 0.5px;
             text-transform: uppercase;
         }
-        .method-pill.get { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .method-pill.get { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
         .method-pill.post { background: rgba(2, 132, 199, 0.2); color: #38bdf8; border: 1px solid rgba(2, 132, 199, 0.4); }
-        .method-pill.put { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .method-pill.put { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); }
         .method-pill.delete { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
 
         /* ====== COMMAND PALETTE ====== */
@@ -2301,27 +2301,27 @@ addEventListener('DOMContentLoaded',()=>{
  new MutationObserver(records=>{if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1)))intro.classList.add('gone')}).observe(scroll,{childList:true});
 });
 </script>
-<style id="sarembok-cassette">
-body .console-layout,body .console-layout .top-bar,body #view-console-panel{background:#160f19!important;color:#fdf5ff!important}
+<style id="sarembok-playground">
+body .console-layout,body .console-layout .top-bar,body #view-console-panel{background:#030508!important;color:#f8fafc!important}
 body .console-layout::before{display:none!important}
-body .top-bar{border-bottom:1px solid #422d43!important}
-body .top-bar .logo-mark{font:700 15px Arial,sans-serif!important;letter-spacing:.04em!important;-webkit-text-fill-color:#fdf5ff!important}
-body .top-bar .logo-mark::before{content:"";display:inline-block;background:#d4fa54;width:10px;height:14px;transform:skew(-16deg);margin-right:9px;vertical-align:-1px}
+body .top-bar{border-bottom:1px solid #12192a!important}
+body .top-bar .logo-mark{font:700 15px Arial,sans-serif!important;letter-spacing:.04em!important;-webkit-text-fill-color:#f8fafc!important}
+body .top-bar .logo-mark::before{content:"";display:inline-block;background:#38bdf8;width:10px;height:14px;transform:skew(-16deg);margin-right:9px;vertical-align:-1px}
 body #focusIntro svg{width:68px;height:58px}body #chat-input{font:16px Arial!important}body #focusIntro h1{letter-spacing:-.055em!important}body #focusIntro p{font-family:Arial!important}
-body #focusIntro h1{font:650 clamp(32px,5vw,68px)/1.12 Arial,sans-serif!important;letter-spacing:-.045em;color:#fdf5ff}
-body #focusIntro p{color:#d0bdcf;margin:14px auto;max-width:90%}
-body .floating-composer-card{background:#302034!important;border:1px solid #674e67!important;box-shadow:none!important;border-radius:16px!important}
-body .input-row,body #chat-input{background:transparent!important;border:0!important;box-shadow:none!important;color:#fdf5ff!important}
-body .floating-composer-card:focus-within{outline:2px solid #d4fa54}
-body #chat-input::placeholder{color:#d0bdcf}
+body #focusIntro h1{font:650 clamp(32px,5vw,68px)/1.12 Arial,sans-serif!important;letter-spacing:-.045em;color:#f8fafc}
+body #focusIntro p{color:#94a3b8;margin:14px auto;max-width:90%}
+body .floating-composer-card{background:#0a0e18!important;border:1px solid #29364b!important;box-shadow:none!important;border-radius:16px!important}
+body .input-row,body #chat-input{background:transparent!important;border:0!important;box-shadow:none!important;color:#f8fafc!important}
+body .floating-composer-card:focus-within{outline:2px solid #38bdf8}
+body #chat-input::placeholder{color:#94a3b8}
 body #chat-input{padding-left:10px!important}
-body #send-btn{background:#d4fa54!important;color:#160f19!important;font-weight:700!important}
-body #focusTools,body #navFocus,body #focusNav,body #focusNav button,body .top-bar .rail-toggle-btn,body #dialogue-mic-btn:not(.active){background:#302034!important;border-color:#674e67!important;color:#fdf5ff!important;font-family:Arial,sans-serif!important}
-body #console-voice-status,body #connection-text{color:#d0bdcf!important}
-body .msg-body{color:#fdf5ff}
-body #focusNav .view-tab{color:#fdf5ff!important}
-body #focusNav .view-tab:hover{background:#422d43!important}
-body #focusTools[aria-expanded=true]{background:#422d43!important}
+body #send-btn{background:#38bdf8!important;color:#030508!important;font-weight:700!important}
+body #focusTools,body #navFocus,body #focusNav,body #focusNav button,body .top-bar .rail-toggle-btn,body #dialogue-mic-btn:not(.active){background:#0a0e18!important;border-color:#29364b!important;color:#f8fafc!important;font-family:Arial,sans-serif!important}
+body #console-voice-status,body #connection-text{color:#94a3b8!important}
+body .msg-body{color:#f8fafc}
+body #focusNav .view-tab{color:#f8fafc!important}
+body #focusNav .view-tab:hover{background:#12192a!important}
+body #focusTools[aria-expanded=true]{background:#12192a!important}
 @media(max-width:420px){body #focusIntro h1{font-size:31px!important}body #focusIntro p{font-size:15px}body #chat-input{padding-left:4px!important}}
 </style>
 </head>
@@ -2407,7 +2407,7 @@ body #focusTools[aria-expanded=true]{background:#422d43!important}
                     <input type="text" id="quick-target-url" value="https://httpbin.org" placeholder="https://api.target.com" style="flex:1;min-width:200px;background:#05070d;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:12px;padding:6px 12px;outline:none;">
                     <div class="audit-actions-row" style="display:flex;gap:8px;align-items:center;">
                         <button id="btn-auth-drawer-toggle" onclick="toggleAuthDrawer()" style="background:var(--bg-elevated);border:1px solid var(--border-default);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:11px;font-family:var(--font-mono);padding:6px 10px;cursor:pointer;">🔐 Auth &amp; Headers ▾</button>
-                        <button onclick="triggerQuickAudit()" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;border-radius:var(--radius-sm);color:#080a0f;font-weight:700;font-size:12px;padding:6px 16px;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(56,189,248,0.25);">⚡ Reverse-Engineer</button>
+                        <button onclick="triggerQuickAudit()" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;border-radius:var(--radius-sm);color:#030508;font-weight:700;font-size:12px;padding:6px 16px;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(56,189,248,0.25);">⚡ Reverse-Engineer</button>
                     </div>
                 </div>
                 <div id="quick-audit-auth-drawer" style="display:none;padding:12px 18px;background:#05070f;border-top:1px dashed var(--border-default);">
@@ -2428,7 +2428,7 @@ body #focusTools[aria-expanded=true]{background:#422d43!important}
             </div>
             <div class="conversation-scroll" id="conversation-scroll">
                 <!-- 1-CLICK INTERACTIVE DEMO PLAYGROUND -->
-                <div id="focusIntro"><svg viewBox="0 0 96 80" aria-hidden="true"><path fill="#d4fa54" d="M83 5H32C3 5 3 43 31 46L39 32C26 32 25 20 35 20H74Z"/><path fill="#ff789c" d="M46 31H61L51 48H36Z"/><path fill="#d4fa54" d="M13 74H64C93 74 93 36 65 33L57 47C70 47 71 59 61 59H22Z"/></svg><h1>What are we building?</h1><p>Type a message or start a voice conversation.</p></div><div class="msg-group" id="welcome-demo-card" style="background:linear-gradient(135deg, rgba(15,23,42,0.85), rgba(2,6,23,0.92));border:1px solid rgba(56,189,248,0.3);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 8px 32px rgba(0,0,0,0.5);">
+                <div id="focusIntro"><svg viewBox="0 0 96 80" aria-hidden="true"><path fill="#38bdf8" d="M83 5H32C3 5 3 43 31 46L39 32C26 32 25 20 35 20H74Z"/><path fill="#00f0ff" d="M46 31H61L51 48H36Z"/><path fill="#38bdf8" d="M13 74H64C93 74 93 36 65 33L57 47C70 47 71 59 61 59H22Z"/></svg><h1>What are we building?</h1><p>Type a message or start a voice conversation.</p></div><div class="msg-group" id="welcome-demo-card" style="background:linear-gradient(135deg, rgba(15,23,42,0.85), rgba(2,6,23,0.92));border:1px solid rgba(56,189,248,0.3);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 8px 32px rgba(0,0,0,0.5);">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
                         <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;display:inline-flex;align-items:center;gap:6px;">
                             <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);"></span>
@@ -2441,7 +2441,7 @@ body #focusTools[aria-expanded=true]{background:#422d43!important}
                     </div>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
                         <button class="demo-action-btn" onclick="switchView('simulator')" style="background:linear-gradient(135deg, #6366f1, #a855f7);color:#fff;font-weight:700;border:none;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 16px rgba(168,85,247,0.4);"><span>🎬</span> Watch Live Terminal Simulation &amp; Demo Video</button>
-                        <button class="demo-action-btn" onclick="injectPromptAndSend('/spec https://httpbin.org')" style="background:linear-gradient(135deg,#0284c7,#38bdf8);color:#080a0f;font-weight:700;border:none;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 14px rgba(56,189,248,0.3);">
+                        <button class="demo-action-btn" onclick="injectPromptAndSend('/spec https://httpbin.org')" style="background:linear-gradient(135deg,#0284c7,#38bdf8);color:#030508;font-weight:700;border:none;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 14px rgba(56,189,248,0.3);">
                             <span>⚡</span> Try 1-Click Spec Synthesis (httpbin)
                         </button>
                         <button class="demo-action-btn" onclick="injectPromptAndSend('/audit https://httpbin.org --no-fail')" style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.45);color:#c084fc;font-weight:600;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
@@ -2660,7 +2660,7 @@ body #focusTools[aria-expanded=true]{background:#422d43!important}
                     </p>
                     <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
                         <input type="url" id="console-live-target" value="https://httpbin.org" placeholder="https://..." style="flex:1;min-width:260px;background:#05070d;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:13px;padding:9px 14px;outline:none;">
-                        <button onclick="executeConsolePlayground()" id="console-live-run-btn" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;border-radius:var(--radius-sm);color:#080a0f;font-weight:700;font-size:13px;padding:9px 22px;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(56,189,248,0.25);">🚀 Run Live Verification</button>
+                        <button onclick="executeConsolePlayground()" id="console-live-run-btn" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;border-radius:var(--radius-sm);color:#030508;font-weight:700;font-size:13px;padding:9px 22px;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(56,189,248,0.25);">🚀 Run Live Verification</button>
                     </div>
                     <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
                         <button class="pill-btn" onclick="document.getElementById('console-live-target').value='https://httpbin.org';executeConsolePlayground();" style="background:var(--bg-elevated);border:1px solid var(--border-default);color:var(--accent);font-family:var(--font-mono);font-size:11px;padding:4px 10px;border-radius:14px;cursor:pointer;">⚡ httpbin.org</button>
@@ -2786,8 +2786,8 @@ body #focusTools[aria-expanded=true]{background:#422d43!important}
         </section>
 
         <!-- SUB-VIEW: INTERACTIVE TERMINAL SIMULATOR & DEMO VIDEO -->
-        <section class="view-panel" id="view-simulator-panel" style="display:none;width:100%;height:calc(100vh - 46px);padding:0;overflow:hidden;background:#090c10;">
-            <iframe src="/demo_terminal.html" style="width:100%;height:100%;border:none;display:block;background:#090c10;" title="SarembokVE Terminal Simulator and Demo Video"></iframe>
+        <section class="view-panel" id="view-simulator-panel" style="display:none;width:100%;height:calc(100vh - 46px);padding:0;overflow:hidden;background:#030508;">
+            <iframe src="/demo_terminal.html" style="width:100%;height:100%;border:none;display:block;background:#030508;" title="SarembokVE Terminal Simulator and Demo Video"></iframe>
         </section>
 
         <!-- SUB-VIEW: DOCS, USE CASES & ARCHITECTURE -->
@@ -2839,7 +2839,7 @@ body #focusTools[aria-expanded=true]{background:#422d43!important}
                         <h4 style="font-size:14.5px;font-weight:600;color:#fff;margin-bottom:6px;">Pre-Release Breaking Contract Gate</h4>
                         <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;margin-bottom:14px;">Halts deployment pipelines with exit code 1 if an API response field or endpoint disappears or mutates type compared to committed baseline.</p>
                     </div>
-                    <button class="demo-action-btn" onclick="injectPromptAndSend('/audit https://httpbin.org --no-fail');switchView('console');" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#34d399;border-radius:6px;padding:7px 12px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;">
+                    <button class="demo-action-btn" onclick="injectPromptAndSend('/audit https://httpbin.org --no-fail');switchView('console');" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#10b981;border-radius:6px;padding:7px 12px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;">
                         <span>⚡ Run Audit in Console</span>
                     </button>
                 </div>
