@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download the CLI · SarembokVE</title><link rel="canonical" href="https://sarembok.com/download/">
+<style>
+body{color:#fff3da;background:#201e1b;font:17px/1.6 system-ui;margin:6vh auto;padding:0 6vw;max-width:780px}
+h1{font-size:clamp(36px,6vw,65px);line-height:1.06;letter-spacing:-.05em;margin:54px 0 20px}a{color:#ff996c;text-underline-offset:4px}
+.primary{display:inline-block;background:#ff9467;color:#25180f;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:650;margin:8px 20px 12px 0}
+section{border-top:1px solid #61574b;margin-top:30px}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;color:#ffc9ad;font-size:14px}pre{padding:14px;background:#302c27;border-radius:10px}p{color:#d7cbb9}summary{cursor:pointer;padding:12px 0}a:focus-visible,summary:focus-visible{outline:3px solid white}
+h1{font-family:Georgia,serif;font-weight:400}</style><body><a href="/">← SarembokVE</a>
+<h1>Get the Sarembok CLI</h1><p>Version 3.0.2 · GitHub release · Requires Node.js and npm</p>
+<a class="primary" href="https://github.com/jetsontech/SarembokVE/releases/download/v3.0.2/sarembok-3.0.2.tgz">Download .tgz ↓</a>
+<a href="https://github.com/jetsontech/SarembokVE/releases/tag/v3.0.2">Release notes</a>
+<section><h2>Verify before installing</h2><p>Open a terminal in the download folder. Compare the result with the SHA-256 below and the <a href="https://github.com/jetsontech/SarembokVE/releases/download/v3.0.2/SHA256SUMS">release checksums</a>. Stop if they differ.</p>
+<code>03ee26d80ade7d3e4d07c1de8e5276ec3ac0867acb7dc7bee59c629430ba5028</code>
+<details open><summary>Windows · PowerShell</summary><pre>Get-FileHash .\sarembok-3.0.2.tgz -Algorithm SHA256</pre></details>
+<details><summary>macOS</summary><pre>shasum -a 256 sarembok-3.0.2.tgz</pre></details>
+<details><summary>Linux</summary><pre>sha256sum sarembok-3.0.2.tgz</pre></details>
+<h2>Install and check</h2><pre>npm install -g ./sarembok-3.0.2.tgz
+sarembok --help
+sarembok-legacy --help</pre><p>If the command is missing, run <code>npm prefix -g</code>. Check your PATH for that directory on Windows or its bin directory on macOS and Linux. Reopen your terminal.</p></section>
+<section id="worker"><h2>GPU workers</h2><p>The Colab worker and notebook are pending distribution review. No public installer is available here.</p><a href="https://github.com/jetsontech/SarembokVE/releases/">All releases ↗</a></section></body></html>

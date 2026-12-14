@@ -569,12 +569,9 @@ jobs:
           echo "Verified in $(echo "$SPEC" | jq -r '.latencyMs')ms"</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
 
             <h2 id="sovereign-workers">1-Click Sovereign GPU Worker Mesh</h2>
-            <p>To eliminate reliance on expensive commercial cloud APIs (OpenAI, Anthropic), SarembokVE supports decentralized worker clustering. Any machine with a CUDA-enabled GPU (including free Google Colab T4 or A100 instances) can join the cluster in seconds.</p>
+            <p>GPU worker distribution is pending review. No public Colab installer is available.</p>
 
-            <h3>Launching a Colab Worker</h3>
-            <pre><code># Inside a Google Colab notebook (GPU Runtime):
-!curl -sSL https://sarembok.com/Deployment/cloud/colab_worker.py -o colab_worker.py
-!python colab_worker.py --server wss://sarembok.com/worker/ws --models qwen-2.5-coder-32b,qwen-2.5-coder-7b</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
+            <a style="color:#ffab83" href="/download/#worker">GPU worker availability →</a>
             <p>Once registered, the central SarembokVE runtime automatically routes inference tasks to your connected sovereign worker over encrypted WebSockets, prioritizing zero-cost local compute.</p>
 
             <h2 id="rest-api">Headless REST API Reference</h2>
