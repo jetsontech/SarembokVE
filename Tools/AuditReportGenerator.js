@@ -32,7 +32,14 @@ export function generateHtmlAuditReport({
   const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   targetUrl = escape(targetUrl);
   timestamp = escape(timestamp);
-  const summary = `<p>Breaking findings: ${breaking.length} · Additions: ${additive.length}</p>`;
+  const total = breaking.length + additive.length;
+  const label = `Breaking findings: ${breaking.length} · Additions: ${additive.length}`;
+  const summary = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" viewBox="0 0 420 54">
+    <text x="0" y="18" fill="currentColor" font-size="14">${label}</text>
+    <rect y="30" width="420" height="10" fill="#334155"/>
+    <rect y="30" width="${420 * breaking.length / (total || 1)}" height="10" fill="#f43f5e"/>
+    <rect y="30" x="${420 * breaking.length / (total || 1)}" width="${420 * additive.length / (total || 1)}" height="10" fill="#10b981"/>
+  </svg>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
