@@ -510,7 +510,7 @@
                         <div class="timeline-step">
                             <div class="timeline-dot done"></div>
                             <div class="step-title">2. Headless Audit Query</div>
-                            <div class="step-desc">Runner curls <code>https://sarembok.com/api/spec</code> against staging URL.</div>
+                            <div class="step-desc">Runner curls <code>https://sarembok.com/api/spec</code> against an authorized public URL.</div>
                         </div>
                         <div class="timeline-step">
                             <div class="timeline-dot done"></div>
@@ -525,7 +525,7 @@
                     </div>
                     <div class="project-actions">
                         <a href="/docs#cicd-integration" class="btn-action">📖 View CI/CD Docs</a>
-                        <button class="btn-action" onclick="navigator.clipboard.writeText('curl -sf https://sarembok.com/api/spec?target=https://api.internal | jq .verified')">📋 Copy CI Check Command</button>
+                        <button class="btn-action" onclick="navigator.clipboard.writeText('curl -sf https://sarembok.com/api/spec?target=https://example.com/ | jq .verified')">📋 Copy CI Check Command</button>
                     </div>
                 </div>
                 <div class="trace-screen">
@@ -605,6 +605,13 @@
     </div>
 
     <script>
+        function buildSpecRequestUrl(value, format) {
+            const url = new URL(format ? '/api/spec/export' : '/api/spec', location.origin);
+            url.searchParams.set('target', value);
+            if (format) url.searchParams.set('format', format);
+            return url.href.replace(/'/g, '%27');
+        }
+
         function setTarget(url) {
             document.getElementById('live-target-input').value = url;
             executeLiveTest();
@@ -633,7 +640,7 @@
 
             const t0 = Date.now();
             try {
-                const resp = await fetch(`/api/spec?target=${encodeURIComponent(target)}`);
+                const resp = await fetch(buildSpecRequestUrl(target));
                 const data = await resp.json();
                 const duration = Date.now() - t0;
 
@@ -646,13 +653,13 @@
                     log.innerHTML += `\n[00:0${(duration/1000).toFixed(1)}] <span class="log-accent">TYPESCRIPT</span> Generated typed interface contracts ready for export.`;
                 }
 
-                const openApiUrl = `/api/spec/export?target=${encodeURIComponent(target)}&format=openapi`;
-                const tsUrl = `/api/spec/export?target=${encodeURIComponent(target)}&format=typescript`;
+                const openApiUrl = buildSpecRequestUrl(target, 'openapi');
+                const tsUrl = buildSpecRequestUrl(target, 'typescript');
 
                 actionsBar.innerHTML = `
                     <a href="${openApiUrl}" class="btn-action" style="color:var(--accent);border-color:rgba(56,189,248,0.4);">📥 Download OpenAPI 3.1 JSON</a>
                     <a href="${tsUrl}" class="btn-action">📥 Download TypeScript (.d.ts)</a>
-                    <button class="btn-action" onclick="navigator.clipboard.writeText('curl -s \"https://sarembok.com/api/spec?target=${target}\" | jq')">📋 Copy CI/CD cURL</button>
+                    <button class="btn-action" onclick="navigator.clipboard.writeText('curl -s &quot;${buildSpecRequestUrl(target)}&quot; | jq')">📋 Copy CI/CD cURL</button>
                 `;
             } catch (err) {
                 statusTag.style.color = 'var(--amber)';

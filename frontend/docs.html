@@ -556,8 +556,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Audit Target API with SarembokVE
+        env:
+          PUBLIC_SPEC_URL: https://example.com/
         run: |
-          SPEC=$(curl -sf "https://sarembok.com/api/spec?target=https://api.staging.internal")
+          # Use a public HTTPS URL you are authorized to audit.
+          SPEC=$(curl -fsSG --data-urlencode "target=$PUBLIC_SPEC_URL" https://sarembok.com/api/spec)
           VERIFIED=$(echo "$SPEC" | jq -r '.verified')
           if [ "$VERIFIED" != "true" ]; then
             echo "API Verification Failed!"
