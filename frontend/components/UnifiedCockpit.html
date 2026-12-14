@@ -24,7 +24,7 @@
     </div>
     
     <div class="hud-metadata-footer">
-      <span>SHANNON ENTROPY: <strong id="shannon-lbl" style="color:#4af626;">0.14</strong></span>
+      <span>SHANNON ENTROPY: <strong id="shannon-lbl" style="color:#10b981;">0.14</strong></span>
       <span>NODE: <strong style="color:#fff;">colab-t4-e62944</strong></span>
     </div>
   </div>
@@ -59,10 +59,10 @@
       <div class="webrtc-stream-placeholder" id="viewport-ue58">
         <div class="radar-scan"></div>
         <div class="telemetry-box-overlay">
-          <div>MESH ID: <span style="color:#00f2fe;">ADA_V1_ARKIT</span></div>
+          <div>MESH ID: <span style="color:#00f0ff;">ADA_V1_ARKIT</span></div>
           <div>PORT: <span style="color:#38bdf8;">127.0.0.1:11188</span></div>
-          <div>GAZE VECTOR: <span id="ue-gaze-lbl" style="color:#00f2fe;">X: -0.99 Y: -0.84</span></div>
-          <div>VISEME TARGET: <span id="ue-viseme-lbl" style="color:#4af626;">JAW OPEN (0.34)</span></div>
+          <div>GAZE VECTOR: <span id="ue-gaze-lbl" style="color:#00f0ff;">X: -0.99 Y: -0.84</span></div>
+          <div>VISEME TARGET: <span id="ue-viseme-lbl" style="color:#10b981;">JAW OPEN (0.34)</span></div>
           <div>CODE MATRIX: <span style="color:#a855f7;">ACTIVE INFERENCE LOOP</span></div>
         </div>
         <span class="stream-text-tag" id="ue-status-tag">AWAITING UNREAL WEBRTC STREAM (PORT :11188)...</span>
@@ -73,8 +73,8 @@
         <canvas id="cockpit-avatar-canvas" class="cockpit-canvas"></canvas>
         <div class="telemetry-box-overlay">
           <div>PIPELINE: <span style="color:#38bdf8;">CLIENT WEBGL CANVAS</span></div>
-          <div>TOPOLOGY: <span style="color:#4af626;">468 ARKIT VERTICES</span></div>
-          <div>JAW OPEN: <span id="webgl-jaw-lbl" style="color:#00f2fe;">0.00</span></div>
+          <div>TOPOLOGY: <span style="color:#10b981;">468 ARKIT VERTICES</span></div>
+          <div>JAW OPEN: <span id="webgl-jaw-lbl" style="color:#00f0ff;">0.00</span></div>
           <div>MOUTH SMILE: <span id="webgl-smile-lbl" style="color:#e5c07b;">0.20</span></div>
           <div>EYE BLINK: <span id="webgl-blink-lbl" style="color:#a855f7;">0.00</span></div>
         </div>
@@ -86,7 +86,7 @@
         <div class="radar-scan" style="filter: hue-rotate(240deg);"></div>
         <div class="telemetry-box-overlay">
           <div>CLOUD ACCELERATOR: <span style="color:#e5c07b;">NVIDIA TESLA T4</span></div>
-          <div>VRAM ALLOCATION: <span style="color:#4af626;">15360 MB (CUDA 12.2)</span></div>
+          <div>VRAM ALLOCATION: <span style="color:#10b981;">15360 MB (CUDA 12.2)</span></div>
           <div>RENDER LATENCY: <span style="color:#38bdf8;">18.4 MS (P2P WEBSOCKET)</span></div>
           <div>CLUSTER STATUS: <span style="color:#a855f7;">DECENTRALIZED FLEET ONLINE</span></div>
         </div>
@@ -97,7 +97,7 @@
 
     <div class="hud-metadata-footer">
       <span>LEDGER TRANSACTION: <strong style="color:#e5c07b;">step_1004</strong></span>
-      <span>STATUS: <strong style="color:#4af626;" id="acid-status-lbl">ACID_WAL_COMMITTED</strong></span>
+      <span>STATUS: <strong style="color:#10b981;" id="acid-status-lbl">ACID_WAL_COMMITTED</strong></span>
     </div>
   </div>
 
@@ -130,7 +130,7 @@
   .hud-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .indicator-group { display: flex; align-items: center; gap: 8px; }
   .neon-dot { width: 7px; height: 7px; border-radius: 50%; }
-  .neon-dot.teal-pulse { background: #00f2fe; box-shadow: 0 0 10px #00f2fe; animation: blink 1.5s infinite; }
+  .neon-dot.teal-pulse { background: #00f0ff; box-shadow: 0 0 10px #00f0ff; animation: blink 1.5s infinite; }
   .neon-dot.blue-pulse { background: #3b82f6; box-shadow: 0 0 10px #3b82f6; animation: blink 2s infinite; }
   .neon-dot.amber-pulse { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; animation: blink 1.8s infinite; }
   .mono-label { font-family: monospace; font-size: 11px; color: #fff; letter-spacing: 0.5px; }
@@ -179,10 +179,10 @@
 
   /* Left Waveform CSS Structure */
   .wave-spectrograph { display: flex; align-items: center; justify-content: center; gap: 4px; height: 280px; width: 90%; margin: 0 auto; }
-  .vbar { flex: 1; height: 12px; background: linear-gradient(to top, #4facfe 0%, #00f2fe 100%); border-radius: 3px; animation: bounceV 1.2s infinite ease-in-out; }
+  .vbar { flex: 1; height: 12px; background: linear-gradient(to top, #38bdf8 0%, #00f0ff 100%); border-radius: 3px; animation: bounceV 1.2s infinite ease-in-out; }
   .vbar:nth-child(2n) { background: linear-gradient(to top, #b224ef 0%, #7579ff 100%); animation-delay: 0.2s; }
   .vbar:nth-child(3n) { animation-delay: 0.4s; }
-  .vbar:nth-child(5n) { background: linear-gradient(to top, #4af626 0%, #3b82f6 100%); animation-delay: 0.1s; }
+  .vbar:nth-child(5n) { background: linear-gradient(to top, #10b981 0%, #3b82f6 100%); animation-delay: 0.1s; }
 
   /* Right Video Viewport WebRTC Structure */
   .video-viewport-wrapper { flex: 1; width: 100%; background: #000; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; position: relative; overflow: hidden; display: flex; }
