@@ -2629,7 +2629,7 @@
                         <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;">Automated API Contract Drift Detection Gate</div>
                         <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">Run headless contract regression tests in GitHub Actions or GitLab CI. Fails merge requests automatically whenever an upstream dependency alters parameter names or response envelopes.</p>
                         <div style="background:#05070d;border:1px solid var(--border-default);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:11px;color:#94a3b8;margin-bottom:16px;line-height:1.5;">
-                            [00:00.010] <span style="color:var(--accent);">CI</span> Querying /api/spec?target=staging.internal<br>
+                            [00:00.010] <span style="color:var(--accent);">CI</span> Querying /api/spec?target=example.com<br>
                             [00:01.800] <span style="color:var(--amber);">DIFF</span> Breaking change: 'userId' renamed to 'uuid'<br>
                             [00:02.100] <span style="color:var(--amber);">GATE</span> Exit code 1: Protected production from breakage
                         </div>
@@ -2996,6 +2996,13 @@
     </div>
 
     <script>
+        function buildSpecRequestUrl(value, format) {
+            const url = new URL(format ? '/api/spec/export' : '/api/spec', location.origin);
+            url.searchParams.set('target', value);
+            if (format) url.searchParams.set('format', format);
+            return url.href.replace(/'/g, '%27');
+        }
+
         // ====== AUTHENTICATED INTRANET AUDIT CONTROLS ======
         function toggleAuthDrawer() {
             const drawer = document.getElementById('quick-audit-auth-drawer');
@@ -3413,7 +3420,7 @@
 
             const t0 = Date.now();
             try {
-                const resp = await fetch(`/api/spec?target=${encodeURIComponent(target)}`);
+                const resp = await fetch(buildSpecRequestUrl(target));
                 const data = await resp.json();
                 const duration = Date.now() - t0;
 
@@ -3431,12 +3438,12 @@
                     }
                 }
                 if (actions) {
-                    const openApiUrl = `/api/spec/export?target=${encodeURIComponent(target)}&format=openapi`;
-                    const tsUrl = `/api/spec/export?target=${encodeURIComponent(target)}&format=typescript`;
+                    const openApiUrl = buildSpecRequestUrl(target, 'openapi');
+                    const tsUrl = buildSpecRequestUrl(target, 'typescript');
                     actions.innerHTML = `
                         <a href="${openApiUrl}" class="console-main-site" style="background:var(--accent-dim);color:var(--accent);border-color:rgba(56,189,248,0.4);">📥 Download OpenAPI 3.1</a>
                         <a href="${tsUrl}" class="console-main-site">📥 Download TypeScript (.d.ts)</a>
-                        <button class="console-main-site" onclick="navigator.clipboard.writeText('curl -s \"https://sarembok.com/api/spec?target=${target}\" | jq');this.textContent='Copied!';">📋 Copy cURL</button>
+                        <button class="console-main-site" onclick="navigator.clipboard.writeText('curl -s &quot;${buildSpecRequestUrl(target)}&quot; | jq');this.textContent='Copied!';">📋 Copy cURL</button>
                     `;
                 }
             } catch (err) {
@@ -4085,7 +4092,9 @@
             const specMatch = text.match(/###\s*(?:🌐\s*)?VERIFIED SYSTEM SPECIFICATION:\s*(https?:\/\/[^\s\n]+)/i);
             if (!specMatch) return null;
             const targetUrl = specMatch[1].trim();
-            const encodedTarget = encodeURIComponent(targetUrl);
+            const specUrl = buildSpecRequestUrl(targetUrl);
+            const openApiDownload = buildSpecRequestUrl(targetUrl, 'openapi');
+            const tsDownload = buildSpecRequestUrl(targetUrl, 'typescript');
 
             const titleMatch = text.match(/Target Title:\s*([^\n\r]+)/i);
             const statusMatch = text.match(/HTTP Status:\s*(\d+)/i);
@@ -4189,9 +4198,9 @@
                     ${formsHtml}
                     ${routesHtml}
                     <div style="padding:14px 20px;background:rgba(0,0,0,0.4);border-top:1px solid var(--border-default);display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                        <a href="/api/spec/export?target=${encodedTarget}&format=openapi" download="openapi.json" style="background:var(--accent);color:var(--text-inverse);text-decoration:none;font-family:var(--font-sans);font-size:12px;font-weight:700;padding:7px 16px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 12px rgba(0,240,255,0.35);">📥 OpenAPI 3.1 JSON</a>
-                        <a href="/api/spec/export?target=${encodedTarget}&format=typescript" download="contracts.d.ts" style="background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-hover);text-decoration:none;font-family:var(--font-sans);font-size:12px;font-weight:600;padding:7px 16px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:6px;">📥 TypeScript (.d.ts)</a>
-                        <button onclick="navigator.clipboard.writeText('curl -s &quot;https://sarembok.com/api/spec?target=${encodedTarget}&quot; | jq'); this.textContent='✓ Copied CLI';" style="background:none;border:1px solid var(--border-default);color:var(--text-secondary);cursor:pointer;font-family:var(--font-mono);font-size:11px;padding:7px 14px;border-radius:var(--radius-sm);">📋 Copy CI/CD cURL</button>
+                        <a href="${openApiDownload}" download="openapi.json" style="background:var(--accent);color:var(--text-inverse);text-decoration:none;font-family:var(--font-sans);font-size:12px;font-weight:700;padding:7px 16px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 12px rgba(0,240,255,0.35);">📥 OpenAPI 3.1 JSON</a>
+                        <a href="${tsDownload}" download="contracts.d.ts" style="background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-hover);text-decoration:none;font-family:var(--font-sans);font-size:12px;font-weight:600;padding:7px 16px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:6px;">📥 TypeScript (.d.ts)</a>
+                        <button onclick="navigator.clipboard.writeText('curl -s &quot;${specUrl}&quot; | jq'); this.textContent='✓ Copied CLI';" style="background:none;border:1px solid var(--border-default);color:var(--text-secondary);cursor:pointer;font-family:var(--font-mono);font-size:11px;padding:7px 14px;border-radius:var(--radius-sm);">📋 Copy CI/CD cURL</button>
                     </div>
                 </div>
             `;
