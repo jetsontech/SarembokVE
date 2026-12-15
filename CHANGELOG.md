@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [3.0.3] - Unreleased
 
+- Breaking CLI change — authenticated extraction options are disabled. Use public, authorized targets without credentials.
+- Breaking audit change — missing, legacy or mismatched baselines fail with exit 2. Review and initialize with --update-baseline outside CI. Fresh comparisons require verified=true and cached=false.
+- Expand drift detection for local references, response types, enums and required parameters. Review newly reported differences before accepting updated baselines.
+
 - Add doctor, structured session checks and opt-in Gemini metadata checks. Health now emits JSON and reports advertised methods only.
 - Read registry and cluster observations from an explicitly configured local runtime. Missing and stale snapshots never report healthy.
 - Preserve cached payloads on upgrade. Reset counters that included writes. Savings estimates apply to retained rows only.

@@ -10,7 +10,7 @@
 </head>
 <body>
 <header class="site"><a class="brand" href="/">SAREMBOK VE</a>
-<nav><a href="/">Console</a><a href="/docs">Docs</a><a href="/status">Status</a><a href="/changelog">Changelog</a><a href="/security" aria-current="page">Security</a><a href="/about">About</a></nav></header>
+<nav><a href="/">API verification</a><a href="/docs">Docs</a><a href="/status">Status</a><a href="/changelog">Changelog</a><a href="/security" aria-current="page">Security</a><a href="/about">About</a></nav></header>
 <main>
 <h1>Security</h1>
 <p class="lede">A plain statement of what is in place and what is not. No certifications are claimed.</p>
@@ -25,9 +25,10 @@
 
 <h2>Know before you use it</h2>
 <ul>
-<li><strong>Targets you submit are fetched by our servers.</strong> Do not submit credentials you are not willing to send to a third-party service. Header and token options on <code>/api/spec</code> are forwarded to the target you name.</li>
-<li>Only audit systems you own or are authorised to test.</li>
-<li>Spec results may be cached for up to 30 minutes unless you request a fresh run (<code>fresh=1</code>, used by <code>sarembok audit</code>).</li>
+<li><strong>Public targets only.</strong> Submit only HTTPS endpoints you own or have permission to test. Never include secrets in the URL, query, headers or cookies. The hosted service receives the target even when you run the CLI locally.</li>
+<li>Version 3.0.2 can place supplied credentials in URLs. Avoid its authentication options. The pinned development CLI in <a href="/docs#cicd-integration">the workflow guide</a> disables authenticated extraction. If credentials were previously submitted, rotate them and review access logs.</li>
+<li>The runtime checks public targets before dispatch to a separate browser service. Container separation does not prove isolation. Independent validation of egress filtering for redirects, DNS changes and subresources remains pending.</li>
+<li>Unauthenticated results can be reused for 30 minutes. Requests with headers or cookies are excluded from this result cache in the updated runtime. <code>fresh=1</code> skips cache reads and can populate the cache. URLs and extraction summaries may persist in logs and storage. No immediate deletion guarantee is offered.</li>
 </ul>
 
 <h2>Not in place</h2>
