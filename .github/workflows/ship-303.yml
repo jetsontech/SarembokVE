@@ -1,0 +1,49 @@
+name: Qualify and release CLI v3.0.3
+on:
+  push:
+    branches: [ops/ship-303-dec14]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2c1b290d229cedbeb1e99b656d6cc35f2043fdb0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci
+          GITHUB_REF_NAME=v3.0.3 node scripts/check-release.mjs --tag
+          npm pack --ignore-scripts
+          sha256sum sarembok-3.0.3.tgz > SHA256SUMS
+          npm test
+          npm install --prefix "$RUNNER_TEMP/smoke" --ignore-scripts "$PWD/sarembok-3.0.3.tgz"
+          cd "$RUNNER_TEMP/smoke"
+          node_modules/.bin/sarembok --help
+          node_modules/.bin/sarembok-legacy --help
+          node_modules/.bin/sarembok-legacy audit https://example.org --baseline missing.json && exit 1 || test "$?" = 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli
+          path: |
+            sarembok-3.0.3.tgz
+            SHA256SUMS
+  release:
+    needs: qualify
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cli
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: jetsontech/SarembokVE
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create v3.0.3 sarembok-3.0.3.tgz SHA256SUMS --target 2c1b290d229cedbeb1e99b656d6cc35f2043fdb0 --title 'v3.0.3 — Contract drift and CLI safeguards' --notes 'Public targets only. Authenticated extraction flags disabled. Missing, legacy or mismatched baselines now exit 2. Review and initialize outside CI with --update-baseline. Audits require verified=true and cached=false. Expanded schema comparison and reduced package contents. Use the attached tarball and verify SHA256SUMS. npm publication is separate. Local engine services require a source checkout.'
