@@ -1,0 +1,12 @@
+name: Registry verification
+on:
+  push:
+    branches: [ops/registry-dec15]
+permissions: {}
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -o metadata.json -w "%{http_code}" https://registry.npmjs.org/sarembok
+          jq -c '[.["dist-tags"].latest,.time.unpublished.time,.versions["3.0.3"].dist.integrity]' metadata.json
