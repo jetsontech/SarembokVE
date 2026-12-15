@@ -1,0 +1,35 @@
+name: Production public delivery check
+on:
+  push:
+    branches: [ops/measure-dec14]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import subprocess,time,json,statistics,urllib.parse
+          def request(url):
+              p=subprocess.run(['curl','-sS','--max-time','55','-o','/tmp/body','-w','%{http_code} %{time_total}',url],capture_output=True,text=True)
+              code,elapsed=p.stdout.split()
+              return int(code),float(elapsed),open('/tmp/body','rb').read() if not p.returncode else b''
+          for path in ['/','/health','/legacy.html']:
+              times=[]
+              for _ in range(5):
+                  c,t,b=request('https://sarembok.com'+path)
+                  ok=c==200 and (b'svHome' in b if path=='/' else b.strip()==b'OK' if path=='/health' else b'mobile-visible-bottom-v1' in b)
+                  if not ok:
+                      print(path,'inconclusive',c)
+                      break
+                  times.append(round(t*1000))
+                  time.sleep(1)
+              if times:print(path,times,'median ms',statistics.median(times))
+          c,t,b=request('https://registry.npmjs.org/sarembok')
+          try:
+              j=json.loads(b)
+              print('npm',c,j.get('dist-tags',{}).get('latest'),j.get('time',{}).get('unpublished',{}).get('time'))
+          except ValueError:print('npm unavailable',c)
+          PY
