@@ -24,6 +24,7 @@
 import https from 'https';
 import http from 'http';
 import fs from 'fs';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import path from 'path';
 import { fingerprint, diff } from './contract-diff.js';
 import { commitHtmlAuditReport } from '../Tools/AuditReportGenerator.js';
@@ -147,11 +148,14 @@ async function handleAudit(args) {
     let baselinePath = path.join('.sarembok', 'baseline.json');
     let updateBaseline = false;
     let failOnDrift = true;
+    let observedPaths = false;
     for (let i = 1; i < args.length; i++) {
         if (args[i] === '--baseline' && args[i+1]) {
             baselinePath = args[++i];
         } else if (args[i] === '--update-baseline') {
             updateBaseline = true;
+        } else if (args[i] === '--observed-paths') {
+            observedPaths=true;
         } else if (args[i] === '--no-fail') {
             failOnDrift = false;
         } else throw Error('Unsupported option. Use a public URL without credentials.');
@@ -160,9 +164,10 @@ async function handleAudit(args) {
     let baseline;
     if (!updateBaseline) {
         if (!fs.existsSync(baselinePath)) throw Error('Missing baseline. Review and initialize explicitly with --update-baseline.');
-        baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+        const bytes=fs.readFileSync(baselinePath);
+        baseline=JSON.parse(baselinePath.endsWith('.gz') ? gunzipSync(bytes,{maxOutputLength:134217728}) : bytes);
         const contract = baseline?.contract;
-        if (baseline?.fingerprintVersion !== 2 || baseline?.target !== target || !contract || typeof contract !== 'object' || Array.isArray(contract)
+        if (baseline?.fingerprintVersion !== 3 || baseline?.target !== target || !contract || typeof contract !== 'object' || Array.isArray(contract)
             || !Object.keys(contract).length || !Object.values(contract).every(v =>
                 Array.isArray(v) && v.length && v.every(x => typeof x === 'string'))) {
             throw Error('Invalid, legacy or mismatched baseline. Review before using --update-baseline');
@@ -189,14 +194,16 @@ async function handleAudit(args) {
         if (!opCount || Object.values(current).some(v => !v.length)) throw Error('Incomplete extraction');
         if (updateBaseline) {
             fs.mkdirSync(path.dirname(baselinePath), { recursive: true });
-            fs.writeFileSync(baselinePath, JSON.stringify({ fingerprintVersion: 2, target, createdAt: new Date().toISOString(), contract: current }, null, 2));
+            const json=JSON.stringify({fingerprintVersion:3,target,createdAt:new Date().toISOString(),contract:current});
+            if(Buffer.byteLength(json)>134217728) throw Error('Baseline exceeds 128 MiB');
+            fs.writeFileSync(baselinePath,baselinePath.endsWith('.gz') ? gzipSync(json) : json);
             console.log(`\x1b[32m✔ Baseline ${updateBaseline ? 'updated' : 'created'} at ${baselinePath} (${opCount} operations).\x1b[0m`);
             console.log('  Commit this file. Future runs fail on breaking changes against it.');
             process.exit(0);
         }
 
 
-        const { breaking, additive } = diff(baseline.contract, current);
+        const { breaking, additive } = diff(baseline.contract, current, {observedPaths});
 
         additive.forEach(a => console.log(`\x1b[36m  + ${a}\x1b[0m`));
         breaking.forEach(b => console.log(`\x1b[31m  - ${b}\x1b[0m`));
@@ -262,7 +269,7 @@ async function main() {
         default:
             console.log(`Commands:
   sarembok spec <url> [--out <path>] [--format openapi|typescript]
-  sarembok audit <url> [--baseline <file>] [--update-baseline] [--no-fail]
+  sarembok audit <url> [--baseline <file>] [--update-baseline] [--no-fail] [--observed-paths]
                              (Diffs the live contract against a committed baseline;
                               exit 1 on breaking changes. Use --update-baseline to initialize. Errors exit 2.)
   sarembok health            (Checks session broker only)

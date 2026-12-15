@@ -30,6 +30,8 @@ test('offline CLI gate distinguishes setup, drift and pass',async t=>{
     assert.equal(await run('audit',url),2);
     assert.equal(calls,0);
     assert.equal(await run('audit',url,'--update-baseline'),0);
+    assert.equal(await run('audit',url,'--baseline','test.gz','--update-baseline'),0);
+    assert.equal(await run('audit',url,'--baseline','test.gz'),0);
     assert.equal(await run('audit',url),0);
     assert.equal(await run('audit',url+'/other'),2);
     result.cached=true;
