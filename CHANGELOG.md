@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [3.0.3] - Unreleased
+## [3.0.3] - 2026-12-14
 
 - Breaking CLI change — authenticated extraction options are disabled. Use public, authorized targets without credentials.
 - Breaking audit change — missing, legacy or mismatched baselines fail with exit 2. Review and initialize with --update-baseline outside CI. Fresh comparisons require verified=true and cached=false.
