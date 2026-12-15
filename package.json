@@ -17,8 +17,10 @@
   },
   "files": [
     "bin/",
-    "Runtime/",
-    "Tools/",
+    "Runtime/*.js",
+    "Runtime/openshell/index.js",
+    "Tools/*.js",
+    "Tools/contract/index.js",
     "fabric/",
     "SDK/",
     "Config/",

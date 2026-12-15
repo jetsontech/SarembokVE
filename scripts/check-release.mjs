@@ -14,5 +14,5 @@ const [pack]=JSON.parse(run('npm',['pack','--dry-run','--json','--ignore-scripts
 const files=new Set(pack.files.map(f=>f.path));
 for(const entry of [...Object.values(pkg.bin),...Object.values(pkg.exports),'LICENSE','README.md','CHANGELOG.md'])
   assert(files.has(entry.replace(/^\.\//,'')),entry+' missing');
-for(const path of files) assert(!/(^|\/)(Deployment|backend|\.env(\..*)?|\.npmrc)(\/|$)|\.(pem|key)$/i.test(path),path);
+for(const path of files) assert(!/(^|\/)(Deployment|backend|\.env(\..*)?|\.npmrc)(\/|$)|\.(pem|key|zip|exe|db|ps1|sqlite)$/i.test(path),path);
 console.log(pkg.name,pkg.version,files.size,'package entries checked');
