@@ -6,15 +6,15 @@ h1{font-size:clamp(36px,6vw,65px);line-height:1.06;letter-spacing:-.05em;margin:
 .primary{display:inline-block;background:#38bdf8;color:#030508;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:650;margin:8px 20px 12px 0}
 section{border-top:1px solid #29364b;margin-top:30px}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;color:#38bdf8;font-size:14px}pre{padding:14px;background:#0a0e18;border-radius:10px}p{color:#94a3b8}summary{cursor:pointer;padding:12px 0}a:focus-visible,summary:focus-visible{outline:3px solid white}
 h1{font-family:Arial,sans-serif;font-weight:680}</style><body><a href="/">← SarembokVE</a>
-<h1>Get the Sarembok CLI</h1><p><strong>Before using v3.0.2</strong> — This release can pass when a baseline is missing and can include supplied credentials in URLs. Never supply tokens or cookies. For drift gating use the <a href="/docs#cicd-integration">pinned source workflow</a>. Its stricter checks are absent from this archive.</p><p>Version 3.0.2 · GitHub release · Requires Node.js and npm</p>
-<a class="primary" href="https://github.com/jetsontech/SarembokVE/releases/download/v3.0.2/sarembok-3.0.2.tgz">Download .tgz ↓</a>
-<a href="https://github.com/jetsontech/SarembokVE/releases/tag/v3.0.2">Release notes</a>
-<section><h2>Verify before installing</h2><p>Open a terminal in the download folder. Compare the result with the SHA-256 below and the <a href="https://github.com/jetsontech/SarembokVE/releases/download/v3.0.2/SHA256SUMS">release checksums</a>. Stop if they differ.</p>
-<code>03ee26d80ade7d3e4d07c1de8e5276ec3ac0867acb7dc7bee59c629430ba5028</code>
-<details open><summary>Windows · PowerShell</summary><pre>Get-FileHash .\sarembok-3.0.2.tgz -Algorithm SHA256</pre></details>
-<details><summary>macOS</summary><pre>shasum -a 256 sarembok-3.0.2.tgz</pre></details>
-<details><summary>Linux</summary><pre>sha256sum sarembok-3.0.2.tgz</pre></details>
-<h2>Install and check</h2><pre>npm install -g ./sarembok-3.0.2.tgz
+<h1>Get the Sarembok CLI</h1><p>Use only authorized public endpoints without credentials. Review and initialize a baseline before running the <a href="/docs#cicd-integration">drift gate</a>. A missing or incompatible baseline exits 2.</p><p>Version 3.0.3 · GitHub release · Requires Node.js and npm</p>
+<a class="primary" href="https://github.com/jetsontech/SarembokVE/releases/download/v3.0.3/sarembok-3.0.3.tgz">Download .tgz ↓</a>
+<a href="https://github.com/jetsontech/SarembokVE/releases/tag/v3.0.3">Release notes</a>
+<section><h2>Verify before installing</h2><p>Open a terminal in the download folder. Compare the result with the SHA-256 below and the <a href="https://github.com/jetsontech/SarembokVE/releases/download/v3.0.3/SHA256SUMS">release checksums</a>. Stop if they differ.</p>
+<code>38bb1bf10b70ccd41e81161371edbac2a1b473438dfd38e987c920b127ac7b75</code>
+<details open><summary>Windows · PowerShell</summary><pre>Get-FileHash .\sarembok-3.0.3.tgz -Algorithm SHA256</pre></details>
+<details><summary>macOS</summary><pre>shasum -a 256 sarembok-3.0.3.tgz</pre></details>
+<details><summary>Linux</summary><pre>sha256sum sarembok-3.0.3.tgz</pre></details>
+<h2>Install and check</h2><pre>npm install -g ./sarembok-3.0.3.tgz
 sarembok --help
 sarembok-legacy --help</pre><p>If the command is missing, run <code>npm prefix -g</code>. Check your PATH for that directory on Windows or its bin directory on macOS and Linux. Reopen your terminal.</p></section>
 <section id="worker"><h2>GPU workers</h2><p>The Colab worker and notebook are pending distribution review. No public installer is available here.</p><a href="https://github.com/jetsontech/SarembokVE/releases/">All releases ↗</a></section></body></html>
