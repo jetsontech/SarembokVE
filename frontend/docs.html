@@ -425,7 +425,6 @@
                 <div class="sidebar-title">Getting Started</div>
                 <a href="#overview" class="sidebar-link active">Platform Overview</a>
                 <a href="#architecture" class="sidebar-link">System Architecture</a>
-                <a href="#core-capabilities" class="sidebar-link">Core Capabilities</a>
             </div>
             <div class="sidebar-group">
                 <div class="sidebar-title">Verification Engine</div>
@@ -437,13 +436,10 @@
                 <div class="sidebar-title">Sovereign Mesh</div>
                 <a href="#sovereign-workers" class="sidebar-link">1-Click GPU Mesh Worker</a>
                 <a href="#sovereign-workers" class="sidebar-link">Qwen-2.5-Coder Runtime</a>
-                <a href="#hardware-attestation" class="sidebar-link">Hardware Attestation</a>
             </div>
             <div class="sidebar-group">
                 <div class="sidebar-title">API &amp; Developer Tools</div>
                 <a href="#rest-api" class="sidebar-link">Headless REST API</a>
-                <a href="#rpc-protocol" class="sidebar-link">JSON-RPC 2.0 Interface</a>
-                <a href="#voice-engine" class="sidebar-link">Kokoro Neural Voice</a>
             </div>
         </aside>
 
@@ -460,10 +456,7 @@
                     <option value="#cicd-integration">CI/CD Pipeline Integration</option>
                     <option value="#sovereign-workers">1-Click GPU Mesh Worker</option>
                     <option value="#sovereign-workers">Qwen-2.5-Coder Runtime</option>
-                    <option value="#hardware-attestation">Hardware Attestation</option>
                     <option value="#rest-api">Headless REST API</option>
-                    <option value="#rpc-protocol">JSON-RPC 2.0 Interface</option>
-                    <option value="#voice-engine">Kokoro Neural Voice</option>
                 </select>
             </div>
             <h1 id="overview">SarembokVE Documentation</h1>
@@ -545,30 +538,42 @@ curl -sLO "https://sarembok.com/api/spec/export?target=https://httpbin.org&amp;f
 # Download type-safe TypeScript interfaces
 curl -sLO "https://sarembok.com/api/spec/export?target=https://httpbin.org&amp;format=typescript"</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
 
-            <h2 id="cicd-integration">CI/CD Pipeline Integration</h2>
-            <p>Integrate SarembokVE directly into GitHub Actions or GitLab CI to fail pull requests whenever an upstream dependency or internal endpoint changes without an updated contract:</p>
-
-            <pre><code>name: API Drift Detection Gate
-on: [pull_request]
-
+            <h2 id="cicd-integration">Gate API drift in GitHub Actions</h2>
+<p>This example uses pinned development source. The v3.0.2 download has different baseline and credential behavior. Only use authorized public test URLs without secrets. Review the source license before using it.</p>
+<p>Set PUBLIC_API_URL to a stable test endpoint serving the proposed API. Checkout does not deploy your pull request. On a trusted workstation with Node 24, replace the example URL with the exact same target and run these commands from your project root.</p>
+<pre><code>git clone https://github.com/jetsontech/SarembokVE.git .sarembok-cli
+git -C .sarembok-cli checkout --detach d9af69271a6c6d8b7be7a13162f5d62747b29c42
+node .sarembok-cli/bin/sarembok.js audit https://api.example.org/orders --baseline .sarembok/baseline.json --update-baseline</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
+<p>Review and commit the baseline only. Keep the CLI checkout out of version control. Save this workflow as .github/workflows/drift.yml and make the check required for merges.</p>
+<pre><code>name: API drift
+on: pull_request
+permissions:
+  contents: read
 jobs:
-  audit-contract:
+  drift:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Audit Target API with SarembokVE
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jetsontech/SarembokVE
+          ref: d9af69271a6c6d8b7be7a13162f5d62747b29c42
+          path: .sarembok-cli
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check observed contract
         env:
-          PUBLIC_SPEC_URL: https://example.com/
+          TARGET: ${{ vars.PUBLIC_API_URL }}
         run: |
-          # Use a public HTTPS URL you are authorized to audit.
-          SPEC=$(curl -fsSG --data-urlencode "target=$PUBLIC_SPEC_URL" https://sarembok.com/api/spec)
-          VERIFIED=$(echo "$SPEC" | jq -r '.verified')
-          if [ "$VERIFIED" != "true" ]; then
-            echo "API Verification Failed!"
-            exit 1
-          fi
-          echo "Verified in $(echo "$SPEC" | jq -r '.latencyMs')ms"</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
-
-            <h2 id="sovereign-workers">1-Click Sovereign GPU Worker Mesh</h2>
+          test -n "$TARGET" || exit 2
+          node .sarembok-cli/bin/sarembok.js audit "$TARGET" --baseline .sarembok/baseline.json</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
+<p>Exit 0 means no detected break. Exit 1 flags breaking drift. Exit 2 means a reliable comparison was unavailable, including missing baselines or unconfirmed freshness. Review coverage and the actual diff before updating a baseline. Never automatically accept changes in CI.</p>
+<h2 id="sovereign-workers">GPU worker availability</h2>
             <p>GPU worker distribution is pending review. No public Colab installer is available.</p>
 
             <a style="color:#38bdf8" href="/download/#worker">GPU worker availability →</a>
@@ -583,17 +588,18 @@ jobs:
                 <ul>
                     <li><code>target</code> (required): Fully qualified URL to inspect (e.g., <code>https://httpbin.org</code>).</li>
                 </ul>
-                <p><strong>Example Response:</strong></p>
+                <p>Use <code>fresh=1</code> to bypass cache reads. The gate requires both verified=true and cached=false before comparison. A verified extraction alone cannot establish compatibility.</p><p><strong>Sample response excerpt · illustrative only</strong></p>
                 <pre><code>{
   "target": "https://httpbin.org",
   "engine": "chromium",
   "automation": "playwright",
   "latencyMs": 2675,
   "verified": true,
+  "cached": false,
   "openApiSpec": {
     "openapi": "3.1.0",
     "info": { "title": "Inferred Specification for httpbin.org", "version": "1.0.0" },
-    "paths": { ... }
+    "paths": { "/orders": { "get": { "responses": { "200": { "description": "Observed response" } } } } }
   },
   "typeScriptContracts": "export interface Endpoint_Get_spec_json_Response { ... }"
 }</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
