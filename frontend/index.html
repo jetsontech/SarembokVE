@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Primary Exact-Match & Entity Meta Tags -->
-    <title>SarembokVE (Sarembok) — Distributed AI Compute &amp; Agent Orchestration</title>
-    <meta name="description" content="SarembokVE (Sarembok) is an AI-native execution runtime for distributed compute, deterministic multi-agent orchestration, zero-trust execution, and OpenAPI contract governance.">
+    <title>SarembokVE | OpenAPI spec synthesis and drift gating</title>
+    <meta name="description" content="Generate draft OpenAPI specifications from observed API traffic and detect breaking changes in GitHub Actions.">
     <meta name="application-name" content="SarembokVE">
     <link rel="canonical" href="https://sarembok.com/">
 
@@ -2325,7 +2325,134 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
 @media(max-width:420px){body #focusIntro h1{font-size:31px!important}body #focusIntro p{font-size:15px}body #chat-input{padding-left:4px!important}}
 </style>
 </head>
-<body>
+<body><style>
+#svHome{display:none}
+html.svVerify body>:not(#svHome){display:none!important}
+html.svVerify #svHome{display:block!important;position:fixed;inset:0;overflow:auto;background:#030508;color:#f3f8ff;font:16px/1.55 system-ui;text-align:left;padding:0 6vw calc(64px + env(safe-area-inset-bottom));z-index:10000;touch-action:pan-y pinch-zoom}
+#svHome *{box-sizing:border-box;min-width:0}
+#svHome article{max-width:1120px;margin:auto}
+#svHome .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:24px 0}
+#svHome a,#svHome strong{color:#00f0ff;text-decoration:none}
+#svHome a:hover{text-decoration:underline}
+#svHome .split{display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;padding:7vh 0}
+#svHome h1{font:650 clamp(36px,5vw,74px)/1.04 system-ui;letter-spacing:-.055em;margin:20px 0;color:white}
+#svHome h2{font:600 26px/1.2 system-ui;letter-spacing:-.03em;margin:16px 0}
+#svHome p{color:#bac9db;margin:14px 0;max-width:75ch}
+#svHome section{border-top:1px solid #223242;padding:26px 0}
+#svHome .card,#svHome pre{background:#09121c;border:1px solid #24384f;border-radius:14px;padding:clamp(15px,2vw,32px)}
+#svHome pre{overflow:auto;white-space:pre;font:14px/1.7 monospace;margin:16px 0;color:#e3efff}
+#svHome small{font:600 12px/1.6 monospace;letter-spacing:.08em;color:#91a8c2}
+#svHome button,#svHome input{font:inherit;padding:12px 14px;border-radius:8px;border:1px solid #32526b;background:#07121f;color:white;min-height:46px}
+#svHome button{background:#00f0ff;color:#00121b;font-weight:650;cursor:pointer}
+#svHome input{flex:1 1 210px}
+#svHome form{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+#svHome button:disabled{opacity:.6}
+#svHome code{overflow-wrap:anywhere;color:#c1ddff}
+@media(max-width:800px){#svHome .split{grid-template-columns:100%;padding:30px 0}#svHome .row{gap:12px;font-size:14px}#svHome form button{width:100%}}
+</style>
+<script>
+if(!/[?&](chat|account|mode|voice|session|view)(=|&|$)/.test(location.search)&&location.hash!=='#chat')document.documentElement.classList.add('svVerify');
+</script>
+<div id="svHome"><article>
+<div class="row"><b style="margin-right:auto;font-size:20px"><strong>∕∕</strong> SarembokVE</b><a href="#svCI">GitHub Actions</a><a href="#svTrust">Security</a><a href="/?chat=1">Chat &amp; voice ↗</a></div>
+<section class="split"><div>
+<small>01 / SPEC SYNTHESIS + DRIFT GATING</small>
+<h1>Map your API.<br><strong>Catch breaking changes.</strong></h1>
+<p>Generate a draft OpenAPI spec from observed traffic. Compare it with a reviewed baseline and stop a pull request when the response contract breaks.</p>
+<form id="svForm"><input id="svURL" aria-label="Authorized public HTTPS URL" placeholder="https://api.example.org/orders" type="url" autocomplete="off" required><button>Generate spec</button></form>
+<p style="font-size:14px">Only submit public HTTPS URLs you have permission to test. No secrets, private hosts or query strings. <a href="#svTrust">How it works ↓</a></p>
+<div role="status" id="svStatus"></div></div>
+<div class="card"><small>02 / DRIFT REPORT · SAMPLE DATA</small>
+<h2>GET /orders</h2>
+<p style="color:#ffad8c">Breaking change · gate exits 1</p>
+<pre><span style="color:#ffad8c">− 200.id    integer</span>
+<strong>+ 200.id    string</strong></pre>
+<p>A client expecting a number now receives text. Check the provider before accepting a new baseline.</p>
+<details><summary>View engine output</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  "breaking": [
+    "GET /orders: removed or retyped 200.id:integer"
+  ],
+  "additive": [
+    "GET /orders: new 200.id:string"
+  ]
+}</pre></details>
+<p>Computed by <a href="https://github.com/jetsontech/SarembokVE/blob/d9af69271a6c6d8b7be7a13162f5d62747b29c42/bin/contract-diff.js">contract-diff.js</a> using two synthetic specs.</p>
+<a id="svReport" download="orders-drift.json">Download specs and report ↓</a></div></section>
+<section id="svCI"><small>03 / CONTINUOUS INTEGRATION</small><h2>Gate a pull request</h2>
+<p>Set the repository variable <code>PUBLIC_API_URL</code> to an authorized public test endpoint. This checks that URL, so deploy your proposed API there first. Use the pinned source below. Review its license before use.</p>
+<p>Once locally, clone the CLI into .sarembok-cli at the same revision and run the following from your project. Review and commit only the baseline.</p>
+<pre>node .sarembok-cli/bin/sarembok.js audit https://api.example.org/orders --baseline .sarembok/baseline.json --update-baseline</pre>
+<p>Replace the example URL with the exact target. Save the workflow as <code>.github/workflows/drift.yml</code> and require the check before merging.</p>
+<button id="svCopy">Copy workflow</button>
+<pre id="svYaml">name: API drift
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jetsontech/SarembokVE
+          ref: d9af69271a6c6d8b7be7a13162f5d62747b29c42
+          path: .sarembok-cli
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check observed contract
+        env:
+          TARGET: ${{ vars.PUBLIC_API_URL }}
+        run: |
+          test -n "$TARGET" || exit 2
+          node .sarembok-cli/bin/sarembok.js audit "$TARGET" --baseline .sarembok/baseline.json</pre>
+<p>Exit 0 means no detected break, 1 means breaking drift and 2 means the check could not run reliably. Missing coverage can look like drift. Review changes before updating a baseline.</p></section>
+<section id="svTrust"><small>04 / TRUST BOUNDARIES</small><h2>Credentials and crawler isolation</h2>
+<p>This form sends the target URL to Sarembok’s hosted spec API without browser credentials. The CLI also calls a hosted service by default. Never submit tokens, cookies, signed links or sensitive paths. URLs can appear in access logs.</p>
+<p>The runtime checks public targets and delegates observation to a separate browser service. A container alone cannot guarantee isolation. Independent verification of outbound filtering across redirects, DNS changes and subresources is pending. Use public test data only.</p>
+<p>Unauthenticated results can be cached for 30 minutes. Fresh requests bypass cache reads. Request metadata may persist. No immediate deletion guarantee is offered. <a href="/privacy">Privacy policy</a></p></section>
+<section><small>05 / TOOL SELECTION</small><h2>Which check do you need?</h2>
+<p><strong>SarembokVE</strong> infers a draft from observed responses when a maintained spec is missing. Unvisited paths and unobserved responses remain unknown.</p>
+<p><a href="https://www.oasdiff.com/">oasdiff</a> compares two OpenAPI documents. Use it when both specs already exist.</p>
+<p><a href="https://docs.pact.io/">Pact</a> checks consumer expectations against a provider. Use it to test interactions your clients depend on.</p></section>
+<div class="row"><a href="/docs">Docs</a><a href="/projects">Projects</a><a href="/status">Status</a><a href="/terms">Terms</a><a href="https://github.com/jetsontech/SarembokVE">Source</a></div>
+</article></div>
+<script>
+(()=>{
+ const el=id=>document.getElementById('sv'+id);
+ const link=obj=>URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+ el('Report').href=link({"before":{"openapi":"3.1.0","info":{"title":"Orders fixture","version":"integer"},"paths":{"/orders":{"get":{"responses":{"200":{"description":"Order","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"integer"}}}}}}}}}}},"after":{"openapi":"3.1.0","info":{"title":"Orders fixture","version":"string"},"paths":{"/orders":{"get":{"responses":{"200":{"description":"Order","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"}}}}}}}}}}},"report":{"breaking":["GET /orders: removed or retyped 200.id:integer"],"additive":["GET /orders: new 200.id:string"]}});
+ el('Copy').onclick=async()=>{
+   try{await navigator.clipboard.writeText(el('Yaml').textContent);el('Copy').textContent='Copied'}
+   catch{const r=document.createRange();r.selectNodeContents(el('Yaml'));getSelection().removeAllRanges();getSelection().addRange(r);el('Copy').textContent='Selected — copy manually'}
+ };
+ const form=el('Form'),status=el('Status'),btn=form.querySelector('button');
+ form.onsubmit=async e=>{
+   e.preventDefault();
+   if(btn.disabled)return;
+   const raw=el('URL').value.trim();
+   let u;
+   try{u=new URL(raw)}catch{}
+   if(!u||u.protocol!=='https:'||u.username||u.password||u.port||/[?#]/.test(raw)||!u.hostname.includes('.')||/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)|\.(internal|local)$/i.test(u.hostname)){
+     status.textContent='Use a public HTTPS URL without credentials, custom ports, queries or fragments.';return
+   }
+   btn.disabled=true;status.textContent='Observing public responses…';
+   try{
+     const res=await fetch('/api/spec?'+new URLSearchParams({target:u.href,fresh:'1'}),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(60000)});
+     const data=await res.json(),spec=data.openApiSpec;
+     if(!res.ok||data.verified!==true||data.cached!==false||!spec?.openapi||!Object.keys(spec.paths||{}).length)throw Error();
+     const a=document.createElement('a');a.href=link(spec);a.download='openapi.json';a.textContent='Download draft OpenAPI ↓';status.replaceChildren(a);
+   }catch{status.textContent='No fresh spec verified. Check the public target and service status.'}
+   finally{btn.disabled=false}
+ };
+})();
+</script>
+
     <div class="console-layout">
         <!-- TOP BAR -->
         <header class="top-bar">
@@ -2400,33 +2527,8 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
 
         <!-- CENTER: CONVERSATION -->
         <main class="conversation-panel" id="view-console-panel">
-            <!-- QUICK TARGET AUDIT BAR WITH AUTH DRAWER -->
-            <div style="background:var(--bg-surface);border-bottom:1px solid var(--border-default);z-index:5;">
-                <div class="quick-target-bar" style="padding:8px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                    <span class="audit-target-label" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;white-space:nowrap;">AUDIT TARGET:</span>
-                    <input type="text" id="quick-target-url" value="https://httpbin.org" placeholder="https://api.target.com" style="flex:1;min-width:200px;background:#05070d;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:12px;padding:6px 12px;outline:none;">
-                    <div class="audit-actions-row" style="display:flex;gap:8px;align-items:center;">
-                        <button id="btn-auth-drawer-toggle" onclick="toggleAuthDrawer()" style="background:var(--bg-elevated);border:1px solid var(--border-default);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:11px;font-family:var(--font-mono);padding:6px 10px;cursor:pointer;">🔐 Auth &amp; Headers ▾</button>
-                        <button onclick="triggerQuickAudit()" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;border-radius:var(--radius-sm);color:#030508;font-weight:700;font-size:12px;padding:6px 16px;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(56,189,248,0.25);">⚡ Reverse-Engineer</button>
-                    </div>
-                </div>
-                <div id="quick-audit-auth-drawer" style="display:none;padding:12px 18px;background:#05070f;border-top:1px dashed var(--border-default);">
-                    <div class="auth-drawer-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px;">
-                        <div>
-                            <label style="display:block;font-size:10.5px;color:var(--text-secondary);font-family:var(--font-mono);margin-bottom:3px;">Authorization / Bearer Token:</label>
-                            <input type="text" id="quick-auth-token" placeholder="Bearer eyJhbGci..." style="width:100%;background:#0a0e18;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:11px;padding:5px 8px;outline:none;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:10.5px;color:var(--text-secondary);font-family:var(--font-mono);margin-bottom:3px;">Session Cookies:</label>
-                            <input type="text" id="quick-auth-cookies" placeholder="sessionid=abc123xyz" style="width:100%;background:#0a0e18;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:11px;padding:5px 8px;outline:none;">
-                        </div>
-                    </div>
-                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">
-                        🔐 Authenticated Intranet Audits: Credentials are transmitted solely to the sandboxed Chromium crawler and purged immediately upon contract extraction.
-                    </div>
-                </div>
-            </div>
-            <div class="conversation-scroll" id="conversation-scroll">
+            <a href="/" style="color:#00f0ff;text-align:center">API verification ↗</a>
+<div class="conversation-scroll" id="conversation-scroll">
                 <!-- 1-CLICK INTERACTIVE DEMO PLAYGROUND -->
                 <div id="focusIntro"><svg viewBox="0 0 96 80" aria-hidden="true"><path fill="#38bdf8" d="M83 5H32C3 5 3 43 31 46L39 32C26 32 25 20 35 20H74Z"/><path fill="#00f0ff" d="M46 31H61L51 48H36Z"/><path fill="#38bdf8" d="M13 74H64C93 74 93 36 65 33L57 47C70 47 71 59 61 59H22Z"/></svg><h1>What are we building?</h1><p>Type a message or start a voice conversation.</p></div><div class="msg-group" id="welcome-demo-card" style="background:linear-gradient(135deg, rgba(15,23,42,0.85), rgba(2,6,23,0.92));border:1px solid rgba(56,189,248,0.3);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 8px 32px rgba(0,0,0,0.5);">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
@@ -2483,7 +2585,6 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
                         <button class="action-pill purple" onclick="injectPrompt('/audit https://httpbin.org --no-fail')" title="Run deterministic contract drift audit">
                             <span>🛡️</span> /audit httpbin
                         </button>
-                        <button class="action-pill green" onclick="toggleAuthDrawer()" title="Configure intranet session cookies &amp; Bearer tokens">
                             <span>🔐</span> Auth &amp; Headers
                         </button>
                         <button class="action-pill" onclick="switchView('mesh')" title="Inspect compute nodes">
@@ -2628,11 +2729,11 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
                 </div>
                 <div class="permission-item">
                     <span class="permission-dot required"></span>
-                    Execute system commands
+                    System commands require approval
                 </div>
                 <div class="permission-item">
                     <span class="permission-dot denied"></span>
-                    Modify files without approval
+                    Unapproved file changes denied
                 </div>
             </div>
             <div class="session-footer">
@@ -2652,7 +2753,7 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
                         <span style="display:inline-block;padding:2px 8px;border-radius:12px;font-family:var(--font-mono);font-size:10px;font-weight:700;background:rgba(16,185,129,0.2);color:var(--green);">● LIVE PLAYWRIGHT CHROMIUM SANDBOX</span>
                         <span style="font-family:var(--font-display);font-size:14px;font-weight:700;color:#fff;">Test Live Autonomous Specification On Any URL</span>
                     </div>
-                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Zero Mockups · 100% Real API</span>
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Live requests · Sample walkthroughs below</span>
                 </div>
                 <div style="padding:20px;">
                     <p style="color:var(--text-secondary);margin-bottom:14px;font-size:13.5px;line-height:1.5;">
@@ -2688,7 +2789,7 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
                         <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;">Reverse-Engineer Web API to OpenAPI 3.1 &amp; TypeScript</div>
                         <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">SarembokVE runs an ephemeral headless Playwright Chromium instance, navigates to target URL, monitors network calls, and infers fully compliant OpenAPI 3.1 JSON schemas and TypeScript contract interfaces.</p>
                         <div style="background:#05070d;border:1px solid var(--border-default);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:11px;color:#94a3b8;margin-bottom:16px;line-height:1.5;">
-                            [00:00.012] <span style="color:var(--accent);">SPAWN</span> Ephemeral Chromium container<br>
+                            Sample log · illustrative only<br>[00:00.012] <span style="color:var(--accent);">SPAWN</span> Ephemeral Chromium container<br>
                             [00:01.120] <span style="color:var(--green);">NET</span> Intercepted 18 HTTP calls &amp; payloads<br>
                             [00:02.675] <span style="color:var(--green);">SUCCESS</span> Generated openapi_httpbin_org.json
                         </div>
@@ -2707,7 +2808,7 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
                         <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;">Decentralized GPU Mesh Worker on Google Colab</div>
                         <p>GPU worker distribution is pending review. No public Colab installer is available.</p>
                         <div style="background:#05070d;border:1px solid var(--border-default);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:11px;color:#94a3b8;margin-bottom:16px;line-height:1.5;">
-                            [00:00.010] <span style="color:var(--green);">GPU</span> Detected Tesla T4 (15.8 GB VRAM)<br>
+                            Sample log · illustrative only<br>[00:00.010] <span style="color:var(--green);">GPU</span> Detected Tesla T4 (15.8 GB VRAM)<br>
                             [00:00.410] <span style="color:var(--accent);">WSS</span> Reverse tunnel wss://sarembok.com/worker/ws<br>
                             [00:01.200] <span style="color:var(--green);">ACTIVE</span> Streaming 42.4 tokens/sec (Cost: $0.00)
                         </div>
@@ -2724,7 +2825,7 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
                         <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;">Automated API Contract Drift Detection Gate</div>
                         <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">Run headless contract regression tests in GitHub Actions or GitLab CI. Fails merge requests automatically whenever an upstream dependency alters parameter names or response envelopes.</p>
                         <div style="background:#05070d;border:1px solid var(--border-default);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:11px;color:#94a3b8;margin-bottom:16px;line-height:1.5;">
-                            [00:00.010] <span style="color:var(--accent);">CI</span> Querying the specification for https://example.com/<br>
+                            Sample log · illustrative only<br>[00:00.010] <span style="color:var(--accent);">CI</span> Querying the specification for https://example.com/<br>
                             [00:01.800] <span style="color:var(--amber);">DIFF</span> Breaking change: 'userId' renamed to 'uuid'<br>
                             [00:02.100] <span style="color:var(--amber);">GATE</span> Exit code 1: Protected production from breakage
                         </div>
@@ -3097,41 +3198,12 @@ body #focusTools[aria-expanded=true]{background:#12192a!important}
             return url.href.replace(/'/g, '%27');
         }
 
-        // ====== AUTHENTICATED INTRANET AUDIT CONTROLS ======
-        function toggleAuthDrawer() {
-            const drawer = document.getElementById('quick-audit-auth-drawer');
-            const btn = document.getElementById('btn-auth-drawer-toggle');
-            if (!drawer) return;
-            const isHidden = drawer.style.display === 'none';
-            drawer.style.display = isHidden ? 'block' : 'none';
-            if (btn) btn.innerHTML = isHidden ? '🔐 Auth &amp; Headers ▴' : '🔐 Auth &amp; Headers ▾';
-        }
-
-        function triggerQuickAudit() {
-            const urlInput = document.getElementById('quick-target-url');
-            const tokenInput = document.getElementById('quick-auth-token');
-            const cookiesInput = document.getElementById('quick-auth-cookies');
-
-            const url = (urlInput ? urlInput.value : '').trim();
-            if (!url) return;
-
-            let cmd = `/spec ${url}`;
-            const token = (tokenInput ? tokenInput.value : '').trim();
-            if (token) cmd += ` --token "${token}"`;
-            const cookies = (cookiesInput ? cookiesInput.value : '').trim();
-            if (cookies) cmd += ` --cookie "${cookies}"`;
-
-            injectPrompt(cmd);
-            sendMessage();
-        }
-
         // ====== COMMAND PALETTE (Ctrl+K / ⌘K) ======
         const PALETTE_COMMANDS = [
-            { title: "⚡ Reverse-Engineer Endpoint", desc: "Audit target URL to OpenAPI 3.1 & TypeScript", action: () => { const inp = document.getElementById('quick-target-url'); if (inp) inp.focus(); } },
+            { title: "⚡ Reverse-Engineer Endpoint", desc: "Audit target URL to OpenAPI 3.1 & TypeScript", action: () => { location.href='/'; } },
             { title: "🌐 Sovereign Compute Mesh", desc: "Decentralized GPU cluster topology & Colab node", action: () => switchView('mesh') },
             { title: "🚀 Live Target Playground", desc: "Test live specification extraction in sandbox", action: () => switchView('projects') },
             { title: "📖 Technical Documentation", desc: "REST API, CLI, and integration guides", action: () => switchView('docs') },
-            { title: "🔐 Configure Auth & Intranet Headers", desc: "Enter Bearer Token & Cookies for intranet crawl", action: () => toggleAuthDrawer() },
             { title: "💾 Store Semantic Fact", desc: "Inject permanent knowledge into SQLite-WAL", action: () => injectPrompt("remember that ") },
             { title: "🧹 Purge Memory Cache", desc: "Clear active session history and working context", action: () => { injectPrompt("/clear"); sendMessage(); } },
             { title: "🔒 Privacy Policy", desc: "Institutional data isolation and ephemeral limits", action: () => openPolicyModal('privacy') },
