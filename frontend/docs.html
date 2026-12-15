@@ -539,10 +539,10 @@ curl -sLO "https://sarembok.com/api/spec/export?target=https://httpbin.org&amp;f
 curl -sLO "https://sarembok.com/api/spec/export?target=https://httpbin.org&amp;format=typescript"</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
 
             <h2 id="cicd-integration">Gate API drift in GitHub Actions</h2>
-<p>This example uses pinned development source. The v3.0.2 download has different baseline and credential behavior. Only use authorized public test URLs without secrets. Review the source license before using it.</p>
+<p>This example uses pinned v3.0.3 source. The v3.0.2 download has different baseline and credential behavior. Only use authorized public test URLs without secrets. Review the source license before using it.</p>
 <p>Set PUBLIC_API_URL to a stable test endpoint serving the proposed API. Checkout does not deploy your pull request. On a trusted workstation with Node 24, replace the example URL with the exact same target and run these commands from your project root.</p>
 <pre><code>git clone https://github.com/jetsontech/SarembokVE.git .sarembok-cli
-git -C .sarembok-cli checkout --detach d9af69271a6c6d8b7be7a13162f5d62747b29c42
+git -C .sarembok-cli checkout --detach 2c1b290d229cedbeb1e99b656d6cc35f2043fdb0
 node .sarembok-cli/bin/sarembok.js audit https://api.example.org/orders --baseline .sarembok/baseline.json --update-baseline</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
 <p>Review and commit the baseline only. Keep the CLI checkout out of version control. Save this workflow as .github/workflows/drift.yml and make the check required for merges.</p>
 <pre><code>name: API drift
@@ -560,7 +560,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jetsontech/SarembokVE
-          ref: d9af69271a6c6d8b7be7a13162f5d62747b29c42
+          ref: 2c1b290d229cedbeb1e99b656d6cc35f2043fdb0
           path: .sarembok-cli
           persist-credentials: false
       - uses: actions/setup-node@v4
