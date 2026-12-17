@@ -12,12 +12,12 @@
  * Antigravity Gemini Fabric - SQLite-WAL Transactional Memory Substrate
  * Sovereign Protocol [DIRECTIVE-01]
  * 
- * Zero-dependency, anchorless edge runtime storage wrapper.
+ * SQLite storage shared with the CLI runtime.
  * Guarantees zero-loss atomic micro-step streaming to disk without holding
  * bulky JSON state trees in active RAM.
  */
 
-import { DatabaseSync } from 'node:sqlite';
+import DatabaseSync from 'better-sqlite3';
 import { randomUUID, createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

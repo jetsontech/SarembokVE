@@ -18,7 +18,7 @@
  * without valid Auditor signatures.
  */
 
-import { createHmac } from 'node:crypto';
+import { createHmac, randomBytes } from 'node:crypto';
 import { AgentRole, AgentStatus, MessageType } from './types.js';
 
 export class AuditorNode {
@@ -27,13 +27,13 @@ export class AuditorNode {
    * @param {string} config.agentId
    * @param {import('../memory/wal_store.js').WalStore} config.walStore
    * @param {import('./bus.js').MessageBus} config.bus
-   * @param {string} [config.auditSecret='SOVEREIGN_AUDIT_SECRET_DIRECTIVE_01']
+   * @param {string} [config.auditSecret] Supply a private key for cross-process verification.
    */
   constructor({
     agentId = 'auditor-primary',
     walStore,
     bus,
-    auditSecret = 'SOVEREIGN_AUDIT_SECRET_DIRECTIVE_01'
+    auditSecret = process.env.SAREMBOK_AUDIT_SECRET || randomBytes(32).toString('hex')
   }) {
     this.agentId = agentId;
     this.walStore = walStore;

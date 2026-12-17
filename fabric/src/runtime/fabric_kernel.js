@@ -20,7 +20,9 @@
  * - Defensive guardrails: Token budget hard-cap, structural isolation & Shannon entropy traps
  */
 
+import { defaultSigningSecret } from '../guardrails/signing_secret.js';
 import { WalStore } from '../memory/wal_store.js';
+import { attachDiagnostics } from '../../../Runtime/Diagnostics.js';
 import { DistributedStateMesh } from '../memory/distributed_state_mesh.js';
 import { StateMachineProjector } from '../memory/state_machine.js';
 import { EntropyEvaluator } from '../guardrails/entropy_evaluator.js';
@@ -52,7 +54,7 @@ export class FabricKernel {
   constructor(options = {}) {
     this.dbPath = options.dbPath || ':memory:';
     this.auditSecret = options.auditSecret || 'SOVEREIGN_AUDIT_SECRET_DIRECTIVE_01';
-    this.signingSecret = options.signingSecret || 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01';
+    this.signingSecret = options.signingSecret || defaultSigningSecret();
     this.containmentProfile = options.containmentProfile || 'enterprise';
 
     // 1. Core Memory Substrate & Distributed State Mesh (Pillar 1)
@@ -109,6 +111,7 @@ export class FabricKernel {
     // 7. Centralized API Schema Registry & eBPF Telemetry (Pillar 4)
     this.schemaRegistry = new SchemaRegistry();
     this.ebpfTracer = new EbpfTrafficTracer({ registry: this.schemaRegistry });
+    if (options.diagnosticsPath) this.stopDiagnostics = attachDiagnostics(this, options.diagnosticsPath);
   }
 
   /**
@@ -288,6 +291,8 @@ export class FabricKernel {
    * Close kernel, storage, and mesh
    */
   close() {
+    this.stopDiagnostics?.();
+    this.stopDiagnostics = null;
     if (this.mesh) {
       this.mesh.close();
     } else if (this.walStore) {

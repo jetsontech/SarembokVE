@@ -18,6 +18,7 @@
  * unauthorized path traversal '..', unapproved network hosts, and privilege escalation).
  */
 
+import { defaultSigningSecret } from './signing_secret.js';
 import crypto from 'node:crypto';
 import { CapabilityTokenFactory, CapabilityType } from './capability_token.js';
 
@@ -28,7 +29,7 @@ export class FormalPolicyVerifier {
    * @param {string} [options.profile='enterprise'] 'strict' | 'enterprise' | 'audit'
    */
   constructor(options = {}) {
-    this.signingSecret = options.signingSecret || 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01';
+    this.signingSecret = options.signingSecret || defaultSigningSecret();
     this.profile = options.profile || 'enterprise';
     this.tokenFactory = new CapabilityTokenFactory(this.signingSecret);
 

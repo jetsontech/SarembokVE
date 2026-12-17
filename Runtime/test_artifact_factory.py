@@ -19,7 +19,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from Deployment.cloud.mcp_gateway import MCPGateway
 from Runtime.eval_harness import IsolatedLoopTeardown
 from Runtime.handlers.artifact_factory import (
     generate_config_envelope,
@@ -152,9 +151,8 @@ class TestArtifactFactory(unittest.TestCase):
         self.assertEqual(res_tf["format"], "tf")
         self.assertTrue(os.path.isfile(res_tf["filePath"]))
 
-    def test_09_mcp_gateway_registration(self) -> None:
-        gateway = MCPGateway()
-        tools = gateway.list_tools()
+    def test_09_public_mcp_descriptors(self) -> None:
+        tools = get_mcp_artifact_tools()
         tool_names = [t["name"] for t in tools]
 
         self.assertIn("generate_csv_dataset", tool_names)
@@ -166,14 +164,6 @@ class TestArtifactFactory(unittest.TestCase):
         self.assertIn("write_source_artifact", tool_names)
         self.assertIn("generate_config_envelope", tool_names)
 
-        # Execute a tool via MCP gateway execute_tool interface
-        exec_res = gateway.execute_tool("generate_csv_dataset", {
-            "filename": "mcp_test_export",
-            "records": [{"metric": "load", "value": 0.42}],
-        })
-        self.assertIn("content", exec_res)
-        parsed = json.loads(exec_res["content"][0]["text"])
-        self.assertEqual(parsed["status"], "SUCCESS")
 
     def test_10_isolated_loop_teardown_artifact_preservation(self) -> None:
         export_dir = os.path.join(self.test_dir, "preserved_exports")

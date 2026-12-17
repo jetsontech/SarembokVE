@@ -35,6 +35,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
+import { doctor, observation } from '../Runtime/Diagnostics.js';
 const args = process.argv.slice(2);
 const command = args[0];
 
@@ -81,7 +82,7 @@ const commands = {
     desc: 'Run a drift-detection gate against your committed contract baseline (or export logs)'
   },
   health: {
-    desc: 'Query status of local runtime and engine layers'
+    desc: 'Check session broker and advertised scope count'
   },
   cluster: {
     desc: 'Inspect Raft consensus cluster status and state mesh topology'
@@ -135,6 +136,7 @@ function printHelp() {
   console.log(`  \x1b[32mspec <url>\x1b[0m               ${commands.spec.desc}`);
   console.log(`  \x1b[32maudit <url>\x1b[0m              ${commands.audit.desc}`);
   console.log(`  \x1b[32maudit export [--format]\x1b[0m  Export compliant tamper-proof audit trail (JSON/CSV)`);
+  console.log('  doctor [--production] [--providers] [--json]   Inspect local and optional remote evidence');
   console.log(`  \x1b[32mhealth\x1b[0m                   ${commands.health.desc}\n`);
 }
 
@@ -145,7 +147,7 @@ if (!command || args.includes('--help') || args.includes('-h')) {
 
 function runProcess(cmd, procArgs, options = {}) {
   const child = spawn(cmd, procArgs, {
-    cwd: ROOT_DIR,
+    cwd: options.cwd ?? ROOT_DIR,
     stdio: 'inherit',
     env: { ...process.env, ...options.env },
     shell: false
@@ -161,6 +163,14 @@ function runProcess(cmd, procArgs, options = {}) {
 }
 
 switch (command) {
+  case 'doctor': {
+    const flags = args.slice(1);
+    if (flags.some(x => !['--production','--json','--providers'].includes(x))) {
+      console.error('Usage: sarembok doctor [--production] [--providers] [--json]');
+      process.exitCode = 2;
+    } else await doctor(flags);
+    break;
+  }
   case 'engine': {
     const sub = args[1];
     if (sub === 'start') {
@@ -195,11 +205,11 @@ switch (command) {
 
     if (sub === 'status') {
       const status = sandbox.getStatus();
-      console.log(`\x1b[1m\x1b[36m🛡️  NVIDIA OpenShell Security Control Plane Status\x1b[0m\n`);
+      console.log(`\x1b[1m\x1b[36m🛡️  Local OpenShell-compatible policy configuration\x1b[0m\n`);
       console.log(`  Engine:               ${status.openshell_engine}`);
       console.log(`  Active Profile:       \x1b[32m${status.active_profile}\x1b[0m`);
-      console.log(`  Read-Only Root:       ${status.read_only_root ? '✔ Enforced' : '✕ Disabled'}`);
-      console.log(`  Secret Zero Tokens:   ${status.secret_zero_registered_tokens} credentials masked`);
+      console.log(`  Read-Only Root:       ${status.read_only_root ? 'Requested (OS enforcement unverified)' : '✕ Disabled'}`);
+      console.log(`  Secret Zero Tokens:   ${status.secret_zero_registered_tokens} registered keys (masking untested)`);
       console.log(`  Pending HITL Gates:   ${status.pending_hitl_approvals} actions awaiting approval`);
       console.log(`  Deny Command Rules:   ${status.deny_patterns_count} deterministic AST & regex signatures`);
       console.log(`  Allowed Domains:      ${status.allowed_domains.join(', ')}\n`);
@@ -284,7 +294,7 @@ switch (command) {
       let pathPrefix = process.cwd();
       let ttl = 3600;
       let agentId = 'worker';
-      let secret = process.env.SAREMBOK_CAPABILITY_SECRET || 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01';
+      let secret = process.env.SAREMBOK_CAPABILITY_SECRET;
 
       for (let i = 2; i < args.length; i++) {
         if (args[i] === '--scope' && i + 1 < args.length) {
@@ -305,6 +315,7 @@ switch (command) {
         }
       }
 
+      if (!secret?.trim()) throw new Error("Configure SAREMBOK_CAPABILITY_SECRET before issuing cross-process tokens.");
       const factory = new CapabilityTokenFactory(secret);
       const token = factory.mintToken({
         agentId,
@@ -357,11 +368,11 @@ switch (command) {
       console.log(`\x1b[32m✔ Semantic reasoning cache cleared.\x1b[0m`);
     } else {
       const stats = cache.getStats();
-      console.log(`\x1b[1m\x1b[35mSemantic Reasoning Cache Statistics (Phase 1):\x1b[0m`);
+      console.log(`\x1b[1m\x1b[35mLocal cache (retained rows, corrected counters only):\x1b[0m`);
       console.log(`  Cached Reasoning Entries:  ${stats.total_cached_entries}`);
       console.log(`  Total Cache Hits:          ${stats.total_cache_hits}`);
       console.log(`  Estimated Tokens Saved:    \x1b[32m${stats.total_tokens_saved.toLocaleString()}\x1b[0m tokens`);
-      console.log(`  Estimated Cost Reduction:  \x1b[36m${stats.estimated_savings_usd}\x1b[0m`);
+      console.log(`  Estimated at $${stats.usd_per_thousand}/1K tokens:  \x1b[36m${stats.estimated_savings_usd}\x1b[0m`);
     }
     cache.close();
     break;
@@ -370,12 +381,12 @@ switch (command) {
   case 'router': {
     const router = new ModelFallbackRouter();
     const route = router.getActiveRoute();
-    console.log(`\x1b[1m\x1b[34mModel Fallback & Graceful Degradation Router:\x1b[0m`);
-    console.log(`  Active Route:          \x1b[32m${route.active_model}\x1b[0m`);
+    console.log(`\x1b[1m\x1b[34mLocal model configuration (no provider requests):\x1b[0m`);
+    console.log(`  Initial Route:          \x1b[32m${route.active_model}\x1b[0m`);
     console.log(`  Primary Frontier:      ${route.primary}`);
     console.log(`  Secondary Fast Tier:   ${route.secondary}`);
     console.log(`  Local Sovereign Tier:  ${route.local_sovereign}`);
-    console.log(`  Tripped Circuit Count: ${JSON.stringify(route.failure_states)}`);
+    console.log(`  Process failures: ${JSON.stringify(route.failure_states)}`);
     router.close();
     break;
   }
@@ -384,7 +395,7 @@ switch (command) {
     const hitl = new HITLTrigger();
     const list = hitl.listPending();
     if (list.length === 0) {
-      console.log(`\x1b[32m✔ No pending HITL authorization requests.\x1b[0m All systems nominal.`);
+      console.log(`\x1b[32m✔ No pending HITL authorization requests.\x1b[0m Local queue only.`);
     } else {
       console.log(`\x1b[1m\x1b[33mPending Human-In-The-Loop (HITL) Authorizations:\x1b[0m\n`);
       for (const item of list) {
@@ -441,7 +452,7 @@ switch (command) {
       process.exit(1);
     }
     const forwardArgs = args.slice(1);
-    runProcess('node', [path.join(ROOT_DIR, 'bin', 'sarembok.js'), 'spec', ...forwardArgs]);
+    runProcess('node', [path.join(ROOT_DIR, 'bin', 'sarembok.js'), 'spec', ...forwardArgs], { cwd: process.cwd() });
     break;
   }
 
@@ -453,7 +464,7 @@ switch (command) {
       const exporter = new AuditExporter();
       const res = exporter.writeToFile(out, format);
       exporter.close();
-      console.log(`\x1b[32m✔ Audit trail exported successfully:\x1b[0m ${res.path} (${res.records} tamper-proof records)`);
+      console.log(`\x1b[32m✔ Audit trail exported successfully:\x1b[0m ${res.path} (${res.records} records)`);
       break;
     }
 
@@ -463,7 +474,7 @@ switch (command) {
       process.exit(1);
     }
     const forwardArgs = args.slice(1);
-    runProcess('node', [path.join(ROOT_DIR, 'bin', 'sarembok.js'), 'audit', ...forwardArgs]);
+    runProcess('node', [path.join(ROOT_DIR, 'bin', 'sarembok.js'), 'audit', ...forwardArgs], { cwd: process.cwd() });
     break;
   }
 
@@ -475,13 +486,13 @@ switch (command) {
     break;
   }
 
+  case 'registry':
   case 'cluster': {
-    const kernel = new FabricKernel({ dbPath: ':memory:' });
-    const status = kernel.mesh.getClusterStatus();
-    console.log(`\x1b[34m[Sarembok Cluster Mesh]\x1b[0m Node: ${status.nodeId} | Mode: ${status.mode} | Role: ${status.role}`);
-    console.log(`  Term: ${status.currentTerm} | Log Entries: ${status.logLength} | Commit Index: ${status.commitIndex}`);
-    console.log(`  Active Peers: ${status.peers.length > 0 ? status.peers.join(', ') : 'None (Standalone Node)'}`);
-    kernel.close();
+    const data = observation();
+    const value = command === 'cluster' ? data.cluster : data.services;
+    console.log(JSON.stringify({ source: 'local runtime snapshot', state: data.state,
+      observedAt: data.observedAt, installation: data.installation, [command]: value ?? null }, null, 2));
+    if (data.state !== 'recent') process.exitCode = 1;
     break;
   }
 
@@ -534,13 +545,7 @@ switch (command) {
     break;
   }
 
-  case 'registry': {
-    const registry = new SchemaRegistry();
-    console.log(`\x1b[34m[Sarembok Cloud-Native Schema Registry]\x1b[0m Playwright CDP & OpenAPI 3.1 Mesh`);
-    console.log(`  Registry Status: ACTIVE | Ingestion Sources: Playwright CDP network interception, Webhooks, CI Contract Gates`);
-    console.log(`  Registered Services: 0 active continuous endpoints on local node`);
-    break;
-  }
+
 
   default:
     console.error(`\x1b[31mUnknown command:\x1b[0m ${command}`);

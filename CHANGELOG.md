@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [3.0.3] - 2026-12-14
+
+- Breaking CLI change — authenticated extraction options are disabled. Use public, authorized targets without credentials.
+- Breaking audit change — missing, legacy or mismatched baselines fail with exit 2. Review and initialize with --update-baseline outside CI. Fresh comparisons require verified=true and cached=false.
+- Expand drift detection for local references, response types, enums and required parameters. Review newly reported differences before accepting updated baselines.
+
+- Add doctor, structured session checks and opt-in Gemini metadata checks. Health now emits JSON and reports advertised methods only.
+- Read registry and cluster observations from an explicitly configured local runtime. Missing and stale snapshots never report healthy.
+- Preserve cached payloads on upgrade. Reset counters that included writes. Savings estimates apply to retained rows only.
+- Isolate evaluation cache and router fixtures. Report fallback attempt timing and use configurable Flash Lite defaults.
+- Use the packaged SQLite driver in the fabric store and read the MCP version from the distribution.
+
+## [3.0.2] - 2026-12-13
+
+- Expose the SDK on package import without starting the CLI. Both executable names remain unchanged. Repair SDK tool calls and contract SVG exports.
+- Separate GitHub Packages from trusted npm publication. Check release identity and distribution contents.
+- Install composite action dependencies and propagate profile errors.
+- Align crawler files, improve mobile controls and handle cancelled microphone requests.
+- Public CLI and action only. Enterprise deployment requires separate qualification.
+
+## [3.0.1] - Historical tag
+
+- The npm registry lists 3.0.1. No separate GitHub Release was found.
+- Registry gitHead b27795d differs from tag f70d0d2. Verify artifact lineage before attributing changes.
+
 ## [3.0.0] - 2026-10-27
 
 ### Added

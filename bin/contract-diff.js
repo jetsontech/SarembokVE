@@ -23,16 +23,40 @@
 
 const METHODS = /^(get|post|put|patch|delete|head|options)$/i;
 
-function collect(schema, prefix, set, depth) {
-    if (!schema || typeof schema !== 'object' || depth > 4) return;
-    if (schema.properties && typeof schema.properties === 'object') {
-        for (const key of Object.keys(schema.properties)) {
-            const child = schema.properties[key] || {};
-            set.add(`${prefix}.${key}:${child.type || 'any'}`);
-            collect(child, `${prefix}.${key}`, set, depth + 1);
-        }
+function resolveLocal(spec, node) {
+    const seen = new Set();
+    while (node?.$ref) {
+        const ref = node.$ref;
+        if (!ref.startsWith('#/') || seen.has(ref)) throw Error('Unsupported reference');
+        seen.add(ref);
+        node = ref.slice(2).split('/').reduce((obj, part) => {
+            const key = part.replaceAll('~1','/').replaceAll('~0','~');
+            if (!obj || !Object.hasOwn(obj,key)) throw Error('Missing local reference');
+            return obj[key];
+        },spec);
     }
-    if (schema.items) collect(schema.items, `${prefix}[]`, set, depth + 1);
+    return node;
+}
+
+function collect(spec, raw, prefix, set, ancestors = new Set()) {
+    const schema = resolveLocal(spec,raw);
+    if (!schema || typeof schema !== 'object') return;
+    if (ancestors.has(schema)) return;
+    if (ancestors.size > 48 || set.size > 50000) throw Error('Schema exceeds analysis budget');
+    ancestors.add(schema);
+    if (schema.enum) set.add(prefix + ':enum=' + JSON.stringify([...schema.enum].sort()));
+    if (schema.nullable) set.add(prefix + ':nullable');
+    for (const [key,value] of Object.entries(schema.properties || {})) {
+        const child = resolveLocal(spec,value) || {};
+        const field = prefix + '.' + key;
+        set.add(field + ':' + (Array.isArray(child.type) ? [...child.type].sort().join('|') : child.type || 'any'));
+        collect(spec,child,field,set,ancestors);
+    }
+    if (schema.items) {
+        set.add(prefix + '[]:' + (resolveLocal(spec,schema.items)?.type || 'any'));
+        collect(spec,schema.items,prefix + '[]',set,ancestors);
+    }
+    ancestors.delete(schema);
 }
 
 function fingerprint(spec) {
@@ -43,12 +67,26 @@ function fingerprint(spec) {
             if (!METHODS.test(method)) continue;
             const op = paths[p][method] || {};
             const set = new Set();
+            const parameters = new Map();
+            for (const raw of [...(paths[p].parameters || []), ...(op.parameters || [])]) {
+                const param = resolveLocal(spec,raw);
+                parameters.set(param.in + ':' + param.name, param);
+            }
+            for (const [key,param] of parameters) {
+                const schema = resolveLocal(spec,param.schema);
+                const prefix = 'param:' + key;
+                set.add(prefix + ':' + (schema?.type || 'any'));
+                if (param.required) set.add('required:' + prefix);
+                collect(spec,schema,prefix,set);
+            }
             const responses = op.responses || {};
             for (const code of Object.keys(responses)) {
                 set.add(`status:${code}`);
-                const content = (responses[code] || {}).content || {};
+                const content = (resolveLocal(spec,responses[code]) || {}).content || {};
                 for (const ct of Object.keys(content)) {
-                    collect((content[ct] || {}).schema, code, set, 0);
+                    const schema = resolveLocal(spec,content[ct]?.schema);
+                    if (schema?.type) set.add(code + ':root=' + schema.type);
+                    collect(spec,schema,code,set);
                 }
             }
             out[`${method.toUpperCase()} ${p}`] = Array.from(set).sort();
@@ -70,11 +108,14 @@ function diff(baseline, current) {
         }
         const now = new Set(cur[key]);
         for (const f of base[key]) {
-            if (!now.has(f)) breaking.push(`${key}: removed or retyped ${f}`);
+            if (!now.has(f) && !f.startsWith("required:param:")) breaking.push(`${key}: removed or retyped ${f}`);
         }
         const was = new Set(base[key]);
         for (const f of cur[key]) {
-            if (!was.has(f)) additive.push(`${key}: new ${f}`);
+            if (was.has(f)) continue;
+            if (f.startsWith("required:param:") || f.endsWith(":nullable") || f.includes(":enum=")) {
+                breaking.push(key + ": review constraint " + f);
+            } else additive.push(`${key}: new ${f}`);
         }
     }
     for (const key of Object.keys(cur)) {

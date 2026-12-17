@@ -21,8 +21,8 @@ import sqlite3 from 'better-sqlite3';
 export class ModelFallbackRouter {
   constructor(options = {}) {
     this.dbPath = options.dbPath || 'sarembok_memory.db';
-    this.primaryModel = options.primaryModel || 'gemini-3.1-flash';
-    this.secondaryModel = options.secondaryModel || 'gemini-2.5-flash';
+    this.primaryModel = options.primaryModel || process.env.SAREMBOK_PRIMARY_MODEL || 'gemini-3.1-flash-lite';
+    this.secondaryModel = options.secondaryModel || process.env.SAREMBOK_SECONDARY_MODEL || 'gemini-3.5-flash-lite';
     this.localModel = options.localModel || 'ollama/llama3.2';
     
     this.failureThreshold = options.failureThreshold || 3;
@@ -56,20 +56,24 @@ export class ModelFallbackRouter {
   async executeWithFallback(executionFn) {
     const fallbackTier = [this.primaryModel, this.secondaryModel, this.localModel];
 
+    const attempts = [];
     for (let i = 0; i < fallbackTier.length; i++) {
       const targetModel = fallbackTier[i];
 
+      const start = performance.now();
       try {
         const result = await executionFn(targetModel);
         // Reset failure count on success
         this.failureCounts.set(targetModel, 0);
         this.activeModel = targetModel;
         return {
+          attempts: [...attempts, { model: targetModel, ok: true, ms: Math.round(performance.now()-start) }],
           modelUsed: targetModel,
           tier: i === 0 ? 'PRIMARY' : (i === 1 ? 'SECONDARY' : 'LOCAL_SOVEREIGN'),
           result
         };
       } catch (err) {
+        attempts.push({ model: targetModel, ok: false, ms: Math.round(performance.now()-start) });
         const isRateLimitOrOutage = /429|503|rate\s*limit|quota|overloaded|unavailable/i.test(err.message);
         const currentFailures = (this.failureCounts.get(targetModel) || 0) + 1;
         this.failureCounts.set(targetModel, currentFailures);
@@ -88,11 +92,12 @@ export class ModelFallbackRouter {
           nextModel === 'STATE_PAUSED' ? 'SUSPENDED_AWAITING_RECOVERY' : 'ROUTED_TO_FALLBACK'
         );
 
-        console.warn(`\x1b[33m[Model Router]\x1b[0m ${targetModel} encountered error (${err.message}). Tripping circuit breaker -> ${nextModel}`);
+        console.warn(`\x1b[33m[Model Router]\x1b[0m ${targetModel} encountered error (${err.message}). Trying fallback -> ${nextModel}`);
 
         if (i === fallbackTier.length - 1) {
           // All models failed: Clean state suspension
           return {
+            attempts,
             status: 'STATE_SUSPENDED',
             error: `All inference tiers exhausted. Cleanly suspended agent state until API recovers. Last error: ${err.message}`,
             recovering: true

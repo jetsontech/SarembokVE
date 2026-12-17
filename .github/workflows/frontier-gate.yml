@@ -47,7 +47,28 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sarembok-frontier-qa-${{ github.run_id }}
-          path: qa-harness/artifacts/
-          if-no-files-found: warn
-          retention-days: 14
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: Runtime/requirements.txt
+
+      - name: Install runtime dependencies
+        timeout-minutes: 3
+        run: pip install -r Runtime/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate public distribution
+        run: |
+          npm ci
+          npm test
+          node scripts/check-release.mjs
+          python -m compileall -q Runtime
+      - name: Agent tool-calling evaluation harness, task distribution, artifact factory, and silicon hardening
+        timeout-minutes: 3
+        run: |
+          python -m unittest \
+            Runtime/test_eval_harness.py \
+            Runtime/test_stress_retrieval_and_quorum.py \
+            Runtime/test_artifact_factory.py \
+            Runtime/test_enterprise_silicon_hardening.py

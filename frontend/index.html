@@ -9,8 +9,8 @@
       }
     </script>
     <!-- Primary Exact-Match & Entity Meta Tags -->
-    <title>SarembokVE (Sarembok) — Distributed AI Compute &amp; Agent Orchestration</title>
-    <meta name="description" content="SarembokVE (Sarembok) is an AI-native execution runtime for distributed compute, deterministic multi-agent orchestration, zero-trust execution, and OpenAPI contract governance.">
+    <title>SarembokVE | OpenAPI spec synthesis and drift gating</title>
+    <meta name="description" content="Generate draft OpenAPI specifications from observed API traffic and detect breaking changes in GitHub Actions.">
     <meta name="application-name" content="SarembokVE">
     <link rel="canonical" href="https://sarembok.com/">
 
@@ -156,7 +156,7 @@
             gap: 0;
             overflow: hidden;
             transition: grid-template-columns 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            background: #020408;
+            background: #030508;
             position: relative;
         }
 
@@ -769,7 +769,7 @@
             font-family: var(--font-display);
             font-size: 17px;
             font-weight: 600;
-            color: #f1f5f9;
+            color: #f8fafc;
             letter-spacing: -0.01em;
             margin: 14px 0 8px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -979,7 +979,7 @@
             font-family: var(--font-mono);
             font-size: 13px;
             font-weight: 600;
-            color: #f1f5f9;
+            color: #f8fafc;
         }
 
         /* ====== REAL-TIME MULTI-SECTOR MATRIX TABLE ====== */
@@ -1367,7 +1367,7 @@
 
         .model-select-badge select option {
             background: #0b1120;
-            color: #f1f5f9;
+            color: #f8fafc;
         }
 
         .demo-action-btn {
@@ -1982,9 +1982,9 @@
             letter-spacing: 0.5px;
             text-transform: uppercase;
         }
-        .method-pill.get { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .method-pill.get { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
         .method-pill.post { background: rgba(2, 132, 199, 0.2); color: #38bdf8; border: 1px solid rgba(2, 132, 199, 0.4); }
-        .method-pill.put { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .method-pill.put { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); }
         .method-pill.delete { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
 
         /* ====== COMMAND PALETTE ====== */
@@ -2233,9 +2233,231 @@
             }
         }
     </style>
+<style id="focus-style">
+body .top-bar-left{gap:18px!important}
+body #focusIntro,body #chat-input,body #focusIntro h1,body #focusIntro p,body #navFocus{font-family:Arial,sans-serif!important}
+body .input-row{flex-wrap:wrap!important}
+body #console-voice-status{position:static!important;order:4;flex:1 0 100%!important;justify-content:center;max-width:100%;white-space:normal;font-size:11px!important}
+body .input-row #chat-input{width:0!important;min-width:0!important}
+body .input-row #dialogue-mic-btn,body .input-row #send-btn{width:auto!important;white-space:nowrap;min-height:44px}
+body .top-bar #navFocus{margin-left:6px}
+body .console-layout{height:var(--composer-viewport-height,100vh)!important;min-height:0!important}
+body #view-console-panel{min-height:0;overflow:hidden}
+body .input-area{flex:none!important}
+body .composer-pills-bar{display:flex;flex-wrap:nowrap!important}
+body .composer-pills-bar>*{flex-shrink:0}
+body .top-bar .logo-mark{white-space:nowrap}
+@media(max-width:768px){
+body #view-console-panel{grid-column:1/-1!important;grid-row:2!important}
+body .console-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}
+body .top-bar{min-height:56px}
+body .top-bar-left{gap:4px!important}
+body .input-row #chat-input{padding-inline:0!important}
+body .top-bar .logo-mark{font-size:12px!important}
+body #focusIntro h1{font-size:26px}
+}
+body .top-bar{padding:0 4vw!important;background:#0b121e!important;border-bottom:1px solid #202e3e!important}
+body .top-bar .logo-mark{font:700 15px system-ui!important;letter-spacing:.06em!important;color:#e8fff9!important;-webkit-text-fill-color:#e8fff9!important}
+body .top-bar .logo-tag,body .top-bar .mobile-menu-btn,body .top-bar .console-main-site,body .floating-edge-tab,body #rail-toggle-left,body #peek-tab-left,body #peek-tab-right{display:none!important}
+#focusNav{background:#111e2c;color:white;border:1px solid #365267;padding:18px;border-radius:18px;width:min(370px,90vw);margin:auto;max-height:85dvh;overflow:auto}
+#focusNav::backdrop{background:#020910b8}
+#focusNav .view-nav-tabs{position:static!important;display:grid!important;grid-template-columns:1fr 1fr;gap:6px;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;width:100%!important;height:auto!important;max-height:none!important;padding:10px 0!important}
+#focusNav .view-tab{display:flex!important;font:14px system-ui!important;min-height:44px;color:#d3e6f5!important;align-items:center;text-decoration:none}
+#focusNav button,#navFocus,#focusTools{cursor:pointer;color:#dbf5f1;background:#182937;border:1px solid #304452;border-radius:12px;padding:9px 14px;font:14px system-ui}
+#focusTools{font-size:22px;min-width:44px;height:44px;padding:0}
+#focusTools[aria-expanded=true]{transform:rotate(45deg)}
+body:not(.show-tools) .quick-target-bar,body:not(.show-tools) .composer-pills-bar,body:not(.show-tools) #welcome-demo-card{display:none!important}
+#focusIntro{margin:auto;text-align:center;padding:24px 0}
+#focusIntro svg{width:112px;fill:#7de1cd}
+#focusIntro h1{font:550 clamp(26px,4vw,46px)/1.2 system-ui;letter-spacing:-.045em;color:#f0f6fa;margin:22px auto 10px}
+#focusIntro p{font:16px/1.6 system-ui;color:#a3b6c7}
+body.show-tools #focusIntro,#focusIntro.gone{display:none}
+body #view-console-panel{background:radial-gradient(ellipse at 50% 39%,#102834 0%,#0b1421 47%,#0b121e 85%)!important;min-width:0}
+body #conversation-scroll{display:flex;flex-direction:column;padding-inline:max(16px,calc((100% - 820px)/2))!important;min-height:0}
+#conversation-scroll>*{flex-shrink:0}
+body .input-area{background:none!important;border:0!important;width:100%!important;padding:12px 16px max(24px,env(safe-area-inset-bottom))!important}
+body .floating-composer-card{max-width:820px!important;margin:auto!important;background:#142330!important;border:1px solid #385160!important;border-radius:22px!important;box-shadow:0 12px 42px #0003!important}
+body .input-row{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+body #chat-input{min-width:0!important;flex:1!important;font:16px system-ui!important;order:1}
+body #dialogue-mic-btn{order:2}
+body #send-btn{order:3;background:#8ce6d0!important;color:#0a2531!important;border:none!important}
+body #hud-live-2way-btn{display:none!important}
+body .composer-pills-bar{overflow:auto;max-width:100%}
+@media(max-width:760px){
+body .top-bar #connection-status,body .top-bar .rail-toggle-group{display:none!important}
+body .input-area{padding:8px 6px max(10px,env(safe-area-inset-bottom))!important}
+body .floating-composer-card{padding:6px!important}
+body .input-row{padding:0!important;gap:4px!important}
+body .input-row #dialogue-mic-btn,body .input-row #send-btn{width:auto!important;flex:0 0 auto!important}
+body .input-row{flex-wrap:wrap!important}
+body .input-row #console-voice-status{order:4;flex-basis:100%!important;justify-content:center}
+body #send-btn,body #dialogue-mic-btn{min-width:44px!important;padding:4px!important;font-size:12px!important;min-height:44px!important}
+#focusIntro p{font-size:14px}
+}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const nav=document.querySelector('#focusNav');
+ nav.addEventListener('click',e=>{if(e.target.closest('.view-tab'))nav.close()});
+ const intro=document.querySelector('#focusIntro'),scroll=document.querySelector('#conversation-scroll');
+
+ const note=scroll.querySelector('.msg-group:not([id])');
+ if(note)note.style.display="none";
+ new MutationObserver(records=>{if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1)))intro.classList.add('gone')}).observe(scroll,{childList:true});
+});
+</script>
+<style id="sarembok-playground">
+body .console-layout,body .console-layout .top-bar,body #view-console-panel{background:#030508!important;color:#f8fafc!important}
+body .console-layout::before{display:none!important}
+body .top-bar{border-bottom:1px solid #12192a!important}
+body .top-bar .logo-mark{font:700 15px Arial,sans-serif!important;letter-spacing:.04em!important;-webkit-text-fill-color:#f8fafc!important}
+body .top-bar .logo-mark::before{content:"";display:inline-block;background:#38bdf8;width:10px;height:14px;transform:skew(-16deg);margin-right:9px;vertical-align:-1px}
+body #focusIntro svg{width:68px;height:58px}body #chat-input{font:16px Arial!important}body #focusIntro h1{letter-spacing:-.055em!important}body #focusIntro p{font-family:Arial!important}
+body #focusIntro h1{font:650 clamp(32px,5vw,68px)/1.12 Arial,sans-serif!important;letter-spacing:-.045em;color:#f8fafc}
+body #focusIntro p{color:#94a3b8;margin:14px auto;max-width:90%}
+body .floating-composer-card{background:#0a0e18!important;border:1px solid #29364b!important;box-shadow:none!important;border-radius:16px!important}
+body .input-row,body #chat-input{background:transparent!important;border:0!important;box-shadow:none!important;color:#f8fafc!important}
+body .floating-composer-card:focus-within{outline:2px solid #38bdf8}
+body #chat-input::placeholder{color:#94a3b8}
+body #chat-input{padding-left:10px!important}
+body #send-btn{background:#38bdf8!important;color:#030508!important;font-weight:700!important}
+body #focusTools,body #navFocus,body #focusNav,body #focusNav button,body .top-bar .rail-toggle-btn,body #dialogue-mic-btn:not(.active){background:#0a0e18!important;border-color:#29364b!important;color:#f8fafc!important;font-family:Arial,sans-serif!important}
+body #console-voice-status,body #connection-text{color:#94a3b8!important}
+body .msg-body{color:#f8fafc}
+body #focusNav .view-tab{color:#f8fafc!important}
+body #focusNav .view-tab:hover{background:#12192a!important}
+body #focusTools[aria-expanded=true]{background:#12192a!important}
+@media(max-width:420px){body #focusIntro h1{font-size:31px!important}body #focusIntro p{font-size:15px}body #chat-input{padding-left:4px!important}}
+</style>
 </head>
-<body>
-    <script type="module" src="/js/platform-capabilities.js"></script>
+<body><style>
+#svHome{display:none}
+html.svVerify body>:not(#svHome){display:none!important}
+html.svVerify #svHome{display:block!important;position:fixed;inset:0;overflow:auto;background:#030508;color:#f3f8ff;font:16px/1.55 system-ui;text-align:left;padding:0 6vw calc(64px + env(safe-area-inset-bottom));z-index:10000;touch-action:pan-y pinch-zoom}
+#svHome *{box-sizing:border-box;min-width:0}
+#svHome article{max-width:1120px;margin:auto}
+#svHome .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:24px 0}
+#svHome a,#svHome strong{color:#00f0ff;text-decoration:none}
+#svHome a:hover{text-decoration:underline}
+#svHome .split{display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;padding:7vh 0}
+#svHome h1{font:650 clamp(36px,5vw,74px)/1.04 system-ui;letter-spacing:-.055em;margin:20px 0;color:white}
+#svHome h2{font:600 26px/1.2 system-ui;letter-spacing:-.03em;margin:16px 0}
+#svHome p{color:#bac9db;margin:14px 0;max-width:75ch}
+#svHome section{border-top:1px solid #223242;padding:26px 0}
+#svHome .card,#svHome pre{background:#09121c;border:1px solid #24384f;border-radius:14px;padding:clamp(15px,2vw,32px)}
+#svHome pre{overflow:auto;white-space:pre;font:14px/1.7 monospace;margin:16px 0;color:#e3efff}
+#svHome small{font:600 12px/1.6 monospace;letter-spacing:.08em;color:#91a8c2}
+#svHome button,#svHome input{font:inherit;padding:12px 14px;border-radius:8px;border:1px solid #32526b;background:#07121f;color:white;min-height:46px}
+#svHome button{background:#00f0ff;color:#00121b;font-weight:650;cursor:pointer}
+#svHome input{flex:1 1 210px}
+#svHome form{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+#svHome button:disabled{opacity:.6}
+#svHome code{overflow-wrap:anywhere;color:#c1ddff}
+@media(max-width:800px){#svHome .split{grid-template-columns:100%;padding:30px 0}#svHome .row{gap:12px;font-size:14px}#svHome form button{width:100%}}
+</style>
+<script>
+if(!/[?&](chat|account|mode|voice|session|view)(=|&|$)/.test(location.search)&&location.hash!=='#chat')document.documentElement.classList.add('svVerify');
+</script>
+<div id="svHome"><article>
+<div class="row"><b style="margin-right:auto;font-size:20px"><strong>∕∕</strong> SarembokVE</b><a href="#svCI">GitHub Actions</a><a href="#svTrust">Security</a><a href="/?chat=1">Chat &amp; voice ↗</a></div>
+<section class="split"><div>
+<small>01 / SPEC SYNTHESIS + DRIFT GATING</small>
+<h1>Map your API.<br><strong>Catch breaking changes.</strong></h1>
+<p>Generate a draft OpenAPI spec from observed traffic. Compare it with a reviewed baseline and stop a pull request when the response contract breaks.</p>
+<form id="svForm"><input id="svURL" aria-label="Authorized public HTTPS URL" placeholder="https://api.example.org/orders" type="url" autocomplete="off" required><button>Generate spec</button></form>
+<p style="font-size:14px">Only submit public HTTPS URLs you have permission to test. No secrets, private hosts or query strings. <a href="#svTrust">How it works ↓</a></p>
+<div role="status" id="svStatus"></div></div>
+<div class="card"><small>02 / DRIFT REPORT · SAMPLE DATA</small>
+<h2>GET /orders</h2>
+<p style="color:#ffad8c">Breaking change · gate exits 1</p>
+<pre><span style="color:#ffad8c">− 200.id    integer</span>
+<strong>+ 200.id    string</strong></pre>
+<p>A client expecting a number now receives text. Check the provider before accepting a new baseline.</p>
+<details><summary>View engine output</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  "breaking": [
+    "GET /orders: removed or retyped 200.id:integer"
+  ],
+  "additive": [
+    "GET /orders: new 200.id:string"
+  ]
+}</pre></details>
+<p>Computed by <a href="https://github.com/jetsontech/SarembokVE/blob/d9af69271a6c6d8b7be7a13162f5d62747b29c42/bin/contract-diff.js">contract-diff.js</a> using two synthetic specs.</p>
+<a id="svReport" download="orders-drift.json">Download specs and report ↓</a></div></section>
+<section id="svCI"><small>03 / CONTINUOUS INTEGRATION</small><h2>Gate a pull request</h2>
+<p>Set the repository variable <code>PUBLIC_API_URL</code> to an authorized public test endpoint. This checks that URL, so deploy your proposed API there first. Use the pinned source below. Review its license before use.</p>
+<p>Once locally, clone the CLI into .sarembok-cli at the same revision and run the following from your project. Review and commit only the baseline.</p>
+<pre>node .sarembok-cli/bin/sarembok.js audit https://api.example.org/orders --baseline .sarembok/baseline.json --update-baseline</pre>
+<p>Replace the example URL with the exact target. Save the workflow as <code>.github/workflows/drift.yml</code> and require the check before merging.</p>
+<button id="svCopy">Copy workflow</button>
+<pre id="svYaml">name: API drift
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jetsontech/SarembokVE
+          ref: d9af69271a6c6d8b7be7a13162f5d62747b29c42
+          path: .sarembok-cli
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check observed contract
+        env:
+          TARGET: ${{ vars.PUBLIC_API_URL }}
+        run: |
+          test -n "$TARGET" || exit 2
+          node .sarembok-cli/bin/sarembok.js audit "$TARGET" --baseline .sarembok/baseline.json</pre>
+<p>Exit 0 means no detected break, 1 means breaking drift and 2 means the check could not run reliably. Missing coverage can look like drift. Review changes before updating a baseline.</p></section>
+<section id="svTrust"><small>04 / TRUST BOUNDARIES</small><h2>Credentials and crawler isolation</h2>
+<p>This form sends the target URL to Sarembok’s hosted spec API without browser credentials. The CLI also calls a hosted service by default. Never submit tokens, cookies, signed links or sensitive paths. URLs can appear in access logs.</p>
+<p>The runtime checks public targets and delegates observation to a separate browser service. A container alone cannot guarantee isolation. Independent verification of outbound filtering across redirects, DNS changes and subresources is pending. Use public test data only.</p>
+<p>Unauthenticated results can be cached for 30 minutes. Fresh requests bypass cache reads. Request metadata may persist. No immediate deletion guarantee is offered. <a href="/privacy">Privacy policy</a></p></section>
+<section><small>05 / TOOL SELECTION</small><h2>Which check do you need?</h2>
+<p><strong>SarembokVE</strong> infers a draft from observed responses when a maintained spec is missing. Unvisited paths and unobserved responses remain unknown.</p>
+<p><a href="https://www.oasdiff.com/">oasdiff</a> compares two OpenAPI documents. Use it when both specs already exist.</p>
+<p><a href="https://docs.pact.io/">Pact</a> checks consumer expectations against a provider. Use it to test interactions your clients depend on.</p></section>
+<div class="row"><a href="/docs">Docs</a><a href="/projects">Projects</a><a href="/status">Status</a><a href="/terms">Terms</a><a href="https://github.com/jetsontech/SarembokVE">Source</a></div>
+</article></div>
+<script>
+(()=>{
+ const el=id=>document.getElementById('sv'+id);
+ const link=obj=>URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+ el('Report').href=link({"before":{"openapi":"3.1.0","info":{"title":"Orders fixture","version":"integer"},"paths":{"/orders":{"get":{"responses":{"200":{"description":"Order","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"integer"}}}}}}}}}}},"after":{"openapi":"3.1.0","info":{"title":"Orders fixture","version":"string"},"paths":{"/orders":{"get":{"responses":{"200":{"description":"Order","content":{"application/json":{"schema":{"type":"object","properties":{"id":{"type":"string"}}}}}}}}}}},"report":{"breaking":["GET /orders: removed or retyped 200.id:integer"],"additive":["GET /orders: new 200.id:string"]}});
+ el('Copy').onclick=async()=>{
+   try{await navigator.clipboard.writeText(el('Yaml').textContent);el('Copy').textContent='Copied'}
+   catch{const r=document.createRange();r.selectNodeContents(el('Yaml'));getSelection().removeAllRanges();getSelection().addRange(r);el('Copy').textContent='Selected — copy manually'}
+ };
+ const form=el('Form'),status=el('Status'),btn=form.querySelector('button');
+ form.onsubmit=async e=>{
+   e.preventDefault();
+   if(btn.disabled)return;
+   const raw=el('URL').value.trim();
+   let u;
+   try{u=new URL(raw)}catch{}
+   if(!u||u.protocol!=='https:'||u.username||u.password||u.port||/[?#]/.test(raw)||!u.hostname.includes('.')||/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)|\.(internal|local)$/i.test(u.hostname)){
+     status.textContent='Use a public HTTPS URL without credentials, custom ports, queries or fragments.';return
+   }
+   btn.disabled=true;status.textContent='Observing public responses…';
+   try{
+     const res=await fetch('/api/spec?'+new URLSearchParams({target:u.href,fresh:'1'}),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(60000)});
+     const data=await res.json(),spec=data.openApiSpec;
+     if(!res.ok||data.verified!==true||data.cached!==false||!spec?.openapi||!Object.keys(spec.paths||{}).length)throw Error();
+     const a=document.createElement('a');a.href=link(spec);a.download='openapi.json';a.textContent='Download draft OpenAPI ↓';status.replaceChildren(a);
+   }catch{status.textContent='No fresh spec verified. Check the public target and service status.'}
+   finally{btn.disabled=false}
+ };
+})();
+</script>
+
     <div class="console-layout">
         <!-- TOP BAR -->
         <header class="top-bar">
@@ -2243,7 +2465,7 @@
                 <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button>
                 <span class="logo-mark" style="letter-spacing:1px;font-size:12px;">SAREMBOK VE</span>
                 <span class="logo-tag">API contract drift detection</span>
-                <nav class="view-nav-tabs">
+                <button id="navFocus" onclick="document.getElementById('focusNav').showModal()">Menu</button><dialog id="focusNav"><form method="dialog"><button>Close ×</button></form><nav class="view-nav-tabs">
                     <button class="view-tab active" id="tab-console" onclick="switchView('console')">⚡ Workspace</button>
                     <button class="view-tab" id="tab-mesh" onclick="switchView('mesh')">🌐 Mesh</button>
                     <button class="view-tab" id="tab-projects" onclick="switchView('projects')">🚀 Playground</button>
@@ -2255,7 +2477,7 @@
                     <a class="view-tab" href="/changelog" style="text-decoration:none">Changelog</a>
                     <a class="view-tab" href="/security" style="text-decoration:none">Security</a>
                     <a class="view-tab" href="/about" style="text-decoration:none" title="Founder, project identity and verification">About</a>
-                </nav>
+                <a class="view-tab" href="/download/">Downloads</a></nav></dialog>
             </div>
             <div class="top-bar-right">
                 <!-- RETRACTABLE PANEL TOGGLES -->
@@ -2310,35 +2532,10 @@
 
         <!-- CENTER: CONVERSATION -->
         <main class="conversation-panel" id="view-console-panel">
-            <!-- QUICK TARGET AUDIT BAR WITH AUTH DRAWER -->
-            <div style="background:var(--bg-surface);border-bottom:1px solid var(--border-default);z-index:5;">
-                <div class="quick-target-bar" style="padding:8px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                    <span class="audit-target-label" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;white-space:nowrap;">AUDIT TARGET:</span>
-                    <input type="text" id="quick-target-url" value="https://httpbin.org" placeholder="https://api.target.com" style="flex:1;min-width:200px;background:#05070d;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:12px;padding:6px 12px;outline:none;">
-                    <div class="audit-actions-row" style="display:flex;gap:8px;align-items:center;">
-                        <button id="btn-auth-drawer-toggle" onclick="toggleAuthDrawer()" style="background:var(--bg-elevated);border:1px solid var(--border-default);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:11px;font-family:var(--font-mono);padding:6px 10px;cursor:pointer;">🔐 Auth &amp; Headers ▾</button>
-                        <button onclick="triggerQuickAudit()" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;border-radius:var(--radius-sm);color:#080a0f;font-weight:700;font-size:12px;padding:6px 16px;cursor:pointer;white-space:nowrap;box-shadow:0 0 12px rgba(56,189,248,0.25);">⚡ Reverse-Engineer</button>
-                    </div>
-                </div>
-                <div id="quick-audit-auth-drawer" style="display:none;padding:12px 18px;background:#05070f;border-top:1px dashed var(--border-default);">
-                    <div class="auth-drawer-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px;">
-                        <div>
-                            <label style="display:block;font-size:10.5px;color:var(--text-secondary);font-family:var(--font-mono);margin-bottom:3px;">Authorization / Bearer Token:</label>
-                            <input type="text" id="quick-auth-token" placeholder="Bearer eyJhbGci..." style="width:100%;background:#0a0e18;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:11px;padding:5px 8px;outline:none;">
-                        </div>
-                        <div>
-                            <label style="display:block;font-size:10.5px;color:var(--text-secondary);font-family:var(--font-mono);margin-bottom:3px;">Session Cookies:</label>
-                            <input type="text" id="quick-auth-cookies" placeholder="sessionid=abc123xyz" style="width:100%;background:#0a0e18;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:11px;padding:5px 8px;outline:none;">
-                        </div>
-                    </div>
-                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">
-                        🔐 Authenticated Intranet Audits: Credentials are transmitted solely to the sandboxed Chromium crawler and purged immediately upon contract extraction.
-                    </div>
-                </div>
-            </div>
-            <div class="conversation-scroll" id="conversation-scroll">
+            <a href="/" style="color:#00f0ff;text-align:center">API verification ↗</a>
+<div class="conversation-scroll" id="conversation-scroll">
                 <!-- 1-CLICK INTERACTIVE DEMO PLAYGROUND -->
-                <div class="msg-group" id="welcome-demo-card" style="background:linear-gradient(135deg, rgba(15,23,42,0.85), rgba(2,6,23,0.92));border:1px solid rgba(56,189,248,0.3);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 8px 32px rgba(0,0,0,0.5);">
+                <div id="focusIntro"><svg viewBox="0 0 96 80" aria-hidden="true"><path fill="#38bdf8" d="M83 5H32C3 5 3 43 31 46L39 32C26 32 25 20 35 20H74Z"/><path fill="#00f0ff" d="M46 31H61L51 48H36Z"/><path fill="#38bdf8" d="M13 74H64C93 74 93 36 65 33L57 47C70 47 71 59 61 59H22Z"/></svg><h1>What are we building?</h1><p>Type a message or start a voice conversation.</p></div><div class="msg-group" id="welcome-demo-card" style="background:linear-gradient(135deg, rgba(15,23,42,0.85), rgba(2,6,23,0.92));border:1px solid rgba(56,189,248,0.3);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 8px 32px rgba(0,0,0,0.5);">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
                         <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;display:inline-flex;align-items:center;gap:6px;">
                             <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);"></span>
@@ -2351,7 +2548,7 @@
                     </div>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
                         <button class="demo-action-btn" onclick="switchView('simulator')" style="background:linear-gradient(135deg, #6366f1, #a855f7);color:#fff;font-weight:700;border:none;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 16px rgba(168,85,247,0.4);"><span>🎬</span> Watch Live Terminal Simulation &amp; Demo Video</button>
-                        <button class="demo-action-btn" onclick="injectPromptAndSend('/spec https://httpbin.org')" style="background:linear-gradient(135deg,#0284c7,#38bdf8);color:#080a0f;font-weight:700;border:none;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 14px rgba(56,189,248,0.3);">
+                        <button class="demo-action-btn" onclick="injectPromptAndSend('/spec https://httpbin.org')" style="background:linear-gradient(135deg,#0284c7,#38bdf8);color:#030508;font-weight:700;border:none;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 14px rgba(56,189,248,0.3);">
                             <span>⚡</span> Try 1-Click Spec Synthesis (httpbin)
                         </button>
                         <button class="demo-action-btn" onclick="injectPromptAndSend('/audit https://httpbin.org --no-fail')" style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.45);color:#c084fc;font-weight:600;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
@@ -2393,7 +2590,6 @@
                         <button class="action-pill purple" onclick="injectPrompt('/audit https://httpbin.org --no-fail')" title="Run deterministic contract drift audit">
                             <span>🛡️</span> /audit httpbin
                         </button>
-                        <button class="action-pill green" onclick="toggleAuthDrawer()" title="Configure intranet session cookies &amp; Bearer tokens">
                             <span>🔐</span> Auth &amp; Headers
                         </button>
                         <button class="action-pill" onclick="switchView('mesh')" title="Inspect compute nodes">
@@ -2403,10 +2599,10 @@
                             <span>📖</span> API Docs
                         </button>
                     </div>
-                    <div class="input-row">
-                        <button class="voice-btn" id="dialogue-mic-btn" type="button" onclick="toggleLiveConversation()" title="Start two-way live voice">🎙 2-WAY</button>
+                    <div class="input-row"><button id="focusTools" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.body.classList.toggle('show-tools'))" aria-label="Toggle API tools and model selection" title="API tools and models">+</button>
+                        <button class="voice-btn" id="dialogue-mic-btn" type="button" onclick="toggleLiveConversation()" title="Start two-way live voice">Voice</button>
                         <div class="voice-btn live-voice-status" id="hud-live-2way-btn" role="status" aria-live="polite" title="Gemini Live is the console voice authority">LIVE VOICE · GEMINI LIVE</div>
-                        <input type="text" class="chat-input" id="chat-input" placeholder="Enter API target URL or command (e.g. /spec https://httpbin.org, /audit)..." autocomplete="off" spellcheck="true">
+                        <input type="text" class="chat-input" id="chat-input" placeholder="Ask Sarembok…" aria-label="Message Sarembok" autocomplete="off" spellcheck="true">
                         <button class="send-btn" id="send-btn" onclick="sendMessage()">Send ✦</button>
                         <div class="voice-status" id="console-voice-status"><span class="voice-status-dot" id="console-voice-dot"></span><span id="console-voice-state">VOICE READY</span><span id="console-voice-hint"></span></div>
                     </div>
@@ -2538,11 +2734,11 @@
                 </div>
                 <div class="permission-item">
                     <span class="permission-dot required"></span>
-                    Execute system commands
+                    System commands require approval
                 </div>
                 <div class="permission-item">
                     <span class="permission-dot denied"></span>
-                    Modify files without approval
+                    Unapproved file changes denied
                 </div>
             </div>
             <div class="session-footer">
@@ -2562,7 +2758,7 @@
                         <span style="display:inline-block;padding:2px 8px;border-radius:12px;font-family:var(--font-mono);font-size:10px;font-weight:700;background:rgba(16,185,129,0.2);color:var(--green);">● LIVE PLAYWRIGHT CHROMIUM SANDBOX</span>
                         <span style="font-family:var(--font-display);font-size:14px;font-weight:700;color:#fff;">Test Live Autonomous Specification On Any URL</span>
                     </div>
-                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Zero Mockups · 100% Real API</span>
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Live requests · Sample walkthroughs below</span>
                 </div>
                 <div style="padding:20px;">
                     <p style="color:var(--text-secondary);margin-bottom:14px;font-size:13.5px;line-height:1.5;">
@@ -2570,7 +2766,7 @@
                     </p>
                     <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
                         <input type="url" id="console-live-target" value="https://httpbin.org" placeholder="https://..." style="flex:1;min-width:260px;background:#05070d;border:1px solid var(--border-default);border-radius:var(--radius-sm);color:#fff;font-family:var(--font-mono);font-size:13px;padding:9px 14px;outline:none;">
-                        <button onclick="executeConsolePlayground()" id="console-live-run-btn" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;border-radius:var(--radius-sm);color:#080a0f;font-weight:700;font-size:13px;padding:9px 22px;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(56,189,248,0.25);">🚀 Run Live Verification</button>
+                        <button onclick="executeConsolePlayground()" id="console-live-run-btn" style="background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;border-radius:var(--radius-sm);color:#030508;font-weight:700;font-size:13px;padding:9px 22px;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(56,189,248,0.25);">🚀 Run Live Verification</button>
                     </div>
                     <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
                         <button class="pill-btn" onclick="document.getElementById('console-live-target').value='https://httpbin.org';executeConsolePlayground();" style="background:var(--bg-elevated);border:1px solid var(--border-default);color:var(--accent);font-family:var(--font-mono);font-size:11px;padding:4px 10px;border-radius:14px;cursor:pointer;">⚡ httpbin.org</button>
@@ -2598,7 +2794,7 @@
                         <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;">Reverse-Engineer Web API to OpenAPI 3.1 &amp; TypeScript</div>
                         <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">SarembokVE runs an ephemeral headless Playwright Chromium instance, navigates to target URL, monitors network calls, and infers fully compliant OpenAPI 3.1 JSON schemas and TypeScript contract interfaces.</p>
                         <div style="background:#05070d;border:1px solid var(--border-default);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:11px;color:#94a3b8;margin-bottom:16px;line-height:1.5;">
-                            [00:00.012] <span style="color:var(--accent);">SPAWN</span> Ephemeral Chromium container<br>
+                            Sample log · illustrative only<br>[00:00.012] <span style="color:var(--accent);">SPAWN</span> Ephemeral Chromium container<br>
                             [00:01.120] <span style="color:var(--green);">NET</span> Intercepted 18 HTTP calls &amp; payloads<br>
                             [00:02.675] <span style="color:var(--green);">SUCCESS</span> Generated openapi_httpbin_org.json
                         </div>
@@ -2615,16 +2811,15 @@
                     <div>
                         <div style="font-family:var(--font-mono);font-size:11px;color:var(--green);margin-bottom:8px;">GOAL 02 · SOVEREIGN COMPUTE</div>
                         <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;">Decentralized GPU Mesh Worker on Google Colab</div>
-                        <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">Connect a free Google Colab or Kaggle GPU node (T4 / A100) to serve Qwen 2.5 Coder directly into the SarembokVE mesh over encrypted WebSockets, eliminating paid API token consumption.</p>
+                        <p>GPU worker distribution is pending review. No public Colab installer is available.</p>
                         <div style="background:#05070d;border:1px solid var(--border-default);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:11px;color:#94a3b8;margin-bottom:16px;line-height:1.5;">
-                            [00:00.010] <span style="color:var(--green);">GPU</span> Detected Tesla T4 (15.8 GB VRAM)<br>
+                            Sample log · illustrative only<br>[00:00.010] <span style="color:var(--green);">GPU</span> Detected Tesla T4 (15.8 GB VRAM)<br>
                             [00:00.410] <span style="color:var(--accent);">WSS</span> Reverse tunnel wss://sarembok.com/worker/ws<br>
                             [00:01.200] <span style="color:var(--green);">ACTIVE</span> Streaming 42.4 tokens/sec (Cost: $0.00)
                         </div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <a href="https://github.com/jetsontech/SarembokVE/blob/main/Deployment/cloud/sarembok_gpu_worker.ipynb" target="_blank" rel="noopener" class="console-main-site" style="background:var(--green-dim);color:var(--green);border-color:rgba(16,185,129,0.3);">🚀 Colab Notebook</a>
-                        <button class="console-main-site" onclick="navigator.clipboard.writeText('curl -sSL https://sarembok.com/Deployment/cloud/colab_worker.py | python - --server wss://sarembok.com/worker/ws')">📋 Copy CLI Launcher</button>
+<a style="color:#79dfca" href="/download/#worker">GPU worker availability →</a>
                     </div>
                 </div>
 
@@ -2635,7 +2830,7 @@
                         <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;">Automated API Contract Drift Detection Gate</div>
                         <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">Run headless contract regression tests in GitHub Actions or GitLab CI. Fails merge requests automatically whenever an upstream dependency alters parameter names or response envelopes.</p>
                         <div style="background:#05070d;border:1px solid var(--border-default);border-radius:6px;padding:12px;font-family:var(--font-mono);font-size:11px;color:#94a3b8;margin-bottom:16px;line-height:1.5;">
-                            [00:00.010] <span style="color:var(--accent);">CI</span> Querying /api/spec?target=staging.internal<br>
+                            Sample log · illustrative only<br>[00:00.010] <span style="color:var(--accent);">CI</span> Querying the specification for https://example.com/<br>
                             [00:01.800] <span style="color:var(--amber);">DIFF</span> Breaking change: 'userId' renamed to 'uuid'<br>
                             [00:02.100] <span style="color:var(--amber);">GATE</span> Exit code 1: Protected production from breakage
                         </div>
@@ -2671,7 +2866,6 @@
                     </div>
                     <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Google Colab &amp; RunPod Mesh</div>
                     <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Supported Sovereign Models: <code>qwen-2.5-coder-32b</code>, <code>qwen-2.5-coder-7b</code>. Provides real zero-cost GPU computation.</p>
-                    <a href="https://github.com/jetsontech/SarembokVE/blob/main/Deployment/cloud/sarembok_gpu_worker.ipynb" target="_blank" rel="noopener" class="btn-console" style="display:inline-block;margin-top:4px;">🚀 Launch Free Colab GPU Node →</a>
                 </div>
 
                 <div style="background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:24px;">
@@ -2689,17 +2883,17 @@
 
             <div style="background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:24px;">
                 <h3 style="font-size:16px;color:#fff;margin-bottom:12px;">1-Command Worker Node Launcher</h3>
-                <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">Run this command in any terminal with an NVIDIA GPU (or in a Google Colab / Kaggle notebook) to connect your hardware to the cluster:</p>
+<p>Check worker availability before setup.</p>
                 <div style="position:relative;background:#05070d;border:1px solid var(--border-default);border-radius:6px;padding:14px;font-family:var(--font-mono);font-size:12px;color:#cbd5e1;overflow-x:auto;">
-                    <code>curl -sSL https://sarembok.com/Deployment/cloud/colab_worker.py | python - --server wss://sarembok.com/worker/ws --models qwen-2.5-coder-32b,qwen-2.5-coder-7b</code>
-                    <button onclick="navigator.clipboard.writeText('curl -sSL https://sarembok.com/Deployment/cloud/colab_worker.py | python - --server wss://sarembok.com/worker/ws --models qwen-2.5-coder-32b,qwen-2.5-coder-7b');this.textContent='Copied!';" style="position:absolute;top:10px;right:10px;background:var(--bg-elevated);border:1px solid var(--border-default);color:var(--text-secondary);font-size:11px;padding:4px 8px;border-radius:4px;cursor:pointer;">Copy</button>
+
+<a style="color:#79dfca" href="/download/#worker">GPU worker availability →</a>
                 </div>
             </div>
         </section>
 
         <!-- SUB-VIEW: INTERACTIVE TERMINAL SIMULATOR & DEMO VIDEO -->
-        <section class="view-panel" id="view-simulator-panel" style="display:none;width:100%;height:calc(100vh - 46px);padding:0;overflow:hidden;background:#090c10;">
-            <iframe src="/demo_terminal.html" style="width:100%;height:100%;border:none;display:block;background:#090c10;" title="SarembokVE Terminal Simulator and Demo Video"></iframe>
+        <section class="view-panel" id="view-simulator-panel" style="display:none;width:100%;height:calc(100vh - 46px);padding:0;overflow:hidden;background:#030508;">
+            <iframe src="/demo_terminal.html" style="width:100%;height:100%;border:none;display:block;background:#030508;" title="SarembokVE Terminal Simulator and Demo Video"></iframe>
         </section>
 
         <!-- SUB-VIEW: DOCS, USE CASES & ARCHITECTURE -->
@@ -2751,7 +2945,7 @@
                         <h4 style="font-size:14.5px;font-weight:600;color:#fff;margin-bottom:6px;">Pre-Release Breaking Contract Gate</h4>
                         <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;margin-bottom:14px;">Halts deployment pipelines with exit code 1 if an API response field or endpoint disappears or mutates type compared to committed baseline.</p>
                     </div>
-                    <button class="demo-action-btn" onclick="injectPromptAndSend('/audit https://httpbin.org --no-fail');switchView('console');" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#34d399;border-radius:6px;padding:7px 12px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;">
+                    <button class="demo-action-btn" onclick="injectPromptAndSend('/audit https://httpbin.org --no-fail');switchView('console');" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#10b981;border-radius:6px;padding:7px 12px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;">
                         <span>⚡ Run Audit in Console</span>
                     </button>
                 </div>
@@ -3002,41 +3196,19 @@
     </div>
 
     <script>
-        // ====== AUTHENTICATED INTRANET AUDIT CONTROLS ======
-        function toggleAuthDrawer() {
-            const drawer = document.getElementById('quick-audit-auth-drawer');
-            const btn = document.getElementById('btn-auth-drawer-toggle');
-            if (!drawer) return;
-            const isHidden = drawer.style.display === 'none';
-            drawer.style.display = isHidden ? 'block' : 'none';
-            if (btn) btn.innerHTML = isHidden ? '🔐 Auth &amp; Headers ▴' : '🔐 Auth &amp; Headers ▾';
-        }
-
-        function triggerQuickAudit() {
-            const urlInput = document.getElementById('quick-target-url');
-            const tokenInput = document.getElementById('quick-auth-token');
-            const cookiesInput = document.getElementById('quick-auth-cookies');
-
-            const url = (urlInput ? urlInput.value : '').trim();
-            if (!url) return;
-
-            let cmd = `/spec ${url}`;
-            const token = (tokenInput ? tokenInput.value : '').trim();
-            if (token) cmd += ` --token "${token}"`;
-            const cookies = (cookiesInput ? cookiesInput.value : '').trim();
-            if (cookies) cmd += ` --cookie "${cookies}"`;
-
-            injectPrompt(cmd);
-            sendMessage();
+        function buildSpecRequestUrl(value, format) {
+            const url = new URL(format ? '/api/spec/export' : '/api/spec', location.origin);
+            url.searchParams.set('target', value);
+            if (format) url.searchParams.set('format', format);
+            return url.href.replace(/'/g, '%27');
         }
 
         // ====== COMMAND PALETTE (Ctrl+K / ⌘K) ======
         const PALETTE_COMMANDS = [
-            { title: "⚡ Reverse-Engineer Endpoint", desc: "Audit target URL to OpenAPI 3.1 & TypeScript", action: () => { const inp = document.getElementById('quick-target-url'); if (inp) inp.focus(); } },
+            { title: "⚡ Reverse-Engineer Endpoint", desc: "Audit target URL to OpenAPI 3.1 & TypeScript", action: () => { location.href='/'; } },
             { title: "🌐 Sovereign Compute Mesh", desc: "Decentralized GPU cluster topology & Colab node", action: () => switchView('mesh') },
             { title: "🚀 Live Target Playground", desc: "Test live specification extraction in sandbox", action: () => switchView('projects') },
             { title: "📖 Technical Documentation", desc: "REST API, CLI, and integration guides", action: () => switchView('docs') },
-            { title: "🔐 Configure Auth & Intranet Headers", desc: "Enter Bearer Token & Cookies for intranet crawl", action: () => toggleAuthDrawer() },
             { title: "💾 Store Semantic Fact", desc: "Inject permanent knowledge into SQLite-WAL", action: () => injectPrompt("remember that ") },
             { title: "🧹 Purge Memory Cache", desc: "Clear active session history and working context", action: () => { injectPrompt("/clear"); sendMessage(); } },
             { title: "🔒 Privacy Policy", desc: "Institutional data isolation and ephemeral limits", action: () => openPolicyModal('privacy') },
@@ -3136,10 +3308,10 @@
                 // ====== RETRACTABLE RAILS CONTROLLER ======
         window.railsState = (() => {
             try {
-                const saved = localStorage.getItem('sarembok_rails');
+                const saved = localStorage.getItem('sarembok_focus_rails');
                 if (saved) return JSON.parse(saved);
             } catch(e) {}
-            return { left: true, right: true };
+            return { left: false, right: false };
         })();
 
         function updateLayoutGrid() {
@@ -3189,7 +3361,7 @@
             if (peekRight) peekRight.style.display = window.railsState.right ? 'none' : 'flex';
 
             try {
-                localStorage.setItem('sarembok_rails', JSON.stringify(window.railsState));
+                localStorage.setItem('sarembok_focus_rails', JSON.stringify(window.railsState));
             } catch(e) {}
         }
 
@@ -3243,7 +3415,7 @@
             if (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '80' && window.location.port !== '443')) {
                 document.querySelectorAll('.view-nav-tabs a.view-tab').forEach(a => {
                     const href = a.getAttribute('href');
-                    if (href && !href.endsWith('.html') && !href.startsWith('http') && !href.startsWith('#')) {
+                    if (href && /^[/][a-z0-9-]+$/i.test(href)) {
                         a.setAttribute('href', href + '.html');
                     }
                 });
@@ -3419,7 +3591,7 @@
 
             const t0 = Date.now();
             try {
-                const resp = await fetch(`/api/spec?target=${encodeURIComponent(target)}`);
+                const resp = await fetch(buildSpecRequestUrl(target));
                 const data = await resp.json();
                 const duration = Date.now() - t0;
 
@@ -3437,12 +3609,12 @@
                     }
                 }
                 if (actions) {
-                    const openApiUrl = `/api/spec/export?target=${encodeURIComponent(target)}&format=openapi`;
-                    const tsUrl = `/api/spec/export?target=${encodeURIComponent(target)}&format=typescript`;
+                    const openApiUrl = buildSpecRequestUrl(target, 'openapi');
+                    const tsUrl = buildSpecRequestUrl(target, 'typescript');
                     actions.innerHTML = `
                         <a href="${openApiUrl}" class="console-main-site" style="background:var(--accent-dim);color:var(--accent);border-color:rgba(56,189,248,0.4);">📥 Download OpenAPI 3.1</a>
                         <a href="${tsUrl}" class="console-main-site">📥 Download TypeScript (.d.ts)</a>
-                        <button class="console-main-site" onclick="navigator.clipboard.writeText('curl -s \"https://sarembok.com/api/spec?target=${target}\" | jq');this.textContent='Copied!';">📋 Copy cURL</button>
+                        <button class="console-main-site" onclick="navigator.clipboard.writeText('curl -s &quot;${buildSpecRequestUrl(target)}&quot; | jq');this.textContent='Copied!';">📋 Copy cURL</button>
                     `;
                 }
             } catch (err) {
@@ -3553,8 +3725,8 @@
             try {
                 const info = await sendRPC('GetRuntimeInfo');
                 document.getElementById('sys-uptime').textContent = formatUptime(info.uptimeSeconds || 0);
-                document.getElementById('sys-memories').textContent = info.memoryCount || 0;
-                document.getElementById('sys-conversations').textContent = info.conversationCount || 0;
+                document.getElementById('sys-memories').textContent = info.memoryCount ?? '—';
+                document.getElementById('sys-conversations').textContent = info.conversationCount ?? '—';
             } catch(e) {}
         }
 
@@ -3568,11 +3740,11 @@
         // ====== MEMORY PANEL ======
         async function fetchMemories() {
             try {
-                const result = await sendRPC('ListMemories', { limit: 100 });
+                const result = { memories: [], count: 0 }; // No shared history in the browser.
                 memories = result.memories || [];
                 renderMemories();
                 document.getElementById('memory-count').textContent = `${memories.length} entries`;
-                document.getElementById('sys-memories').textContent = memories.length;
+                document.getElementById('sys-memories').textContent = '—';
             } catch(e) {}
         }
 
@@ -4099,7 +4271,9 @@
             const specMatch = text.match(/###\s*(?:🌐\s*)?VERIFIED SYSTEM SPECIFICATION:\s*(https?:\/\/[^\s\n]+)/i);
             if (!specMatch) return null;
             const targetUrl = specMatch[1].trim();
-            const encodedTarget = encodeURIComponent(targetUrl);
+            const specUrl = buildSpecRequestUrl(targetUrl);
+            const openApiDownload = buildSpecRequestUrl(targetUrl, 'openapi');
+            const tsDownload = buildSpecRequestUrl(targetUrl, 'typescript');
 
             const titleMatch = text.match(/Target Title:\s*([^\n\r]+)/i);
             const statusMatch = text.match(/HTTP Status:\s*(\d+)/i);
@@ -4203,9 +4377,9 @@
                     ${formsHtml}
                     ${routesHtml}
                     <div style="padding:14px 20px;background:rgba(0,0,0,0.4);border-top:1px solid var(--border-default);display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-                        <a href="/api/spec/export?target=${encodedTarget}&format=openapi" download="openapi.json" style="background:var(--accent);color:var(--text-inverse);text-decoration:none;font-family:var(--font-sans);font-size:12px;font-weight:700;padding:7px 16px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 12px rgba(0,240,255,0.35);">📥 OpenAPI 3.1 JSON</a>
-                        <a href="/api/spec/export?target=${encodedTarget}&format=typescript" download="contracts.d.ts" style="background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-hover);text-decoration:none;font-family:var(--font-sans);font-size:12px;font-weight:600;padding:7px 16px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:6px;">📥 TypeScript (.d.ts)</a>
-                        <button onclick="navigator.clipboard.writeText('curl -s &quot;https://sarembok.com/api/spec?target=${encodedTarget}&quot; | jq'); this.textContent='✓ Copied CLI';" style="background:none;border:1px solid var(--border-default);color:var(--text-secondary);cursor:pointer;font-family:var(--font-mono);font-size:11px;padding:7px 14px;border-radius:var(--radius-sm);">📋 Copy CI/CD cURL</button>
+                        <a href="${openApiDownload}" download="openapi.json" style="background:var(--accent);color:var(--text-inverse);text-decoration:none;font-family:var(--font-sans);font-size:12px;font-weight:700;padding:7px 16px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 12px rgba(0,240,255,0.35);">📥 OpenAPI 3.1 JSON</a>
+                        <a href="${tsDownload}" download="contracts.d.ts" style="background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-hover);text-decoration:none;font-family:var(--font-sans);font-size:12px;font-weight:600;padding:7px 16px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:6px;">📥 TypeScript (.d.ts)</a>
+                        <button onclick="navigator.clipboard.writeText('curl -s &quot;${specUrl}&quot; | jq'); this.textContent='✓ Copied CLI';" style="background:none;border:1px solid var(--border-default);color:var(--text-secondary);cursor:pointer;font-family:var(--font-mono);font-size:11px;padding:7px 14px;border-radius:var(--radius-sm);">📋 Copy CI/CD cURL</button>
                     </div>
                 </div>
             `;
@@ -4832,6 +5006,6 @@ window.consoleVoiceInterrupt=function(){};
 window.consoleVoiceUnlock=function(){return Promise.resolve(true);};
 })();
 </script>
-<script src="/live-voice.js?v=20261014-ui-voicefix3"></script>
+<script src="/live-voice.js?v=20261213-capture"></script>
 </body>
 </html>

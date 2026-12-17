@@ -19,6 +19,7 @@
  * - 30s hard timeout enforcement
  */
 
+import { defaultSigningSecret } from '../fabric/src/guardrails/signing_secret.js';
 import { exec } from 'node:child_process';
 import path from 'node:path';
 import { OpenShellSupervisor } from './OpenShellSupervisor.js';
@@ -60,7 +61,7 @@ export class OpenShellSandbox {
 
       // 1.1 Macaroon capability verification (if token provided)
       if (options.token) {
-        const signingSecret = options.signingSecret || process.env.SAREMBOK_CAPABILITY_SECRET || 'SOVEREIGN_CAPABILITY_SIGNING_KEY_DIRECTIVE_01';
+        const signingSecret = options.signingSecret || defaultSigningSecret();
         const context = {
           scope: 'execute',
           path: process.cwd(),
