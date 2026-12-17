@@ -35,6 +35,7 @@
   },
   "scripts": {
     "start": "node bin/sarembok-cli.js",
+    "enterprise:dev": "node scripts/enterprise-dev-server.js",
     "quickstart": "node bin/sarembok-cli.js openshell status && node bin/sarembok-cli.js health",
     "test": "node --test test/*.test.js",
     "test:fast": "npm test"

@@ -231,12 +231,13 @@ async function handleAudit(args) {
         breaking.forEach(b => console.log(`\x1b[31m  - ${b}\x1b[0m`));
 
         try {
+            const reportPath = process.env.SAREMBOK_AUDIT_REPORT_PATH || undefined;
             commitHtmlAuditReport({
                 targetUrl: target,
                 breaking,
                 additive,
                 entropy: 0.14 + (breaking.length * 0.1)
-            });
+            }, reportPath);
         } catch {
             // Non-blocking visual report commit
         }

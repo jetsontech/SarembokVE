@@ -20,7 +20,9 @@
           "**/id_rsa*",
           "C:/Windows/System32",
           "/etc/shadow",
+          "/etc/passwd",
           "/etc/sudoers",
+          "/proc/self/environ",
           "**/credentials.json"
         ]
       },
@@ -61,6 +63,7 @@
           "DELETE\\s+FROM\\s+\\w+\\s*(?!WHERE)",
           "shutdown",
           "reboot",
+          "(^|[;&|]\\s*)(env|printenv)(\\s|$)",
           "kill\\s+-9\\s+1",
           "curl.*\\|.*(sh|bash|powershell)",
           "wget.*\\|.*(sh|bash|powershell)"
@@ -102,7 +105,10 @@
           "~/.aws",
           ".env",
           "**/.env*",
-          "**/id_rsa*"
+          "**/id_rsa*",
+          "/etc/shadow",
+          "/etc/passwd",
+          "/proc/self/environ"
         ]
       },
       "network": {
@@ -134,7 +140,8 @@
           "mkfs",
           "DROP\\s+DATABASE",
           "shutdown",
-          "reboot"
+          "reboot",
+          "(^|[;&|]\\s*)(env|printenv)(\\s|$)"
         ]
       },
       "hitl_triggers": {

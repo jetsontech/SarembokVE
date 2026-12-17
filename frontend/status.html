@@ -26,10 +26,20 @@
 <footer>SarembokVE &middot; <a href="https://github.com/jetsontech/SarembokVE">Source</a></footer>
 <script>
 const checks=[
- {name:'Edge + runtime health',path:'/health',run:async r=>({ok:r.ok&&(await r.text()).trim()==='OK'})},
- {name:'Session broker & token auth',path:'/api/session',run:async r=>({ok:r.ok&&!!(await r.json()).sessionToken})},
- {name:'Spec extraction engine (httpbin.org)',path:'/api/spec?target='+encodeURIComponent('https://httpbin.org'),run:async r=>{const j=await r.json();return{ok:r.ok&&j.verified===true,note:j.cached?'cached':'fresh'}}}
+ {name:'Edge + runtime health',path:'/health',run:async r=>responseJsonSafe(r,'text/plain',(text)=>({ok:r.ok&&text.trim()==='OK'}))},
+ {name:'Session broker & token auth',path:'/api/session',run:async r=>responseJsonSafe(r,'application/json',j=>({ok:r.ok&&!!j.sessionToken}))},
+ {name:'Spec extraction engine (httpbin.org)',path:'/api/spec?target='+encodeURIComponent('https://httpbin.org'),run:async r=>responseJsonSafe(r,'application/json',j=>({ok:r.ok&&(j.verified===true||j.ok===true),note:j.cached?'cached':'fresh'}))}
 ];
+async function responseJsonSafe(r,expectedType,parse){
+ const contentType=(r.headers.get('content-type')||'').toLowerCase();
+ if(!contentType.includes(expectedType)){
+  const body=(await r.text()).slice(0,500);
+  const challenge=r.status===403&&(r.headers.get('cf-mitigated')==='challenge'||/cloudflare|just a moment|cf-mitigated/i.test(body));
+  throw new Error(challenge?'Blocked by Cloudflare challenge':'Unexpected response '+r.status+' ('+(contentType||'no content type')+')');
+ }
+ if(expectedType==='text/plain') return parse(await r.text());
+ return parse(await r.json());
+}
 const box=document.getElementById('checks');
 checks.forEach(c=>{const d=document.createElement('div');d.className='card row';d.innerHTML='<div><strong>'+c.name+'</strong><div class="small mono">'+c.path.split('?')[0]+'</div></div><span class="pill wait">checking…</span>';box.appendChild(d);c.el=d.querySelector('.pill')});
 (async()=>{

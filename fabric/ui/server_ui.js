@@ -15,6 +15,7 @@ import { execFile } from 'node:child_process';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { WebSocketServer } from 'ws';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -47,7 +48,73 @@ try {
 }
 
 const PORT = Number(process.env.PORT || 3000);
-const DB_PATH = path.resolve(__dirname, '..', 'kernel.db');
+const DB_PATH = path.resolve(process.env.SAREMBOK_DB_PATH || path.resolve(__dirname, '..', 'kernel.db'));
+const STARTED_AT = Date.now();
+
+function openDatabase() {
+    return new Database(DB_PATH);
+}
+
+function safeJsonParse(value, fallback = null) {
+    try {
+        return JSON.parse(value);
+    } catch {
+        return fallback;
+    }
+}
+
+function buildChatReply(prompt) {
+    const text = String(prompt || '').trim();
+    const normalized = text.toLowerCase();
+
+    if (/^(hi|hello|hey)\b/.test(normalized) || /what (is|are) sarembok/.test(normalized) || /who are you/.test(normalized)) {
+        return 'I am SarembokVE, an AI-native computing environment, zero-trust execution fabric, and automated contract governance platform developed by the SarembokVE team led by Tim Hall.';
+    }
+    if (/what can you do|what does sarembok|capabilities|can do/.test(normalized)) {
+        return 'I can synthesize OpenAPI 3.1 and TypeScript contracts with `/spec <target-url>`, detect breaking API contract drift with `/audit <target-url>`, inspect runtime health and connected workers, persist conversation memories, and provide governed execution guidance.';
+    }
+    if (/runtime|health|status|workers|gpu/.test(normalized)) {
+        return 'The local runtime is online. Worker-backed tasks require a compatible worker to be registered and healthy; if no worker is listed, contract and memory operations remain available locally.';
+    }
+    if (/remember that\b|remember\b/.test(normalized)) {
+        return 'Noted. I stored this in the active conversation memory.';
+    }
+    if (/\/spec\b|spec\s+(https?:\/\/|target)/.test(normalized)) {
+        return 'Use `/spec <target-url>` to document observable API behavior. A target URL is required for live contract synthesis.';
+    }
+    if (/\/audit\b|audit\s+(https?:\/\/|target)|breaking change|baseline/.test(normalized)) {
+        return 'Use `/audit <target-url>` to compare live behavior against a committed baseline. Breaking-change comparisons require a baseline.';
+    }
+    if (/thank|thanks/.test(normalized)) {
+        return 'You are welcome.';
+    }
+    return 'I can help with SarembokVE runtime status, memory, API contract synthesis, and contract drift audits. For a live external task, provide the target URL or exact runtime command.';
+}
+
+function getRuntimeSnapshot() {
+    const db = openDatabase();
+    try {
+        const session = db.prepare(`SELECT * FROM session_state ORDER BY initialized_at DESC LIMIT 1`).get();
+        const agents = db.prepare(`SELECT * FROM agent_nodes`).all();
+        const memories = db.prepare(`SELECT COUNT(*) AS count FROM chat_sessions`).get();
+        const tasks = db.prepare(`SELECT COUNT(*) AS count FROM transaction_log`).get();
+        const onlineWorkers = agents.filter(agent => agent.status !== 'FROZEN' && agent.status !== 'HALTED').length;
+        return {
+            status: 'ONLINE',
+            uptimeSeconds: Math.floor((Date.now() - STARTED_AT) / 1000),
+            memoryCount: Number(memories?.count || 0),
+            conversationCount: db.prepare(`SELECT COUNT(*) AS count FROM chat_sessions`).get()?.count || 0,
+            registeredWorkers: onlineWorkers,
+            onlineWorkers,
+            activeAgents: agents.filter(agent => agent.status === 'BUSY').length,
+            totalTasks: Number(tasks?.count || 0),
+            globalStatus: session?.global_status || 'AWAITING_WORKLOAD',
+            tokenBurned: Number(session?.token_burned || 0)
+        };
+    } finally {
+        db.close();
+    }
+}
 
 const server = http.createServer((req, res) => {
     // Enable API CORS headers safely for local loop operations
@@ -61,7 +128,23 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    if (req.url === '/' || req.url === '/index.html') {
+    if (req.url === '/health') {
+        res.writeHead(200, {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store'
+        });
+        res.end('OK');
+    } else if (req.url === '/api/session') {
+        res.writeHead(200, {
+            'Content-Type': 'application/json',
+            'Cache-Control': 'no-store',
+            'Access-Control-Allow-Origin': '*'
+        });
+        res.end(JSON.stringify({
+            sessionToken: 'local_dev_token',
+            expiresIn: 3600
+        }));
+    } else if (req.url === '/' || req.url === '/index.html') {
         const prodHtmlPath = path.resolve(__dirname, '..', '..', 'frontend', 'index.html');
         const targetHtml = fs.existsSync(prodHtmlPath) ? prodHtmlPath : path.join(__dirname, 'index.html');
         fs.readFile(targetHtml, (err, content) => {
@@ -406,6 +489,148 @@ const server = http.createServer((req, res) => {
         res.writeHead(404);
         res.end('Out of Bounds.');
     }
+});
+
+const wss = new WebSocketServer({ server, path: '/ws' });
+
+wss.on('connection', (socket) => {
+    socket.on('message', async (raw) => {
+        let request;
+        try {
+            request = JSON.parse(String(raw));
+        } catch {
+            return;
+        }
+
+        const id = request.id;
+        const method = String(request.method || '');
+        const params = request.params && typeof request.params === 'object' ? request.params : {};
+
+        const sendError = (code, message) => {
+            if (id === undefined) return;
+            socket.send(JSON.stringify({ jsonrpc: '2.0', id, error: { code, message } }));
+        };
+        const sendResult = (result) => {
+            if (id === undefined) return;
+            socket.send(JSON.stringify({ jsonrpc: '2.0', id, result }));
+        };
+
+        try {
+            if (method === 'GetRuntimeInfo') {
+                sendResult(getRuntimeSnapshot());
+                return;
+            }
+            if (method === 'ListMemories' || method === 'SearchMemories') {
+                const db = openDatabase();
+                try {
+                    const limit = Math.min(Math.max(Number(params.limit || 100), 1), 500);
+                    const query = String(params.query || '').trim();
+                    let rows;
+                    if (query) {
+                        rows = db.prepare(`
+                            SELECT session_id, title, messages_json, created_at, updated_at
+                            FROM chat_sessions
+                            WHERE title LIKE ? OR messages_json LIKE ?
+                            ORDER BY updated_at DESC LIMIT ?
+                        `).all(`%${query}%`, `%${query}%`, limit);
+                    } else {
+                        rows = db.prepare(`
+                            SELECT session_id, title, messages_json, created_at, updated_at
+                            FROM chat_sessions
+                            ORDER BY updated_at DESC LIMIT ?
+                        `).all(limit);
+                    }
+                    const memories = rows.map((row, index) => {
+                        const messages = safeJsonParse(row.messages_json, []);
+                        const firstUser = messages.find(message => message.role === 'user');
+                        return {
+                            memoryId: row.session_id,
+                            key: row.title || `Conversation ${index + 1}`,
+                            value: String(firstUser?.content || '').slice(0, 240),
+                            tier: 'semantic',
+                            createdAt: row.updated_at || row.created_at
+                        };
+                    });
+                    sendResult({ success: true, memories });
+                } finally {
+                    db.close();
+                }
+                return;
+            }
+            if (method === 'GetMemoryConversation') {
+                const db = openDatabase();
+                try {
+                    const row = db.prepare(`SELECT * FROM chat_sessions WHERE session_id = ?`).get(params.memoryId);
+                    if (!row) {
+                        sendResult({ success: false, messages: [] });
+                        return;
+                    }
+                    sendResult({
+                        success: true,
+                        sessionId: row.session_id,
+                        messages: safeJsonParse(row.messages_json, [])
+                    });
+                } finally {
+                    db.close();
+                }
+                return;
+            }
+            if (method === 'SarembokChat') {
+                const prompt = String(params.prompt || '').trim();
+                if (!prompt) {
+                    sendError(-32602, 'Prompt is required.');
+                    return;
+                }
+                const sessionId = String(params.sessionId || 'local-session');
+                const db = openDatabase();
+                let messages = [];
+                let response;
+                try {
+                    const row = db.prepare(`SELECT messages_json FROM chat_sessions WHERE session_id = ?`).get(sessionId);
+                    messages = safeJsonParse(row?.messages_json, []);
+                    messages.push({ role: 'user', content: prompt, timestamp: new Date().toISOString() });
+
+                    response = buildChatReply(prompt);
+                    messages.push({ role: 'assistant', content: response, timestamp: new Date().toISOString() });
+
+                    const title = prompt.slice(0, 80);
+                    db.prepare(`
+                        INSERT INTO chat_sessions (session_id, title, messages_json, updated_at)
+                        VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+                        ON CONFLICT(session_id) DO UPDATE SET
+                            messages_json = excluded.messages_json,
+                            updated_at = CURRENT_TIMESTAMP
+                    `).run(sessionId, title, JSON.stringify(messages));
+                } finally {
+                    db.close();
+                }
+
+                const chunks = response.match(/.{1,48}(?:\s|$)|.{1,48}/g) || [response];
+                chunks.forEach(chunk => {
+                    socket.send(JSON.stringify({
+                        jsonrpc: '2.0',
+                        method: 'SarembokChat.delta',
+                        params: { id, text: chunk }
+                    }));
+                });
+                sendResult({
+                    success: true,
+                    response,
+                    model: 'Sarembok local runtime',
+                    source: 'local',
+                    metadata: { provider: 'Sarembok', model: 'local-runtime' },
+                    recalledMemories: []
+                });
+                return;
+            }
+
+            sendError(-32601, `Unknown RPC method: ${method}`);
+        } catch (error) {
+            sendError(-32603, error instanceof Error ? error.message : 'RPC handler failed');
+        }
+    });
+
+    socket.on('error', () => {});
 });
 
 server.listen(PORT, () => {

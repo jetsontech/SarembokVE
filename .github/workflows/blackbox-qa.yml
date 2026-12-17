@@ -1,0 +1,39 @@
+name: SarembokVE Black-Box QA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  system-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run local black-box QA and record video
+        run: node qa-harness/run.mjs
+
+      - name: Upload QA report, screenshots, and videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sarembok-blackbox-qa-${{ github.run_id }}
+          path: qa-harness/artifacts/
+          if-no-files-found: warn
+          retention-days: 14

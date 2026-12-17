@@ -694,6 +694,7 @@
     </style>
 </head>
 <body>
+    <script type="module" src="/js/platform-capabilities.js"></script>
     <div class="console-layout">
         <!-- TOP BAR -->
         <header class="top-bar">
@@ -995,6 +996,14 @@
         // ====== SEND MESSAGE / STREAMING RESPONSE ======
         async function sendMessage(){
             const input=document.getElementById('chat-input'),text=input.value.trim();if(!text)return;
+            const platformOverview = window.getSarembokPlatformOverview?.(text);
+            if (platformOverview) {
+                input.value = '';
+                input.focus();
+                appendMessage('user', 'You', text);
+                appendMessage('agent', 'Sarembok', platformOverview);
+                return;
+            }
             input.value='';input.focus();
             if(typeof window.unlockAudioEngine==='function') void window.unlockAudioEngine();
 

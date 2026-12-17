@@ -113,6 +113,7 @@ export class OpenShellSupervisor {
           'shutdown',
           'reboot',
           'kill\\s+-9\\s+1',
+          '(^|[;&|]\\s*)(env|printenv)(\\s|$)',
           'curl.*\\|.*(sh|bash|powershell)',
           'wget.*\\|.*(sh|bash|powershell)'
         ]
@@ -147,6 +148,20 @@ export class OpenShellSupervisor {
    */
   validateCommand(cmd, agentId = 'worker') {
     if (!cmd || typeof cmd !== 'string') return true;
+
+    const normalizedCommand = cmd.replaceAll('\\', '/');
+    for (const denied of this.profile.filesystem?.deny_paths || []) {
+      if (denied === '**') continue;
+      let pattern = denied.replaceAll('\\', '/');
+      if (pattern.startsWith('~/')) pattern = pattern.slice(2);
+      if (pattern.startsWith('**/')) pattern = pattern.slice(3);
+      const regex = new RegExp(pattern.replaceAll('.', '\\.').replaceAll('*', '.*'), 'i');
+      if (regex.test(normalizedCommand)) {
+        const reason = `Command references protected filesystem path matching deny rule: '${denied}'`;
+        this.logSecurityEvent(agentId, 'COMMAND_EXEC', cmd, 'DENY', reason);
+        throw new OpenShellPolicyViolationError(reason, { command: cmd, pathRule: denied });
+      }
+    }
 
     for (const pattern of this.profile.commands.deny_patterns) {
       const regex = new RegExp(pattern, 'i');

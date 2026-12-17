@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create account · Sarembok Enterprise</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+</head>
+<body class="auth-page">
+  <article class="auth-card">
+    <div class="brand"><span class="brand-mark">S</span>Sarembok Enterprise</div>
+    <h1>Create account</h1><p>Provision a local operator identity.</p>
+    <form id="create-form">
+      <label>Organization name<input name="name" autocomplete="organization" minlength="2" maxlength="120" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Password<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <button type="submit">Create account</button>
+    </form>
+    <p><a href="/login.html">Back to sign in</a></p>
+  </article>
+  <script type="module">
+    import { apiClient } from "/js/api-client.js";
+    document.querySelector("#create-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const fields = new FormData(event.currentTarget);
+      const result = await apiClient.createAccount(fields.get("name"), fields.get("email"), fields.get("password"));
+      if (result.state !== "data") {
+        alert(result.error || "Account creation failed.");
+        return;
+      }
+      localStorage.setItem("sarembok_identity", JSON.stringify(result.data.user));
+      location.assign("/");
+    });
+  </script>
+</body>
+</html>

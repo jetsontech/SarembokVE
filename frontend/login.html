@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in · Sarembok Enterprise</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="/css/enterprise.css">
+</head>
+<body class="auth-page">
+  <article class="auth-card">
+    <div class="brand"><span class="brand-mark">S</span>Sarembok Enterprise</div>
+    <h1>Sign in</h1><p>Access the enterprise control plane.</p>
+    <form id="login-form">
+      <label>Email<input type="email" name="email" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" minlength="12" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p><a href="/create-account.html">Create an account</a></p>
+  </article>
+  <script type="module">
+    import { apiClient } from "/js/api-client.js";
+    document.querySelector("#login-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const fields = new FormData(event.currentTarget);
+      const result = await apiClient.login(fields.get("email"), fields.get("password"));
+      if (result.state !== "data") {
+        alert(result.error || "Sign-in failed.");
+        return;
+      }
+      localStorage.setItem("sarembok_identity", JSON.stringify(result.data.user));
+      location.assign("/");
+    });
+  </script>
+</body>
+</html>

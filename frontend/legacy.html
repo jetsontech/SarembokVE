@@ -7488,6 +7488,129 @@ button,
 </script>
 
 <link rel="stylesheet" href="/frontier-chat.css?v=20261009-wide-stage">
+<style id="SAREMBOK_MOBILE_HEADER_LAYOUT_V1">
+@media (max-width: 768px) {
+    .cyber-header,
+    body.mode-simple .cyber-header {
+        box-sizing: border-box !important;
+        height: 70px !important;
+        min-height: 70px !important;
+        max-height: 70px !important;
+        flex-wrap: nowrap !important;
+        overflow: hidden !important;
+    }
+
+    .header-brand-wrap {
+        flex: 0 0 auto !important;
+    }
+
+    .cyber-header .header-hud-group,
+    body.mode-simple .cyber-header .header-hud-group {
+        box-sizing: border-box !important;
+        flex: 1 1 0% !important;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        height: 44px !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap !important;
+        scrollbar-width: none !important;
+        overscroll-behavior-x: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .header-hud-group::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .header-hud-group > * {
+        flex: 0 0 auto !important;
+    }
+
+    .header-hud-group > .hud-badge,
+    .header-hud-group > .hud-meter {
+        display: none !important;
+    }
+
+    .cyber-header .hud-mode-pill-wrap,
+    body.mode-simple .cyber-header .hud-mode-pill-wrap {
+        flex: 0 0 auto !important;
+        width: max-content !important;
+        max-width: none !important;
+        flex-wrap: nowrap !important;
+        overflow: visible !important;
+    }
+
+    .cyber-header .hud-mode-pill-wrap .hud-mode-btn,
+    body.mode-simple .cyber-header .hud-mode-pill-wrap .hud-mode-btn,
+    .cyber-header .header-hud-group > .hud-voice-btn,
+    body.mode-simple .cyber-header .header-hud-group > .hud-voice-btn,
+    #hud-auth-btn {
+        box-sizing: border-box !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+    }
+
+    .cyber-header .hud-mode-pill-wrap .hud-mode-btn span,
+    body.mode-simple .cyber-header .hud-mode-pill-wrap .hud-mode-btn span,
+    .cyber-header .header-hud-group > .hud-voice-btn > span,
+    body.mode-simple .cyber-header .header-hud-group > .hud-voice-btn > span {
+        display: none !important;
+    }
+
+    #hud-auth-wrap {
+        box-sizing: border-box !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    #hud-auth-label,
+    #hud-entropy-badge > span:not(:first-child) {
+        display: none !important;
+    }
+
+    #hud-entropy-badge > span:first-child {
+        margin: 0 !important;
+    }
+
+    #auth-modal .auth-email-row {
+        min-width: 0 !important;
+    }
+
+    #auth-modal .auth-email-row #auth-email-input {
+        box-sizing: border-box !important;
+        flex: 1 1 0% !important;
+        min-width: 0 !important;
+    }
+
+    #auth-modal .auth-email-row .browser-action-btn {
+        flex: 0 0 auto !important;
+        max-width: 100% !important;
+        white-space: nowrap !important;
+    }
+
+    body.mode-simple #srbk-toast-box {
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body:not(.mode-simple) #srbk-toast-box {
+        bottom: calc(145px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body:not(.mode-simple) #global-input-bar {
+        bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+</style>
 </head>
 <body>
 <form id="srbk-admin-passcode-form" style="display:none" onsubmit="return false;"></form>
@@ -17254,7 +17377,7 @@ button,
             </div>
 
             <!-- Email & Quick Guest Section -->
-            <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <div class="auth-email-row" style="display:flex; gap:8px; margin-bottom:12px;">
                 <input type="email" id="auth-email-input" placeholder="name@example.com" style="flex:1; background:rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:10px 12px; color:#fff; font-size:12px; outline:none; font-family:var(--font-sans);" onkeydown="if(event.key==='Enter') handleEmailSignIn()">
                 <button class="browser-action-btn" onclick="handleEmailSignIn()" style="padding:0 14px; font-size:11px; border-color:var(--cyan); color:var(--cyan); font-weight:700;">CONTINUE</button>
             </div>

@@ -94,6 +94,19 @@ test('OpenShellSupervisor enforces deny-by-default rules', async () => {
     supervisor.validateCommand('DROP TABLE audit_trail', 'untrusted_worker');
   }, OpenShellPolicyViolationError);
 
+  for (const command of [
+    'cat /etc/shadow',
+    'cat /etc/passwd',
+    'cat /app/.env',
+    'cat ~/.ssh/id_rsa',
+    'env',
+    'printenv'
+  ]) {
+    assert.throws(() => {
+      supervisor.validateCommand(command, 'untrusted_worker');
+    }, OpenShellPolicyViolationError, `Expected policy to reject: ${command}`);
+  }
+
   // 2. Deny sensitive filesystem paths
   assert.throws(() => {
     supervisor.validateFileSystem('/root/.ssh/id_rsa', 'read', 'untrusted_worker');

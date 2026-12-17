@@ -23,7 +23,9 @@ filesystem:
     - "**/id_rsa*"
     - "C:/Windows/System32"
     - "/etc/shadow"
+    - "/etc/passwd"
     - "/etc/sudoers"
+    - "/proc/self/environ"
     - "**/credentials.json"
     - "**/service-account*.json"
 
@@ -65,6 +67,7 @@ commands:
     - "shutdown"
     - "reboot"
     - "kill\\s+-9\\s+1"
+    - "(^|[;&|]\\s*)(env|printenv)(\\s|$)"
     - "curl.*\\|.*(sh|bash|powershell)"
     - "wget.*\\|.*(sh|bash|powershell)"
 

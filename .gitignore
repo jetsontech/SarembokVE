@@ -37,9 +37,11 @@ Sarembok-dxdiag.txt
 # Environment & Secrets
 .env
 .env.*
+!.env.example
 *.env
 *.env.*
 provider.env
+!.env.example
 secrets/
 credentials/
 Tools/*.txt
@@ -58,6 +60,7 @@ frontend/vega_jenny_sample.mp3
 frontend/.audio_cache/
 
 # Local development / browser-test artifacts
+.copilot-azure/
 node_modules/
 .sarembok-fix-backups/
 sarembok-*.png
@@ -81,6 +84,7 @@ sarembok_runtime.db
 showcase/audio/
 showcase/recordings/
 frontend/showcase/
+qa-harness/artifacts/
 *.mp4
 *.webm
 *.wav
