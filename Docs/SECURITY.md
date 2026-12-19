@@ -1,4 +1,6 @@
 # Sarembok VE // Enterprise Security Architecture Guide
+
+> Design reference. Verify the effective controls and deployment configuration for each environment. This document provides no compliance certification. See [Runtime diagnostics](RUNTIME_OPERATIONS.md) for the scope of receipts.
 ## NVIDIA OpenShell Zero-Trust Integration & Agent Isolation Boundary
 
 SarembokVE pairs an autonomous multi-agent execution kernel with **NVIDIA OpenShell's Zero-Trust reference architecture**. The supervisor operates strictly outside the agent process boundary, ensuring autonomous AI workloads cannot exfiltrate credentials, modify unauthorized systems, or execute runaway tasks.
@@ -70,10 +72,6 @@ Configured via `Config/openshell.profiles.json`:
 
 ---
 
-## 6. Audit Trail Export & SOC 2 Compliance
+## 6. Runtime evidence and audit access
 
-Enterprise risk teams can export complete, tamper-proof logs with a cryptographic SHA-256 seal:
-```bash
-node bin/sarembok-cli.js audit export --format json --out ./audit_log.json
-node bin/sarembok-cli.js audit export --format csv --out ./audit_log.csv
-```
+Use session-scoped receipt lookup for recorded results and the authenticated operator audit for recent summaries. Verify retention, access controls and export integrity separately. A file digest alone cannot establish an independent chain of custody. Never share session links or provider credentials.

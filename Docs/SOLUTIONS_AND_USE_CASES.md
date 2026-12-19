@@ -1,11 +1,11 @@
 # SarembokVE: Real-World Solutions, Use Cases & Capabilities Matrix
 
 [![Target](https://img.shields.io/badge/Platform-sarembok.com-00f0ff?style=flat-square)](https://sarembok.com)
-[![Status](https://img.shields.io/badge/Audit%20Status-Verified%20Live-10b981?style=flat-square)](https://sarembok.com/status)
+[![Status](https://img.shields.io/badge/Audit%20Status-Check%20Status-10b981?style=flat-square)](https://sarembok.com/status)
 [![Engine](https://img.shields.io/badge/Engine-Playwright%20Chromium%20%2B%20Argon-8b5cf6?style=flat-square)](https://sarembok.com/docs)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square)](../LICENSE)
+[![License](https://img.shields.io/badge/License-BSL%201.1-blue?style=flat-square)](../LICENSE)
 
-This document provides the authoritative engineering reference for **SarembokVE**: detailing 12 real-world enterprise use cases, operational capabilities, architectural guardrails, and verified benchmark results.
+These scenarios describe intended uses. Confirm enabled integrations, effective policies and performance in your own deployment.
 
 ---
 
@@ -130,52 +130,6 @@ flowchart TD
 
 ---
 
-## 3. System Capabilities & Verified Performance Benchmarks
+## 3. Verify before adoption
 
-| Dimension | Specification | Measured Production Benchmark |
-|---|---|---|
-| **Contract Extraction Latency** | Playwright Headless Chromium | **157ms** (cached target) · **2.8s** (full uncached crawl) |
-| **Drift Detection Accuracy** | Deterministic JSON-Schema Diff | **100% precision** on breaking mutations; **0 false positives** on additive keys |
-| **Entropy Loop Protection** | Sliding-window Shannon Entropy | Halts recursive degradation at **$H(X) \ge 0.88$** |
-| **Memory Architecture** | SQLite-WAL (`PRAGMA journal_mode = WAL`) | Zero-locking concurrent read/write; sub-millisecond writes |
-| **Security Isolation** | Docker Ephemeral Containers | Dropped capabilities (`cap_drop: ALL`), **768MB** RAM limit |
-| **Cluster Mesh Concurrency** | Node.js + Python RPC Gateway | **87 enabled methods**; horizontal worker scaling |
-
----
-
-## 4. Quick Integration Guide
-
-### GitHub Actions CI/CD Quality Gate
-```yaml
-name: API Contract Verification Gate
-
-on:
-  pull_request:
-    branches: [main]
-
-jobs:
-  contract-audit:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Setup Node 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Run Sarembok Drift Audit
-        run: |
-          npx sarembok audit https://staging.example.com \
-            --baseline .sarembok/baseline.json
-```
-
-### Headless REST Extraction Endpoint
-```bash
-# Extract OpenAPI 3.1 schema directly via curl
-curl -X GET "https://sarembok.com/api/spec?target=https://httpbin.org"
-
-# Export TypeScript definition file
-curl -X GET "https://sarembok.com/api/spec/export?target=https://httpbin.org&format=typescript" -o types.d.ts
-```
+Use the [runtime guide](RUNTIME_OPERATIONS.md) to check worker availability and recorded outcomes. Benchmark representative inputs, document the revision, hardware, sample size and failures, and measure end-to-end latency. Review [contract checks](../README.md) and the license before deployment.

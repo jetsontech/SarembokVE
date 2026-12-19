@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="canonical" href="https://sarembok.com/docs">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Documentation · SarembokVE Autonomous Systems Engine</title>
@@ -434,8 +435,8 @@
             </div>
             <div class="sidebar-group">
                 <div class="sidebar-title">Sovereign Mesh</div>
-                <a href="#sovereign-workers" class="sidebar-link">1-Click GPU Mesh Worker</a>
-                <a href="#sovereign-workers" class="sidebar-link">Qwen-2.5-Coder Runtime</a>
+                <a href="#runtime-checks" class="sidebar-link">Runtime diagnostics</a>
+                <a href="#sovereign-workers" class="sidebar-link">CPU and GPU workers</a>
             </div>
             <div class="sidebar-group">
                 <div class="sidebar-title">API &amp; Developer Tools</div>
@@ -454,13 +455,13 @@
                     <option value="#spec-engine">Headless Schema Synthesis</option>
                     <option value="#openapi-export">OpenAPI 3.1 &amp; TypeScript</option>
                     <option value="#cicd-integration">CI/CD Pipeline Integration</option>
-                    <option value="#sovereign-workers">1-Click GPU Mesh Worker</option>
-                    <option value="#sovereign-workers">Qwen-2.5-Coder Runtime</option>
+                    <option value="#runtime-checks">Runtime diagnostics</option>
+                    <option value="#sovereign-workers">CPU and GPU workers</option>
                     <option value="#rest-api">Headless REST API</option>
                 </select>
             </div>
             <h1 id="overview">SarembokVE Documentation</h1>
-            <p class="lead">SarembokVE is an enterprise-grade autonomous systems verification engine, reverse-engineering platform, and sovereign AI compute mesh designed for mission-critical engineering teams.</p>
+            <p class="lead">Learn how to inspect API contracts, check a running deployment and verify worker results. Start with <a href="#runtime-checks">runtime diagnostics</a> for live status.</p>
 
             <div class="feature-grid">
                 <div class="feature-card">
@@ -471,32 +472,32 @@
                 <div class="feature-card">
                     <span class="card-icon">🌐</span>
                     <div class="card-title">Multi-Sector Real-Time Fan-Out</div>
-                    <p class="card-desc">Concurrent parallel grounding decomposing complex queries across 15+ industry sectors and GICS benchmarks (<code>XLK</code>, <code>XLE</code>, <code>XLV</code>, <code>XLF</code>, etc.) in under 1.0 second.</p>
+                    <p class="card-desc">Market summaries depend on the configured sources and available data.</p>
                 </div>
                 <div class="feature-card">
                     <span class="card-icon">📊</span>
-                    <div class="card-title">Argon Substrate &amp; Vector Synthesis</div>
-                    <p class="card-desc">Autonomous self-healing infrastructure layer with extended decode reasoning, native dark-mode SVG vector visual synthesis, and Shannon entropy loop defense.</p>
+                    <div class="card-title">Task recovery</div>
+                    <p class="card-desc">Eligible CPU arithmetic tasks support one controlled retry after re-enrollment.</p>
                 </div>
                 <div class="feature-card">
                     <span class="card-icon">🛡️</span>
                     <div class="card-title">Truth Boundaries &amp; Attestation</div>
-                    <p class="card-desc">Strict zero-hallucination policy: no synthetic benchmark claims, mathematically verified SQLite integrity, and cryptographic hardware attestation.</p>
+                    <p class="card-desc">Runtime status reports connected workers and configured services. Review source evidence for claims about external systems.</p>
                 </div>
                 <div class="feature-card">
                     <span class="card-icon">🎙️</span>
                     <div class="card-title">Real-Time Voice Dialogue</div>
-                    <p class="card-desc">Low-latency dual-channel Kokoro neural voice synthesis streaming at sub-200ms latency directly inside the browser console.</p>
+                    <p class="card-desc">Gemini Live handles two-way conversation. The opt-in Read Aloud canary streams self-hosted Pocket TTS for existing replies, with Kokoro configured as fallback.</p>
                 </div>
                 <div class="feature-card">
                     <span class="card-icon">🖥️</span>
-                    <div class="card-title">Sovereign GPU Compute Mesh</div>
-                    <p class="card-desc">1-click external GPU worker bridge (Google Colab, RunPod, Kaggle) hosting verified Qwen-2.5-Coder weights with zero reliance on costly proprietary APIs.</p>
+                    <div class="card-title">Compute workers</div>
+                    <p class="card-desc">Compatible external workers can provide GPU compute when they are registered and online.</p>
                 </div>
             </div>
 
             <h2 id="architecture">System Architecture</h2>
-            <p>SarembokVE is architected around an isolated 4-container production topology with strict security boundaries, defense-in-depth networking, and automated lifecycle recovery:</p>
+            <p>The diagram below outlines the main service roles. Current availability is shown in runtime telemetry.</p>
 
             <pre><code>[ Internet / Users / CI Runners ]
                   │
@@ -519,7 +520,7 @@
       └────────────┘ └────────────┘ └──────────────────────────┘</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
 
             <h2 id="spec-engine">Headless Schema Synthesis</h2>
-            <p>Traditional API discovery requires engineers to write swagger files manually or hope API providers keep documentation up to date. SarembokVE automatically reverse-engineers target services in real time by deploying a sandboxed headless Chromium browser that observes network payloads, DOM interactions, forms, and client bundles.</p>
+            <p>The browser observes requests and responses, then infers a schema from the captured data. Missing traffic can hide routes and optional fields. Review generated output against the API owner’s contract.</p>
 
             <h3>How It Works</h3>
             <ol>
@@ -532,7 +533,7 @@
             <h2 id="openapi-export">OpenAPI 3.1 &amp; TypeScript Exports</h2>
             <p>Every generated specification can be downloaded directly from the browser or fetched programmatically via standard curl commands.</p>
 
-            <pre><code># Download verified OpenAPI 3.1 JSON specification
+            <pre><code># Download inferred OpenAPI 3.1 JSON specification
 curl -sLO "https://sarembok.com/api/spec/export?target=https://httpbin.org&amp;format=openapi"
 
 # Download type-safe TypeScript interfaces
@@ -573,12 +574,22 @@ jobs:
           test -n "$TARGET" || exit 2
           node .sarembok-cli/bin/sarembok.js audit "$TARGET" --baseline .sarembok/baseline.json</code><button class="copy-btn" onclick="copySnippet(this)">Copy</button></pre>
 <p>Exit 0 means no detected break. Exit 1 flags breaking drift. Exit 2 means a reliable comparison was unavailable, including missing baselines or unconfirmed freshness. Review coverage and the actual diff before updating a baseline. Never automatically accept changes in CI.</p>
-<h2 id="sovereign-workers">GPU worker availability</h2>
-            <p>GPU worker distribution is pending review. No public Colab installer is available.</p>
-
-            <a style="color:#38bdf8" href="/download/#worker">GPU worker availability →</a>
-            <p>Once registered, the central SarembokVE runtime automatically routes inference tasks to your connected sovereign worker over encrypted WebSockets, prioritizing zero-cost local compute.</p>
-
+<h2 id="runtime-checks">Runtime diagnostics</h2>
+            <p>Open <a href="/?chat=1">Frontier Console</a> and send a command or one of the questions below. For everyday chat and voice, choose <a href="/legacy?mode=simple">Simple Chat</a>. For tasks and history, use <a href="/legacy?mode=cockpit">Cockpit</a>.</p>
+            <ul>
+              <li><code>/health</code> · “Are you online?” reports the running build, uptime and task counts.</li>
+              <li><code>/workers</code> · “How many GPU workers are online?” reports compute and GPU worker counts.</li>
+              <li><code>/memory</code> · “Is your memory healthy?” checks database status. Conversation recall needs a separate test.</li>
+              <li><code>/providers</code> · “Which model are you using?” shows configuration and recorded success. A previous call cannot confirm live inference.</li>
+              <li><code>/capabilities</code> · “What tools do you have?” lists declared actions. Check receipts for completed work.</li>
+              <li><code>/diagnostics</code> · “What is your status?” combines measurements and the last available browser check.</li>
+              <li><code>/connectivity</code> · “Can you browse the web?” tests one UUID endpoint. Repeat after a few seconds if pending. Results can be cached for 60 seconds.</li>
+            </ul>
+            <p>To review a result, send <code>/receipt &lt;id&gt;</code> in the original session. Use the ID returned by the runtime. Receipts expire after seven days and older records can be removed sooner when the ledger exceeds 2,048 entries. Keep session links and receipt IDs private. The audit view requires operator access.</p>
+            <h2 id="sovereign-workers">CPU and GPU workers</h2>
+            <p>The optional CPU worker accepts operator-submitted addition, subtraction, multiplication and division. It does not run models or browser tasks. Eligible jobs can be requeued once after the same worker authenticates again. A calculation may run twice if the first result was interrupted. The runtime rejects duplicate completion reports.</p>
+            <p>Check <code>/workers</code> for current availability. Browser connectivity, CPU execution, GPU capacity and model inference are separate checks. Confirm a GPU with a completed GPU workload. GPU worker distribution is pending review. No public Colab installer is available.</p>
+            <p><a href="/download/#worker">Worker availability</a> · <a href="https://github.com/jetsontech/SarembokVE/blob/main/Docs/RUNTIME_OPERATIONS.md">Diagnostic examples and limits</a></p>
             <h2 id="rest-api">Headless REST API Reference</h2>
             <p>The public REST API provides fast, scriptable access for automated tools and CI runners without browser session overhead.</p>
 
@@ -614,7 +625,8 @@ jobs:
             <a href="#spec-engine" class="toc-link">Headless Schema Synthesis</a>
             <a href="#openapi-export" class="toc-link">OpenAPI &amp; TypeScript Exports</a>
             <a href="#cicd-integration" class="toc-link">CI/CD Pipeline Integration</a>
-            <a href="#sovereign-workers" class="toc-link">1-Click Sovereign GPU Mesh</a>
+            <a href="#runtime-checks" class="toc-link">Runtime diagnostics</a>
+            <a href="#sovereign-workers" class="toc-link">CPU and GPU workers</a>
             <a href="#rest-api" class="toc-link">Headless REST API</a>
         </aside>
     </div>

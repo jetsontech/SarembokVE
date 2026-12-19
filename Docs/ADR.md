@@ -1,5 +1,7 @@
 # SarembokVE Architecture Decision Records (ADR)
 
+> These records describe design decisions. Check [runtime operations](RUNTIME_OPERATIONS.md) for deployment-specific verification and retry limits.
+
 This document records the key architectural decisions that govern the SarembokVE runtime, decoupling core developer tooling from heavy extensions, and standardizing interfaces against familiar industry models.
 
 ---

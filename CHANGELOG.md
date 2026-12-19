@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+Updated hosted runtime diagnostics, receipt lookup and worker availability documentation. This does not change the CLI version. See [runtime operations](Docs/RUNTIME_OPERATIONS.md).
+
 ## [3.0.3] - 2026-12-14
 
 - Breaking CLI change — authenticated extraction options are disabled. Use public, authorized targets without credentials.
