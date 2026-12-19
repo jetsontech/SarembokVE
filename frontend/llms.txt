@@ -9,3 +9,5 @@
 - [About](https://sarembok.com/about): Project overview.
 - [SarembokVE on GitHub](https://github.com/jetsontech/SarembokVE): Public source, CLI usage, and release history.
 - [Security](https://sarembok.com/security): Security information.
+
+- [Runtime diagnostics](https://sarembok.com/docs#runtime-checks): Check the running revision, browser connectivity and worker counts separately.
