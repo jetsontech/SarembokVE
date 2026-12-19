@@ -34,6 +34,12 @@ Check GetTask with the returned taskId. Success requires COMPLETED and result.re
 
 PR #37 in Enterprise allows one requeue of eligible opted-in arithmetic when the same worker ID authenticates again. A supervisor must restart the process. Work interrupted after calculation may execute twice. Duplicate completion and late failure reports are rejected for completed tasks. A second interruption can require operator intervention. Keep external actions outside this retry path.
 
+## Operator reports
+
+Enterprise builds with report support accept two additional operator jobs on the same serial queue. Use only non-sensitive examples. Task data persists in SQLite and may appear in task listings. Verify the deployed build before use.
+
+Replace the arithmetic payload with `{"operation":"document_stats","data":"one two\nthree","retryOnRestart":true}` for line, whitespace-delimited word and Unicode character counts (1–4096 UTF-8 bytes). For a numeric summary use `{"operation":"numeric_report","data":[2,4,6],"retryOnRestart":true}` for count, minimum, maximum, total and mean (1–256 finite numbers with magnitude at most 10¹²). Report jobs accept no extra fields. The runtime recomputes the result before completion. The checksum covers the JSON object containing operation and metrics, serialized by Python with sorted keys and compact separators. It detects changes but does not authenticate the author. The dedicated worker can retry these jobs once on re-enrollment.
+
 ## Evidence and limits
 
 On December 19, 2026, the PR #36 deployment log confirmed six question routes and a successful external probe against one endpoint. A separate isolated PR #37 test ran four CPU workflows with 12 completed tasks. The harness restarted each interrupted worker and reopened the SQLite store. These historical checks cannot establish current production capacity. Check the running build, worker heartbeat and an actual completed task before reporting availability.
