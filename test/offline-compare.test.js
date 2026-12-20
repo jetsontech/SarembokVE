@@ -1,3 +1,5 @@
+import {fileURLToPath} from 'node:url';
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, copyFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
@@ -76,4 +78,51 @@ test('unsupported schemas and misspelled methods fail closed',()=>{
 test('cosmetic metadata changes do not trigger drift',()=>{
     const s=spec();s.info.version='2';s.paths['/orders'].get.responses[200].description='new wording';
     const result=run(s,0);assert.deepEqual([result.breaking,result.additive],[[],[]]);
+});
+
+function request(schema, required=false) {
+    const s=spec();
+    const op=s.paths['/orders'].get;
+    s.paths['/orders']={post:{...op,requestBody:{required,content:{'application/json':{schema}}}}};
+    return s;
+}
+const input={type:'object',properties:{id:{type:'integer'}}};
+const mandatory={...input,required:['id']};
+const compareInput=(before,after,code)=>run(after,code,['old.json','new.json','--json'],before);
+
+test('mandatory body gates and relaxation passes',()=>{
+    const r=compareInput(request(input),request(input,true),1);
+    assert.equal(r.fingerprintVersion,3);
+    assert.match(r.breaking[0],/required:body$/);
+    compareInput(request(input,true),request(input),0);
+});
+test('mandatory input fields and local body references',()=>{
+    const s=request(mandatory);
+    const op=s.paths['/orders'].post;
+    s.components={requestBodies:{Order:op.requestBody}};
+    op.requestBody={$ref:'#/components/requestBodies/Order'};
+    assert.match(compareInput(request(input),s,1).breaking[0],/application\/json.*id/);
+    compareInput(s,request(input),0);
+});
+test('arrays, readonly and invalid requirements',()=>{
+    const items=x=>request({type:'array',items:x});
+    assert.match(compareInput(items(input),items(mandatory),1).breaking[0],/null,"id"/);
+    compareInput(request(input),request({...mandatory,properties:{id:{readOnly:true}}}),0);
+    compareInput(request(input),request({...input,required:'id'}),2);
+    compareInput(request(input),request(input,'yes'),2);
+});
+
+test('review proposes a migration without editing inputs',()=>{
+    const old=JSON.stringify(request(input)), next=JSON.stringify(request(mandatory));
+    writeFileSync(join(dir,'old.json'),old);
+    writeFileSync(join(dir,'new.json'),next);
+    const tool=new URL('../Tools/contract-review.js',import.meta.url);
+    const result=spawnSync(process.execPath,[fileURLToPath(tool),'old.json','new.json'],{cwd:dir,encoding:'utf8'});
+    assert.equal(result.status,1,result.stderr);
+    const review=JSON.parse(result.stdout);
+    assert.equal(review.applied,false);
+    assert.equal(review.approvalRequired,true);
+    assert.match(review.proposals[0].proposal,/required field/);
+    assert.equal(readFileSync(join(dir,'old.json'),'utf8'),old);
+    assert.equal(readFileSync(join(dir,'new.json'),'utf8'),next);
 });
