@@ -12,6 +12,20 @@ SarembokVE combines API contract analysis with an execution runtime. This public
 
 Ask “Are you online?” for runtime health or “Can you browse the web?” for a single-endpoint connectivity check. Use `/workers` to inspect compute availability. A connected browser does not imply a GPU is available.
 
+## Compare two OpenAPI files offline
+
+From this checkout with Node 22 or later, compare a reviewed OpenAPI JSON document with a candidate. This command reads local files and never updates either input. It works with just package.json and the three files bin/sarembok-cli.js, bin/compare.js and bin/contract-diff.js. No service startup or dependency installation is required for this path.
+
+```sh
+node bin/sarembok-cli.js compare before.json after.json --json
+```
+
+For CI, use the trusted base revision of the tool and a reviewed baseline. Exit 0 means no breaking changes detected within coverage, 1 means breaking changes or constraints requiring review, and 2 means the check could not run reliably. JSON output contains sorted breaking and additive findings or an error. Omit --json for a readable summary. Treat reports as potentially sensitive.
+
+Supply two OpenAPI 3.0 or 3.1 JSON documents up to 8 MiB each, with at least one supported operation each. The hosted audit baseline format is separate. The comparison uses version 2 fingerprints for paths, operations, response status codes and fields, and selected parameter and constraint changes. It is a focused drift check. It does not validate all OpenAPI semantics, required response fields, request bodies, security policies, or per-media-type compatibility. External references, composed schemas, path item references and TRACE are unsupported. Use trusted files and validate specifications separately.
+
+Run `node --test test/offline-compare.test.js` for isolation and regression tests. Run `node Tools/benchmark-compare.js` for 20 fresh Node processes comparing 1,000 operations against 999. Each run must detect the single removed operation. Timing includes process startup and file reads. Results depend on the machine.
+
 ## Reproducible contract checks from this checkout
 
 Fingerprint format 2 requires a reviewed baseline refresh. Keep the original baseline for comparison. Local references, parameter types, required parameters and enum changes are checked conservatively. Composed schemas, route equivalence and complete request body compatibility are outside this check.

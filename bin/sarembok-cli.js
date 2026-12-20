@@ -21,21 +21,11 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 
-import { ContainerProvisioner } from '../Tools/Provisioner.js';
-import { VoiceOrchestrationFabric } from '../fabric/voiceOrchestrator.js';
-import { OpenShellSandbox } from '../Runtime/OpenShellSandbox.js';
-import { HITLTrigger } from '../Runtime/HITLTrigger.js';
-import { SemanticCache } from '../Runtime/SemanticCache.js';
-import { AuditExporter } from '../Runtime/AuditExporter.js';
-import { SarembokEval } from '../Runtime/SarembokEval.js';
-import { ModelFallbackRouter } from '../Runtime/ModelFallbackRouter.js';
-import { FabricKernel, FormalPolicyVerifier, CapabilityTokenFactory, CapabilityType, SchemaRegistry } from '../fabric/src/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-import { doctor, observation } from '../Runtime/Diagnostics.js';
 const args = process.argv.slice(2);
 const command = args[0];
 
@@ -133,6 +123,7 @@ function printHelp() {
   console.log(`  \x1b[35mrouter\x1b[0m                   ${commands.router.desc}\n`);
 
   console.log(`\x1b[1mVerification & API Contract Audits:\x1b[0m`);
+  console.log('  sarembok compare <before.json> <after.json> [--json]  Offline OpenAPI comparison');
   console.log(`  \x1b[32mspec <url>\x1b[0m               ${commands.spec.desc}`);
   console.log(`  \x1b[32maudit <url>\x1b[0m              ${commands.audit.desc}`);
   console.log(`  \x1b[32maudit export [--format]\x1b[0m  Export compliant tamper-proof audit trail (JSON/CSV)`);
@@ -161,6 +152,21 @@ function runProcess(cmd, procArgs, options = {}) {
 
   return child;
 }
+
+if (command === 'compare') {
+  const { runCompare } = await import('./compare.js');
+  process.exitCode = runCompare(args.slice(1));
+} else {
+  const { ContainerProvisioner } = await import('../Tools/Provisioner.js');
+  const { VoiceOrchestrationFabric } = await import('../fabric/voiceOrchestrator.js');
+  const { OpenShellSandbox } = await import('../Runtime/OpenShellSandbox.js');
+  const { HITLTrigger } = await import('../Runtime/HITLTrigger.js');
+  const { SemanticCache } = await import('../Runtime/SemanticCache.js');
+  const { AuditExporter } = await import('../Runtime/AuditExporter.js');
+  const { SarembokEval } = await import('../Runtime/SarembokEval.js');
+  const { ModelFallbackRouter } = await import('../Runtime/ModelFallbackRouter.js');
+  const { FabricKernel, FormalPolicyVerifier, CapabilityTokenFactory, CapabilityType, SchemaRegistry } = await import('../fabric/src/index.js');
+  const { doctor, observation } = await import('../Runtime/Diagnostics.js');
 
 switch (command) {
   case 'doctor': {
@@ -551,4 +557,5 @@ switch (command) {
     console.error(`\x1b[31mUnknown command:\x1b[0m ${command}`);
     printHelp();
     process.exit(1);
+}
 }
