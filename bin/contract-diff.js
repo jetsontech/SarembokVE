@@ -38,23 +38,23 @@ function resolveLocal(spec, node) {
     return node;
 }
 
-function collect(spec, raw, prefix, set, ancestors = new Set()) {
+function collect(spec, raw, prefix, set, ancestors = new Set(), directional = false) {
     const schema = resolveLocal(spec,raw);
     if (!schema || typeof schema !== 'object') return;
     if (ancestors.has(schema)) return;
     if (ancestors.size > 48 || set.size > 50000) throw Error('Schema exceeds analysis budget');
     ancestors.add(schema);
-    if (schema.enum) set.add(prefix + ':enum=' + JSON.stringify([...schema.enum].sort()));
+    if (!directional && schema.enum) set.add(prefix + ':enum=' + JSON.stringify([...schema.enum].sort()));
     if (schema.nullable) set.add(prefix + ':nullable');
     for (const [key,value] of Object.entries(schema.properties || {})) {
         const child = resolveLocal(spec,value) || {};
         const field = prefix + '.' + key;
         set.add(field + ':' + (Array.isArray(child.type) ? [...child.type].sort().join('|') : child.type || 'any'));
-        collect(spec,child,field,set,ancestors);
+        collect(spec,child,field,set,ancestors,directional);
     }
     if (schema.items) {
         set.add(prefix + '[]:' + (resolveLocal(spec,schema.items)?.type || 'any'));
-        collect(spec,schema.items,prefix + '[]',set,ancestors);
+        collect(spec,schema.items,prefix + '[]',set,ancestors,directional);
     }
     ancestors.delete(schema);
 }
@@ -113,7 +113,7 @@ function fingerprint(spec, options = {}) {
                 const prefix = 'param:' + key;
                 set.add(prefix + ':' + (schema?.type || 'any'));
                 if (param.required) set.add('required:' + prefix);
-                collect(spec,schema,prefix,set);
+                collect(spec,schema,prefix,set,new Set(),options.directional);
             }
             if (options.requestRequirements && 'requestBody' in op)
                 requestRequirements(spec, op.requestBody, set);
@@ -124,7 +124,7 @@ function fingerprint(spec, options = {}) {
                 for (const ct of Object.keys(content)) {
                     const schema = resolveLocal(spec,content[ct]?.schema);
                     if (schema?.type) set.add(code + ':root=' + schema.type);
-                    collect(spec,schema,code,set);
+                    collect(spec,schema,code,set,new Set(),options.directional);
                 }
             }
             out[`${method.toUpperCase()} ${p}`] = Array.from(set).sort();
@@ -162,5 +162,5 @@ function diff(baseline, current) {
     return { breaking, additive };
 }
 
-export { fingerprint, diff };
+export { fingerprint, diff, resolveLocal };
 export default { fingerprint, diff };

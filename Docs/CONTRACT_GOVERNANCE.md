@@ -10,7 +10,15 @@ Version 3 of the offline comparator includes required request bodies and writabl
 
 The proposals are deterministic guidance. They do not edit code, infer business defaults, regenerate clients or approve migrations. Verify changes against consumer fixtures, including previous valid requests without the newly required data. Compile existing TypeScript consumers against the candidate definitions with your project's pinned compiler and strict type checking. Require review for regressions before deployment.
 
-This command reads local inputs only. No endpoint watcher, TypeScript build, scheduled job or production changes are enabled by installing the CLI. Request types, media removal, composed schemas and full OpenAPI validation remain outside these new checks.
+This command reads local inputs only. No endpoint watcher, TypeScript build, scheduled job or production changes are enabled by installing the CLI. General request type changes, media removal and full OpenAPI validation remain outside these checks.
+
+## Directional compatibility
+
+For matching parameter and body schemas, the offline CLI flags restrictions on accepted inputs and relaxation of response guarantees. For example, reducing a request string limit from 20 to 10 can reject an existing client. Increasing a response limit from 10 to 20 can exceed a client buffer. These checks cover enum membership, length, item and property counts, numeric bounds (including exclusive bounds), and uniqueItems. Each keyword is checked separately, so equivalent combinations can still require review.
+
+Operations inherit document security unless they override it. Each previous alternative must still satisfy at least one candidate alternative using the same or fewer schemes and scopes. An empty security array or an anonymous alternative permits anonymous access. Review scheme definitions and any weakening of access controls separately.
+
+At matching schema locations, unchanged oneOf, anyOf and allOf groups pass even if the immediate branches are reordered. Structural changes block analysis with exit 2. Even metadata edits within branches can require inspection. The checker does not prove semantic equivalence, validate every reference sibling, or classify changes to unmatched media types. Run the regression matrix with `node --test test/offline-compare.test.js`.
 
 ## Scheduled observations and consumer compilation
 

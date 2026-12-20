@@ -1,3 +1,4 @@
+import {compareFiles} from '../bin/compare.js';
 import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
@@ -125,4 +126,92 @@ test('review proposes a migration without editing inputs',()=>{
     assert.match(review.proposals[0].proposal,/required field/);
     assert.equal(readFileSync(join(dir,'old.json'),'utf8'),old);
     assert.equal(readFileSync(join(dir,'new.json'),'utf8'),next);
+});
+
+function documentFor(schema, response = false, method = 'post', openapi = '3.1.0') {
+    const body = {content:{'application/json':{schema}}};
+    const operation = {responses:{200:{description:'OK'}}};
+    if (response) Object.assign(operation.responses[200], body);
+    else operation.requestBody = body;
+    return {openapi, info:{title:'Matrix',version:'1'}, paths:{'/test':{[method]:operation}}};
+}
+
+function breaks(a,b) {
+    const files = [a,b].map((value,i) => {
+        const file = join(dir,'matrix-' + i + '.json');
+        writeFileSync(file, JSON.stringify(value));
+        return file;
+    });
+    return compareFiles(...files).breaking.length > 0;
+}
+
+test('576 directional constraint checks across versions, operations and message roles', () => {
+    let count = 0;
+    for (const version of ['3.0.3','3.1.0']) {
+        const legacy = version === '3.0.3';
+        const cases = [
+            ['string','enum',['a'],['a','b']],
+            ['array','uniqueItems',true,false],
+            ['string','minLength',4,1], ['string','maxLength',1,4],
+            ['object','minProperties',4,1], ['object','maxProperties',1,4],
+            ['array','minItems',4,1], ['array','maxItems',1,4],
+            ['number','minimum',4,1], ['number','maximum',1,4],
+            ['number','exclusiveMinimum',legacy ? true : 4,legacy ? false : 1],
+            ['number','exclusiveMaximum',legacy ? true : 1,legacy ? false : 4]
+        ];
+        for (const [type,key,tight,loose] of cases) {
+            const base = {type};
+            if (type === 'array') base.items = {type:'string'};
+            if (legacy && key.startsWith('exclusive')) base[key.slice(9).toLowerCase()] = 0;
+            for (const method of ['post','put','patch']) for (const response of [true,false]) {
+                const doc = value => documentFor({...base,[key]:value},response,method,version);
+                for (const other of [undefined,loose]) {
+                    const label = [version,method,response,key,other].join(' ');
+                    assert.equal(breaks(doc(other),doc(tight)), !response, label);
+                    assert.equal(breaks(doc(tight),doc(other)), response, label);
+                    count += 2;
+                }
+            }
+        }
+    }
+    assert.equal(count,576);
+});
+
+test('security inheritance, alternatives, extra scopes and anonymous access', () => {
+    const policy = (security,override) => {
+        const doc = documentFor({type:'string'});
+        doc.security = security;
+        if (override) doc.paths['/test'].post.security = override;
+        return doc;
+    };
+    const key = {key:[]}, read = {oauth:['read']};
+    assert.ok(breaks(policy([]),policy([key])));
+    assert.ok(breaks(policy([key,read]),policy([key])));
+    assert.ok(breaks(policy([read]),policy([{oauth:['read','write']}])));
+    assert.ok(breaks(policy([read]),policy([{...read,...key}])));
+    assert.equal(breaks(policy([]),policy([key],[])),false);
+    assert.equal(breaks(policy([]),policy([key,{}])),false);
+    assert.equal(breaks(policy([key]),policy([read,key])),false);
+});
+
+test('branch ordering is stable and changed compositions block analysis', () => {
+    for (const key of ['oneOf','anyOf','allOf']) {
+        const doc = branches => documentFor({[key]:branches},true);
+        const a = {type:'string'}, b = {type:'integer'};
+        assert.equal(breaks(doc([a,b]),doc([b,a])),false);
+        assert.throws(() => breaks(doc([a,b]),doc([a])),/composition/i);
+    }
+});
+
+test('local references and parameter constraints are checked', () => {
+    const doc = documentFor({$ref:'#/components/schemas/Input'});
+    doc.components = {schemas:{Input:{type:'string',maxLength:10}}};
+    const next = structuredClone(doc);
+    next.components.schemas.Input.maxLength = 5;
+    assert.ok(breaks(doc,next));
+    const query = structuredClone(doc);
+    query.paths['/test'].parameters = [{in:'query',name:'size',schema:{type:'integer'}}];
+    const limited = structuredClone(query);
+    limited.paths['/test'].parameters[0].schema.minimum = 1;
+    assert.ok(breaks(query,limited));
 });
