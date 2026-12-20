@@ -56,7 +56,7 @@ function readSpec(file, side) {
             if (child && typeof child === 'object') stack.push(child);
         }
     }
-    try { return fingerprint(spec); }
+    try { return fingerprint(spec, {requestRequirements:true}); }
     catch { invalid('Could not fingerprint ' + side + ' (check references and schema limits)'); }
 }
 
@@ -64,7 +64,7 @@ export function compareFiles(before, after) {
     const base = readSpec(before, 'baseline');
     const current = readSpec(after, 'candidate');
     const {breaking, additive} = diff(base, current);
-    return { fingerprintVersion: 2, baselineOperations: Object.keys(base).length,
+    return { fingerprintVersion: 3, baselineOperations: Object.keys(base).length,
         candidateOperations: Object.keys(current).length,
         breaking: breaking.sort(), additive: additive.sort() };
 }
