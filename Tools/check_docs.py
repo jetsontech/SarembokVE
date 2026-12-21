@@ -37,6 +37,11 @@ def check(root):
         require("enterprise software platform" in body.lower() and "software project" not in body.lower(), name)
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', read("frontend/about.html"), re.S):
         json.loads(block)
+    for name in ["frontend/index.html", "frontend/legacy.html", "fabric/ui/index.html"]:
+        require(not re.search(r"zero-dependency edge|under 250ms|zero-locking SQLite|0 false alarms on additive keys", read(name), re.I), name)
+    for folder in ["frontend", "public"]:
+        name = folder + "/generated/visuals/halt_trace_map.svg"
+        require("Threshold: H(X) &gt;= 0.88" not in read(name), name)
     server = root / "Deployment/cloud/server.py"
     if server.exists():
         source = server.read_text(encoding="utf-8")

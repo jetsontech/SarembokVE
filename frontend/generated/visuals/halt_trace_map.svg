@@ -24,9 +24,9 @@
   <g transform="translate(60, 90)">
     <rect width="780" height="150" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2" filter="url(#haltGlow)" />
     <circle cx="30" cy="35" r="8" fill="#f43f5e" />
-    <text x="50" y="40" fill="#f87171" font-size="14" font-weight="700">LOOP ABORT TRIGGERED (ENTROPY DEGRADATION)</text>
+    <text x="50" y="40" fill="#f87171" font-size="14" font-weight="700">EXAMPLE HALT · LOW STATE DIVERSITY</text>
     <text x="30" y="75" fill="#94a3b8" font-size="12">AGENT ROLE: <tspan fill="#f1f5f9">worker_test</tspan></text>
-    <text x="30" y="100" fill="#94a3b8" font-size="12">MEASURED ENTROPY: <tspan fill="#f43f5e" font-weight="700">0.0000</tspan> (Threshold: H(X) &gt;= 0.88)</text>
+    <text x="30" y="100" fill="#94a3b8" font-size="12">MEASURED ENTROPY: <tspan fill="#f43f5e" font-weight="700">0.0000</tspan> (Example: H(X) &lt;= 0.12)</text>
     <text x="30" y="125" fill="#94a3b8" font-size="12">REASON: <tspan fill="#e2e8f0">Halt triggered: Core degradation detected. State stability dropped below threshold.</tspan></text>
   </g>
 

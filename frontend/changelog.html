@@ -36,7 +36,7 @@
 <li><strong>New:</strong> <strong>Batch Multi-Asset Market Telemetry:</strong> Live Yahoo Finance chart data fetching with comparative markdown tables, day trading ranges, volume, and automatic direction pills.</li>
 <li><strong>New:</strong> <strong>Gemini 4 Argon Multi-Agent Substrate:</strong> Self-healing orchestration layer configured in <code>config.yml</code> and bridged via <code>backend/argon_bridge.py</code>.</li>
 <li><strong>New:</strong> <strong>Native Vector Synthesis (SVG):</strong> Standalone vector telemetry renderer (<code>Tools/Visualizer.js</code>) compiling dark-mode SVG telemetry maps into <code>public/generated/visuals/live_drift_map.svg</code>.</li>
-<li><strong>New:</strong> <strong>Shannon Entropy Loop Defense:</strong> Real-time entropy evaluator calculating token diversity and halting recursive degradation ($H(X) \ge 0.88$) with zero-locking SQLite-WAL persistence.</li>
+<li><strong>New:</strong> <strong>Entropy diagnostics:</strong> The hosted metric reports token diversity. A separate state evaluator checks for low diversity.</li>
 </ul>
 </div>
 
@@ -49,7 +49,7 @@
 <li><strong>Mobile:</strong> menu and bottom-sheet panels for phones (<code>2a95ec3</code>).</li>
 <li><strong>Fixed:</strong> unknown URLs returned 200 with the app shell; they now return 404.</li>
 </ul>
-<p class="small"><strong>Corrections.</strong> Before this release the "audit" command only checked that extraction succeeded and printed "Zero contract regressions" without comparing anything. That output was misleading and has been replaced. The "100% Deterministic" label on <code>spec</code> was also removed; it only indicated that extraction returned a result.</p>
+<p class="small"><strong>Corrections.</strong> Before this release the "audit" command only checked that extraction succeeded and printed "Zero contract regressions" without comparing anything. That output was misleading and has been replaced. The "Scoped comparison" label on <code>spec</code> was also removed; it only indicated that extraction returned a result.</p>
 </div>
 
 <div class="card">
