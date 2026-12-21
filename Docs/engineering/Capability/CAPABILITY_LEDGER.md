@@ -1,3 +1,5 @@
+> **Archived planning ledger.** The labels below cannot establish current availability. Check `/workers` for registrations and verify job output separately. Browser containment needs renderer evidence. The reference Enterprise voice service uses port 9200. See [current diagnostics](../../RUNTIME_OPERATIONS.md).
+
 # SAREMBOK VE — CAPABILITY LEDGER
 ## Status Legend
 - 🟢 Operational: demonstrated with reproducible evidence

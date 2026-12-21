@@ -467,11 +467,11 @@
                 <div class="feature-card">
                     <span class="card-icon">⚡</span>
                     <div class="card-title">Autonomous Spec Synthesis</div>
-                    <p class="card-desc">Deep Playwright Chromium crawl engine that deduces OpenAPI 3.1 schemas and TypeScript type declarations from live undocumented web applications.</p>
+                    <p class="card-desc">Playwright and Chromium observe reachable pages and requests to produce draft OpenAPI and TypeScript definitions. Check coverage before adopting a baseline.</p>
                 </div>
                 <div class="feature-card">
                     <span class="card-icon">🌐</span>
-                    <div class="card-title">Multi-Sector Real-Time Fan-Out</div>
+                    <div class="card-title">Market summaries</div>
                     <p class="card-desc">Market summaries depend on the configured sources and available data.</p>
                 </div>
                 <div class="feature-card">
@@ -524,7 +524,7 @@
 
             <h3>How It Works</h3>
             <ol>
-                <li><strong>Sandboxed Navigation:</strong> The Playwright container loads the requested URL in an ephemeral Chromium profile with memory and CPU boundaries.</li>
+                <li><strong>Browser navigation:</strong> Playwright loads the requested page in Chromium. Persistent sessions can reuse a browser context. Verify renderer containment separately.</li>
                 <li><strong>Network &amp; DOM Interception:</strong> Outgoing fetch and XHR calls, form structures, and JSON payloads are inspected and recorded.</li>
                 <li><strong>Schema Induction:</strong> The Specification Engine maps inferred primitives, nested objects, and arrays into standard JSON Schema draft 2020-12 representations.</li>
                 <li><strong>Format Synthesis:</strong> The raw schema is compiled into an OpenAPI 3.1 JSON document and an idiomatic TypeScript <code>.d.ts</code> contract interface.</li>

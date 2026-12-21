@@ -329,8 +329,8 @@
 
     <div class="container">
         <div class="hero-section">
-            <h1 class="hero-title">Verified Execution Walkthroughs</h1>
-            <p class="hero-subtitle">See how SarembokVE accomplishes complex autonomous goals with zero human intervention: from reverse-engineering live APIs to orchestrating decentralized GPU meshes.</p>
+            <h1 class="hero-title">Execution Walkthroughs</h1>
+            <p class="hero-subtitle">Run a live API check below. The four walkthroughs use example data. Their timings, worker names and outputs are illustrative.</p>
         </div>
 
         <!-- LIVE INTERACTIVE VERIFICATION SANDBOX -->
@@ -338,7 +338,7 @@
             <div class="project-header" style="background: rgba(56, 189, 248, 0.05);">
                 <div>
                     <span class="project-tag" style="background: rgba(16, 185, 129, 0.2); color: var(--green);">● LIVE RUNTIME SANDBOX</span>
-                    <h2 class="project-title">Test Live Autonomous Verification On Any Target</h2>
+                    <h2 class="project-title">Check an authorized public endpoint</h2>
                 </div>
                 <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">
                     Powered by Playwright Chromium Engine
@@ -346,7 +346,7 @@
             </div>
             <div style="padding: 24px 28px;">
                 <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 14px;">
-                    Enter any public API or web application endpoint below. SarembokVE will deploy a sandboxed headless Chromium browser, analyze HTTP traffic &amp; DOM structures, and synthesize verified OpenAPI &amp; TypeScript contracts in real time.
+                    Enter a public target you are authorized to inspect. Review the returned operations and cache status. An observation can miss paths that require credentials or additional interaction.
                 </p>
                 <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
                     <input type="url" id="live-target-input" value="https://httpbin.org" placeholder="https://..." style="flex: 1; min-width: 280px; background: #05070d; border: 1px solid var(--border-default); border-radius: var(--radius-sm); color: #fff; font-family: var(--font-mono); font-size: 14px; padding: 10px 14px; outline: none;">
@@ -379,7 +379,7 @@
                     <span class="project-tag">GOAL 01 · SYSTEM VERIFICATION</span>
                     <h2 class="project-title">Autonomous Web Reverse-Engineering &amp; Contract Synthesis</h2>
                 </div>
-                <button class="btn-action btn-run" onclick="replayProject1()">▶ Replay Live Execution</button>
+                <button class="btn-action btn-run" onclick="replayProject1()">▶ Replay Example</button>
             </div>
             <div class="project-body">
                 <div class="project-narrative">
@@ -439,7 +439,7 @@
                     <span class="project-tag">GOAL 02 · SOVEREIGN COMPUTE</span>
                     <h2 class="project-title">Decentralized GPU Mesh Worker on Google Colab</h2>
                 </div>
-                <button class="btn-action btn-run" onclick="replayProject2()">▶ Replay Live Execution</button>
+                <button class="btn-action btn-run" onclick="replayProject2()">▶ Replay Example</button>
             </div>
             <div class="project-body">
                 <div class="project-narrative">
@@ -472,13 +472,13 @@
                 </div>
                 <div class="trace-screen">
                     <div class="trace-bar">
-                        <span>MESH HUB: wss://sarembok.com/worker/ws</span>
+                        <span>MESH HUB: wss://sarembok.com/ws</span>
                         <span>WORKER: T4 GPU (16GB VRAM)</span>
                     </div>
                     <div class="trace-content" id="trace-p2">
 [00:00.005] <span class="log-accent">COLAB</span> Probing host hardware via nvidia-smi...
 [00:00.120] <span class="log-green">HW</span> Detected: Tesla T4 (15.8 GB VRAM, Driver 535.104)
-[00:00.320] <span class="log-accent">WSS</span> Connecting to master cluster: wss://sarembok.com/worker/ws
+[00:00.320] <span class="log-accent">WSS</span> Connecting to master cluster: wss://sarembok.com/ws
 [00:00.740] <span class="log-green">AUTH</span> Handshake approved! Worker node ID: wrk-7e82a10
 [00:00.910] <span class="log-accent">MESH</span> Registered models: ["muse-glimmer-30b", "qwen-2.5-coder-32b"]
 [00:01.300] <span class="log-amber">DISPATCH</span> Routing high-entropy system query to worker wrk-7e82a10...
@@ -495,7 +495,7 @@
                     <span class="project-tag">GOAL 03 · CI/CD PROTECTION</span>
                     <h2 class="project-title">Automated Pull Request Drift Detection Gate</h2>
                 </div>
-                <button class="btn-action btn-run" onclick="replayProject3()">▶ Replay Live Execution</button>
+                <button class="btn-action btn-run" onclick="replayProject3()">▶ Replay Example</button>
             </div>
             <div class="project-body">
                 <div class="project-narrative">
@@ -552,7 +552,7 @@
                     <span class="project-tag" style="background: rgba(168, 85, 247, 0.2); color: var(--purple);">GOAL 04 · CROSS-SECTOR TELEMETRY</span>
                     <h2 class="project-title">Multi-Sector Real-Time Parallel Fan-Out Engine</h2>
                 </div>
-                <button class="btn-action btn-run" onclick="replayProject4()">▶ Replay Live Execution</button>
+                <button class="btn-action btn-run" onclick="replayProject4()">▶ Replay Example</button>
             </div>
             <div class="project-body">
                 <div class="project-narrative">
@@ -682,7 +682,7 @@
             const el = document.getElementById('trace-p2');
             el.innerHTML = '<span class="log-accent">[REPLAYING] Connecting Colab T4 GPU worker...</span>';
             setTimeout(() => {
-                el.innerHTML = `[00:00.010] <span class="log-green">GPU</span> Tesla T4 detected (15.8 GB)\n[00:00.410] <span class="log-accent">HANDSHAKE</span> wss://sarembok.com/worker/ws verified\n[00:00.820] <span class="log-green">ACTIVE</span> Muse-Glimmer-30B ready for decentralized sovereign compute.\n[00:01.200] <span class="log-green">SAVINGS</span> Cloud API budget saved: 100%`;
+                el.innerHTML = `[00:00.010] <span class="log-green">GPU</span> Example Tesla T4 detected (15.8 GB)\n[00:00.410] <span class="log-accent">HANDSHAKE</span> wss://sarembok.com/ws verified\n[00:00.820] <span class="log-green">ACTIVE</span> Muse-Glimmer-30B ready for decentralized sovereign compute.\n[00:01.200] <span class="log-green">SAVINGS</span> Cloud API budget saved: 100%`;
             }, 800);
         }
 

@@ -1,35 +1,41 @@
-# Sarembok VE Operations & Maintenance Guide
+# Operations and recovery
 
-## Database Management & Backup
+Start with the [runtime checks](RUNTIME_OPERATIONS.md). Record the revision, current image IDs, active Compose project, mounts and pending tasks. Keep configuration and credentials private.
 
-The SQLite database file is located at `/data/sarembok_cloud.db` inside the container (backed by Docker volume `sarembok-data`).
+## Back up an existing database
 
-### Creating a Hot Backup
-Because SQLite is configured in WAL mode (`PRAGMA journal_mode=WAL`), backups can be created safely while the runtime is running:
+An authorized operator can use the Python SQLite API in the runtime container. Confirm the actual path first. This example reads an existing database in read-only mode and writes a new private backup. Run it on the Docker host with available space in the mounted data directory. Repeat with the verified receipt database path if receipts use separate storage.
 
 ```bash
-docker exec sarembok-runtime sqlite3 /data/sarembok_cloud.db ".backup /data/backup_sarembok.db"
+docker exec -i sarembok-runtime python3 - <<'PYTHON'
+import os, sqlite3, tempfile
+from pathlib import Path
+from contextlib import closing
+
+src = Path(os.environ.get("SAREMBOK_DB_PATH", "/data/sarembok_cloud.db")).resolve(strict=True)
+fd, name = tempfile.mkstemp(prefix="verified-copy-", suffix=".sqlite", dir=src.parent)
+os.close(fd)
+try:
+    with closing(sqlite3.connect(src.as_uri() + "?mode=ro", uri=True)) as db:
+        with closing(sqlite3.connect(name)) as dest:
+            db.backup(dest)
+    with closing(sqlite3.connect(Path(name).as_uri() + "?mode=ro", uri=True)) as check:
+        if check.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+            raise RuntimeError("Backup integrity check failed")
+    print("Verified database copy", name)
+except BaseException:
+    Path(name).unlink(missing_ok=True)
+    raise
+PYTHON
 ```
 
-### Restoring Database Backup
-To restore from backup:
-```bash
-docker compose -f Deployment/cloud/compose.yaml -f Deployment/cloud/compose.production.yaml stop sarembok-runtime
-docker run --rm -v sarembok-data:/data alpine cp /data/backup_sarembok.db /data/sarembok_cloud.db
-docker compose -f Deployment/cloud/compose.yaml -f Deployment/cloud/compose.production.yaml start sarembok-runtime
-```
+A local copy shares the host failure domain. Transfer verified copies to approved protected storage. Record checksums and the application version. Backups of separate databases can represent different times. Quiesce all relevant writers for a coordinated recovery point.
 
----
+## Restore drill
 
-## Log Inspection & Diagnostics
+1. Restore copies to a new, empty volume in an isolated environment. Keep the original database and its WAL and shared-memory files together and untouched.
+2. Use the matching application image with outbound integrations and live workers disconnected. Run an integrity check and compare known task IDs, receipts and record counts with the recovery manifest.
+3. Exercise reads and a disposable write, restart the isolated service, then verify persistence. Record elapsed time and any missing changes.
+4. Before any production switch, stop writes, reconcile pending work and external effects, and preserve the old volume for rollback. Use the actual Compose volume mapping. Never copy a database over an active database or mix it with another snapshot's WAL.
 
-### View Live Container Logs
-```bash
-docker logs -f --tail=100 sarembok-runtime
-docker logs -f --tail=100 sarembok-edge
-```
-
-### Inspect Container Health
-```bash
-docker inspect --format='{{json .State.Health}}' sarembok-runtime
-```
+A successful drill demonstrates recovery only for the tested backup and environment. Regional failover requires separate evidence.

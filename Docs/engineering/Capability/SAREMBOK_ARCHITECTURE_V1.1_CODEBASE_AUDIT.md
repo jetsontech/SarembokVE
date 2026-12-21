@@ -1,3 +1,5 @@
+> **Historical evidence.** Results, addresses and release decisions below belong to the recorded test period. For the deployed build, enter `/qualification` in [Frontier](https://sarembok.com/?chat=1). The current hosted WebSocket path is `/ws`.
+
 # SAREMBOK VE — ARCHITECTURE v1.1 CODEBASE AUDIT
 ## Architecture-to-Code Baseline
 **Date:** 2026-08-18

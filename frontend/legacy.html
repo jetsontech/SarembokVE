@@ -8678,15 +8678,15 @@ html body.mode-simple #view-dialogue{background:#030508!important}
             <div style="background:linear-gradient(135deg, rgba(8,16,32,0.92), rgba(4,8,18,0.95)); border:1px solid rgba(0,240,255,0.3); border-radius:14px; padding:20px 24px; margin-bottom:20px; box-shadow:0 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,240,255,0.05); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
                 <div>
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-                        <span class="cyber-card-badge cyan" style="font-size:11px; padding:3px 10px; letter-spacing:1.5px;">SOVEREIGN PROTOCOL · DIRECTIVE-01</span>
+                        <span class="cyber-card-badge cyan" style="font-size:11px; padding:3px 10px; letter-spacing:1.5px;">SIMULATION · EXAMPLE DATA</span>
                         <span class="cyber-card-badge amber" style="font-size:11px; padding:3px 10px; letter-spacing:1.5px;">V3.8-FLASH-MEDIUM</span>
                     </div>
                     <h1 style="font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--text-main); letter-spacing:1px; margin:0 0 4px 0; display:flex; align-items:center; gap:10px;">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        ANTIGRAVITY GEMINI FABRIC KERNEL
+                        Multi-agent workflow simulator
                     </h1>
                     <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-secondary);">
-                        Workflow orchestration · SQLite storage · Entropy diagnostics
+                        Sample workers, transactions and recovery events. Use /qualification for build evidence.
                     </div>
                 </div>
 
@@ -14980,7 +14980,7 @@ html body.mode-simple #view-dialogue{background:#030508!important}
             const entropyCard = document.getElementById("fabric-entropy-card");
 
             const isLoop = fabricState.entropyScore >= 0.88;
-            const entText = `${fabricState.entropyScore.toFixed(2)} [${isLoop ? "CRITICAL LOOP >= 0.88" : "STABLE < 0.88"}]`;
+            const entText = `${fabricState.entropyScore.toFixed(2)} [${isLoop ? "DEMO ALERT >= 0.88" : "STABLE < 0.88"}]`;
             const entColor = isLoop ? "var(--danger)" : "var(--emerald)";
 
             if (entropyVal) {
@@ -15078,7 +15078,7 @@ html body.mode-simple #view-dialogue{background:#030508!important}
             inspectFabricTx(newTx.stepId);
 
             addTerminalLine(`[wal] step_${stepNum.toString().padStart(3,"0")} committed :: tokens=+${stepTokens} :: hmac=${randomHmac}`, "amber");
-            showToast(`STEP ${newTx.stepId} COMMITTED TO SQLITE-WAL`);
+            showToast(`SIMULATED STEP ${newTx.stepId}`);
         }
 
         function simulateFabricLoop() {
@@ -15089,7 +15089,7 @@ html body.mode-simple #view-dialogue{background:#030508!important}
             const bAudit = document.getElementById("node-badge-auditor");
             const logAudit = document.getElementById("node-log-auditor");
             if (bAudit) { bAudit.textContent = "HALTED"; bAudit.className = "cyber-card-badge danger"; }
-            if (logAudit) logAudit.textContent = "AUDITOR INTERCEPT: Shannon Entropy 0.94 >= 0.88! Recursive loop halted.";
+            if (logAudit) logAudit.textContent = "Simulation · A sample loop triggered the demo halt.";
 
             // Record rolled-back step
             const stepNum = fabricState.transactions.length + 1;
@@ -15117,8 +15117,8 @@ html body.mode-simple #view-dialogue{background:#030508!important}
             renderFabricTxTable();
             inspectFabricTx(loopTx.stepId);
 
-            addTerminalLine("[auditor] CRITICAL INTERCEPT: Shannon entropy 0.94 >= 0.88 threshold! Execution halted to save budget.", "danger");
-            showToast("⚠️ RECURSIVE LOOP INTERCEPTED & HALTED (>0.88)");
+            addTerminalLine("[simulation] Example halt at 0.94. No runtime recovery verified.", "danger");
+            showToast("⚠️ SIMULATED LOOP HALT");
         }
 
         function simulateHardCapHalt() {
@@ -15147,6 +15147,7 @@ html body.mode-simple #view-dialogue{background:#030508!important}
             if (!inspector) return;
 
             const stateSnapshot = {
+                evidence_scope: "simulation",
                 session_id: fabricState.sessionId,
                 kernel_status: fabricState.globalStatus,
                 token_burned: fabricState.tokenBurned,
@@ -15166,8 +15167,8 @@ html body.mode-simple #view-dialogue{background:#030508!important}
             };
 
             inspector.textContent = JSON.stringify(stateSnapshot, null, 2);
-            showToast("STATE RECONSTITUTED FROM SQLITE-WAL");
-            addTerminalLine("[wal] state tree reconstituted from SQLite-WAL log.", "emerald");
+            showToast("DEMO SNAPSHOT FROM THIS TAB");
+            addTerminalLine("[simulation] Displaying local example state.", "emerald");
         }
 
         function inspectFabricTx(stepId) {
@@ -15467,7 +15468,7 @@ html body.mode-simple #view-dialogue{background:#030508!important}
             setWsAgentState('WORKER', 'FROZEN');
             const entropyEl = document.getElementById('ws-sidebar-entropy');
             if (entropyEl) {
-                entropyEl.textContent = '0.94 [CRITICAL LOOP]';
+                entropyEl.textContent = '0.94 [DEMO ALERT]';
                 entropyEl.style.color = 'var(--danger)';
             }
             const wal = document.getElementById('ws-wal-log');
@@ -15477,7 +15478,7 @@ html body.mode-simple #view-dialogue{background:#030508!important}
                 row.style.padding = '4px 0';
                 row.innerHTML = `
                     <span style="color:var(--danger); font-weight:700;">[ANOMALY_HALT]</span>
-                    <span style="color:#fca5a5;">Entropy > 0.88 Threshold Exceeded</span>
+                    <span style="color:#fca5a5;">Simulation threshold exceeded</span>
                 `;
                 wal.appendChild(row);
                 wal.scrollTop = wal.scrollHeight;
@@ -15804,8 +15805,8 @@ html body.mode-simple #view-dialogue{background:#030508!important}
                     }
                     if (out) {
                         out.innerHTML = `
-                            <div style="color:#10b981; margin-bottom:4px;">✅ Micro-step committed to SQLite-WAL transaction ledger.</div>
-                            <div style="color:var(--text-muted); font-size:10px;">Validation: HMAC_SHA256_VERIFIED · Status: RESOLVED · Safe Loop Entropy &lt; 0.88</div>
+                            <div style="color:#10b981; margin-bottom:4px;">Task details</div>
+                            <div style="color:var(--text-muted); font-size:10px;">Check the task result and receipt to verify completion.</div>
                         `;
                     }
                     scrollDialogue();
@@ -16103,17 +16104,18 @@ html body.mode-simple #view-dialogue{background:#030508!important}
         async function exportWalLedgerJson() {
             try {
                 const res = await fetch("/api/background-tasks");
+                if (!res.ok) throw new Error("Task export unavailable");
                 const data = await res.json();
                 const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = `sarembok_wal_ledger_${Date.now()}.json`;
+                a.download = `sarembok_background_tasks_${Date.now()}.json`;
                 a.click();
                 URL.revokeObjectURL(url);
-                showToast("EXPORTED WAL LEDGER (.JSON)");
+                showToast("TASK EXPORT REQUESTED");
             } catch (err) {
-                showToast("Failed to export WAL ledger.");
+                showToast("Failed to export tasks.");
             }
         }
 
@@ -17115,11 +17117,11 @@ html body.mode-simple #view-dialogue{background:#030508!important}
 
                 <div class="drawer-card">
                     <div class="drawer-card-header">
-                        <span style="font-weight:700; color:#fff;">EXPORT WAL TRANSACTION LEDGER (.JSON)</span>
-                        <span class="drawer-badge good">SQLITE-WAL</span>
+                        <span style="font-weight:700; color:#fff;">BACKGROUND TASKS (.JSON)</span>
+                        <span class="drawer-badge good">TASK DATA</span>
                     </div>
-                    <div style="font-size:10.5px; color:var(--text-secondary); line-height:1.4;">Download the raw SQLite multi-agent micro-step ledger containing task IDs, HMAC cryptographic hashes, and Shannon entropy scores.</div>
-                    <button class="browser-action-btn" onclick="exportWalLedgerJson()" style="padding:8px 14px; font-size:10.5px; border-color:var(--amber); color:var(--amber); margin-top:4px;">EXPORT WAL LEDGER (.JSON)</button>
+                    <div style="font-size:10.5px; color:var(--text-secondary); line-height:1.4;">Download the background task response as JSON. It may contain private task details.</div>
+                    <button class="browser-action-btn" onclick="exportWalLedgerJson()" style="padding:8px 14px; font-size:10.5px; border-color:var(--amber); color:var(--amber); margin-top:4px;">EXPORT TASKS (.JSON)</button>
                 </div>
 
                 <div class="drawer-card" style="border-style:dashed;">

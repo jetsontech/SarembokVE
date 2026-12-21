@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Unreal Engine 5.8 project integrates with Sarembok VE via 6 specialized C++ plugins located in `Plugins/`:
+The optional Enterprise Unreal sample places six plugins in `labs/unreal/Plugins/`. The public checkout provides builder templates in `Tools/Builder/Templates/`.
 
 - **`SarembokBridge`**: Handles WebSocket networking, message dispatching, execution tracing, and RPC commands.
 - **`SarembokAvatar`**: Manages MetaHuman ARKit morph target emotions and gestures.
@@ -13,7 +13,9 @@ The Unreal Engine 5.8 project integrates with Sarembok VE via 6 specialized C++ 
 
 ---
 
-## C++ Quick Start
+## Enterprise lab client example
+
+Use the lab header with the URL and token overload. The builder template exposes a parameterless Connect method. Supply an authorized credential at runtime and keep it out of source control.
 
 ```cpp
 #include "SarembokWebSocketClient.h"
@@ -22,8 +24,8 @@ The Unreal Engine 5.8 project integrates with Sarembok VE via 6 specialized C++ 
 FSarembokWebSocketClient Client;
 
 // Connect to Production Cloud Endpoint
-FString ProductionURL = TEXT("wss://sarembok.com");
-FString AuthToken = TEXT("YOUR_SAREMBOK_AUTH_TOKEN");
+FString ProductionURL = TEXT("wss://sarembok.com/ws");
+// AuthToken is supplied by the caller.
 
 Client.Connect(ProductionURL, AuthToken);
 ```
