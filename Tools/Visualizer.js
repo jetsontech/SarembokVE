@@ -80,8 +80,8 @@ export function generateDefaultVisualMatrix(options = {}) {
   </g>
 
   <!-- Header HUD -->
-  <text x="50" y="48" fill="#38bdf8" font-size="14" font-weight="700" letter-spacing="1.5">SAREMBOKVE // ARGON ENGINE 4.0 TELEMETRY</text>
-  <text x="850" y="48" fill="#64748b" font-size="11" text-anchor="end">DECODE HORIZON: 1M TOKENS</text>
+  <text x="50" y="48" fill="#38bdf8" font-size="14" font-weight="700" letter-spacing="1.5">SAREMBOKVE // ILLUSTRATIVE WORKFLOW</text>
+  <text x="850" y="48" fill="#64748b" font-size="11" text-anchor="end">EXAMPLE ONLY</text>
   <line x1="50" y1="62" x2="850" y2="62" stroke="url(#cyanLine)" stroke-width="1.5" />
 
   <!-- Node 1: Edge Chromium Worker -->
@@ -90,18 +90,18 @@ export function generateDefaultVisualMatrix(options = {}) {
     <circle cx="20" cy="24" r="5" fill="#38bdf8" />
     <text x="34" y="28" fill="#cbd5e1" font-size="12" font-weight="600">EDGE RUNTIME</text>
     <text x="20" y="58" fill="#64748b" font-size="11">ENGINE: Chromium Headless</text>
-    <text x="20" y="80" fill="#64748b" font-size="11">SANDBOX: 768MB / Cap-Drop</text>
-    <text x="20" y="102" fill="#34d399" font-size="11">STATE: ACTIVE SNIFFER</text>
+    <text x="20" y="80" fill="#64748b" font-size="11">LIMITS: CHECK DEPLOYMENT</text>
+    <text x="20" y="102" fill="#34d399" font-size="11">ROLE: PAGE OBSERVATION</text>
   </g>
 
   <!-- Node 2: Gemini 4 Argon Kernel -->
   <g transform="translate(340, 110)">
     <rect width="220" height="130" rx="6" fill="#0f172a" stroke="#6366f1" stroke-width="1.4" filter="url(#glow)" />
     <circle cx="20" cy="24" r="5" fill="#a855f7" />
-    <text x="34" y="28" fill="#e2e8f0" font-size="12" font-weight="600">GEMINI 4 ARGON</text>
-    <text x="20" y="58" fill="#94a3b8" font-size="11">MODEL: gemini-4-argon</text>
-    <text x="20" y="80" fill="#94a3b8" font-size="11">MODE: long-horizon-agentic</text>
-    <text x="20" y="102" fill="#a855f7" font-size="11">CONTEXT: 1,000,000 TOKENS</text>
+    <text x="34" y="28" fill="#e2e8f0" font-size="12" font-weight="600">PROVIDER ROUTING</text>
+    <text x="20" y="58" fill="#94a3b8" font-size="11">MODEL: CONFIGURABLE</text>
+    <text x="20" y="80" fill="#94a3b8" font-size="11">CHECK PROVIDER ACCESS</text>
+    <text x="20" y="102" fill="#a855f7" font-size="11">LIMITS VARY BY MODEL</text>
   </g>
 
   <!-- Node 3: SQLite WAL Storage Core -->
@@ -110,8 +110,8 @@ export function generateDefaultVisualMatrix(options = {}) {
     <circle cx="20" cy="24" r="5" fill="#f59e0b" />
     <text x="34" y="28" fill="#cbd5e1" font-size="12" font-weight="600">WAL MEMORY LAYER</text>
     <text x="20" y="58" fill="#64748b" font-size="11">JOURNAL: SQLite-WAL Mode</text>
-    <text x="20" y="80" fill="#64748b" font-size="11">AUDIT LOG: audit_logs</text>
-    <text x="20" y="102" fill="#38bdf8" font-size="11">SYNC: ZERO LOCKING</text>
+    <text x="20" y="80" fill="#64748b" font-size="11">CHECK RETENTION POLICY</text>
+    <text x="20" y="102" fill="#38bdf8" font-size="11">ONE WRITER AT A TIME</text>
   </g>
 
   <!-- Connector Lines -->
@@ -128,10 +128,10 @@ export function generateDefaultVisualMatrix(options = {}) {
     <text x="62" y="50" fill="${statusColor}" font-size="12" font-weight="700">${statusText}</text>
 
     <!-- Telemetry Details -->
-    <text x="320" y="42" fill="#64748b" font-size="11">SHANNON ENTROPY INDEX</text>
-    <text x="320" y="62" fill="#a855f7" font-size="18" font-weight="700">${entropy} <tspan fill="#64748b" font-size="11">(SAFETY LIMIT: 0.88)</tspan></text>
+    <text x="320" y="42" fill="#64748b" font-size="11">ILLUSTRATIVE SCORE</text>
+    <text x="320" y="62" fill="#a855f7" font-size="18" font-weight="700">${entropy} <tspan fill="#64748b" font-size="11">(SAMPLE VALUE)</tspan></text>
 
-    <text x="610" y="42" fill="#64748b" font-size="11">LAST EVALUATION TIMESTAMP</text>
+    <text x="610" y="42" fill="#64748b" font-size="11">REPORT TIMESTAMP</text>
     <text x="610" y="60" fill="#cbd5e1" font-size="11">${timestamp}</text>
 
     <!-- Waveform / Telemetry Graph simulation -->
@@ -169,7 +169,7 @@ export function generateHaltTraceVector(haltEvent = {}) {
   <rect width="900" height="520" fill="url(#haltGrad)" rx="8" stroke="#f43f5e" stroke-width="1.5" />
 
   <!-- Header HUD -->
-  <text x="50" y="48" fill="#f43f5e" font-size="14" font-weight="700" letter-spacing="1.5">SAREMBOKVE // SHANNON ENTROPY DEFENSE HALT VECTOR</text>
+  <text x="50" y="48" fill="#f43f5e" font-size="14" font-weight="700" letter-spacing="1.5">SAREMBOKVE // HALT REPORT</text>
   <text x="850" y="48" fill="#fca5a5" font-size="11" text-anchor="end">ACTION: ${action.toUpperCase()}</text>
   <line x1="50" y1="62" x2="850" y2="62" stroke="#f43f5e" stroke-width="1.5" opacity="0.8" />
 
@@ -177,21 +177,21 @@ export function generateHaltTraceVector(haltEvent = {}) {
   <g transform="translate(60, 90)">
     <rect width="780" height="150" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2" filter="url(#haltGlow)" />
     <circle cx="30" cy="35" r="8" fill="#f43f5e" />
-    <text x="50" y="40" fill="#f87171" font-size="14" font-weight="700">LOOP ABORT TRIGGERED (ENTROPY DEGRADATION)</text>
+    <text x="50" y="40" fill="#f87171" font-size="14" font-weight="700">REPORTED HALT</text>
     <text x="30" y="75" fill="#94a3b8" font-size="12">AGENT ROLE: <tspan fill="#f1f5f9">${role}</tspan></text>
-    <text x="30" y="100" fill="#94a3b8" font-size="12">MEASURED ENTROPY: <tspan fill="#f43f5e" font-weight="700">${entropy}</tspan> (Threshold: H(X) &gt;= 0.88)</text>
+    <text x="30" y="100" fill="#94a3b8" font-size="12">REPORTED VALUE: <tspan fill="#f43f5e" font-weight="700">${entropy}</tspan></text>
     <text x="30" y="125" fill="#94a3b8" font-size="12">REASON: <tspan fill="#e2e8f0">${message}</tspan></text>
   </g>
 
   <!-- State Rollback Node Map -->
   <g transform="translate(60, 270)">
     <rect width="780" height="200" rx="6" fill="#0a101d" stroke="#334155" stroke-width="1" />
-    <text x="25" y="35" fill="#38bdf8" font-size="12" font-weight="600">ROLLBACK EXECUTION GRAPH</text>
+    <text x="25" y="35" fill="#38bdf8" font-size="12" font-weight="600">ILLUSTRATIVE RECOVERY STEPS</text>
     <text x="755" y="35" fill="#64748b" font-size="11" text-anchor="end">${timestamp}</text>
 
     <!-- Checkpoint States -->
     <rect x="50" y="65" width="180" height="70" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
-    <text x="65" y="95" fill="#34d399" font-size="11" font-weight="700">CHECKPOINT [VERIFIED]</text>
+    <text x="65" y="95" fill="#34d399" font-size="11" font-weight="700">CHECKPOINT TO VERIFY</text>
     <text x="65" y="115" fill="#a7f3d0" font-size="10">Target: Last Stable Ledger</text>
 
     <line x1="230" y1="100" x2="310" y2="100" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,4" />
@@ -199,16 +199,16 @@ export function generateHaltTraceVector(haltEvent = {}) {
 
     <rect x="310" y="65" width="180" height="70" rx="4" fill="#450a0a" stroke="#f43f5e" stroke-width="1.5" />
     <text x="325" y="95" fill="#f87171" font-size="11" font-weight="700">DEGRADED NODE</text>
-    <text x="325" y="115" fill="#fca5a5" font-size="10">Shannon Entropy &lt;= 0.12</text>
+    <text x="325" y="115" fill="#fca5a5" font-size="10">Inspect triggering signal</text>
 
     <line x1="490" y1="100" x2="570" y2="100" stroke="#475569" stroke-width="2" />
 
     <rect x="570" y="65" width="180" height="70" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1" />
     <text x="585" y="95" fill="#94a3b8" font-size="11" font-weight="600">NEW STRATEGY FORK</text>
-    <text x="585" y="115" fill="#64748b" font-size="10">Auditor State Re-seeded</text>
+    <text x="585" y="115" fill="#64748b" font-size="10">Verify resulting state</text>
 
     <!-- Bottom Message -->
-    <text x="25" y="175" fill="#94a3b8" font-size="11">Automated State Recovery Action: <tspan fill="#38bdf8">${action}</tspan> executed with zero SQLite-WAL database corruption.</text>
+    <text x="25" y="175" fill="#94a3b8" font-size="11">Recovery action to verify: <tspan fill="#38bdf8">${action}</tspan> · Check state and side effects separately.</text>
   </g>
 </svg>`;
 }

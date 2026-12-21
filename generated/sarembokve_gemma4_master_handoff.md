@@ -1,3 +1,5 @@
+> **Historical design notes.** These examples and performance targets do not describe current deployment guarantees. For current component behavior see [architecture](../Docs/Architecture.md) and [security controls](../Docs/SECURITY.md).
+
 # ARCHITECTURAL MASTER HANDOFF: SAREMBOKVE GEMMA-4 RUNTIME KERNEL
 ## CONTEXT: SOVEREIGN PROTOCOL · EDGE & CLOUD COGNITIVE ORCHESTRATION
 ## DEPLOYMENT TARGET: `c:/SarembokVE/` · OVH CLOUD PRODUCTION (`15.204.173.205`)

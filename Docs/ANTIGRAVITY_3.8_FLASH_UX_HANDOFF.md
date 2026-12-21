@@ -1,3 +1,5 @@
+> **Historical design notes.** These examples and performance targets do not describe current deployment guarantees. For current component behavior see [architecture](../Docs/Architecture.md) and [security controls](../Docs/SECURITY.md).
+
 # ARCHITECTURAL & UX HANDOFF: ANTIGRAVITY GEMINI FABRIC (V3.8-FLASH-MEDIUM)
 ## CONTEXT: SOVEREIGN PROTOCOL [DIRECTIVE-01] · EDGE-NATIVE RUNTIME KERNEL
 ## DEPLOYMENT ROOT: `c:/SarembokVE/fabric/` & `c:/SarembokVE/frontend/`
