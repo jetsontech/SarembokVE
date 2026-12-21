@@ -1,0 +1,52 @@
+"""Run from the checkout root with python3 Tools/check_docs.py."""
+from pathlib import Path
+import json
+import re
+import sys
+
+def check(root):
+    errors = []
+    def require(ok, message):
+        if not ok:
+            errors.append(message)
+    def read(name):
+        return (root / name).read_text(encoding="utf-8")
+    docs = ["ABOUT.md", "Docs/API.md", "Docs/Architecture.md", "Docs/SECURITY.md",
+            "Docs/WEBSOCKET.md", "Docs/SOLUTIONS_AND_USE_CASES.md"]
+    for name in docs:
+        body = read(name)
+        for match in re.finditer(r'(?i)zero-dependency edge|zero-locking|Entropy\.Evaluate|rollback on loop|0\.88.{0,80}rollback|under 250ms|tamper-proof|stored immutably', body):
+            errors.append(f"{name}: review unsupported claim {match[0]}")
+        for url in re.findall(r'\]\(([^)]+)\)', body):
+            target = url.split('#')[0]
+            if target and ':' not in target and not target.startswith('/'):
+                require((root / name).parent.joinpath(target).exists(), f"{name}: missing {target}")
+        for block in re.findall(r'```json\n(.*?)\n```', body, re.S):
+            json.loads(block)
+    for name in [docs[2], docs[5]]:
+        diagrams = re.findall(r'```mermaid\n(.*?)\n```', read(name), re.S)
+        require(bool(diagrams), f"{name}: missing architecture or workflow diagram")
+        for graph in diagrams:
+            require(graph.startswith("flowchart ") and "-->" in graph, f"{name}: check flowchart")
+    require("wss://sarembok.com/ws" in read(docs[4]), "Check the hosted WebSocket path")
+    require("GetEntropyMetrics" in read(docs[1]), "Missing hosted metrics method")
+    require("Business Source License 1.1" in read("ABOUT.md") and
+            read("LICENSE").startswith("Business Source License 1.1"), "Check license summary")
+    for name in ["frontend/about.html", "frontend/docs.html"]:
+        body = read(name)
+        require("enterprise software platform" in body.lower() and "software project" not in body.lower(), name)
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', read("frontend/about.html"), re.S):
+        json.loads(block)
+    server = root / "Deployment/cloud/server.py"
+    if server.exists():
+        source = server.read_text(encoding="utf-8")
+        for method in re.findall(r'`([A-Z]\w+)`', read(docs[1])):
+            require(f'"{method}"' in source, f"Review hosted method {method}")
+        require('current_entropy >= 0.88' in source, "Review hosted alert threshold")
+    return errors
+
+if __name__ == "__main__":
+    problems = check(Path.cwd())
+    if problems:
+        sys.exit("\n".join(problems))
+    print("Selected documentation consistency checks passed")

@@ -1,41 +1,10 @@
-# Sarembok VE WebSocket Protocol Specification
+# Hosted WebSocket connection
 
-## Overview
+Frontier uses `wss://sarembok.com/ws`. In the hosted layout, the edge proxy accepts TLS on port 443 and forwards the upgrade to the runtime on internal port 9000.
 
-The primary real-time transport for Sarembok VE is WebSocket over TLS (`wss://sarembok.com`).
+1. Obtain an authorized session through the configured session flow.
+2. Connect to the WebSocket route and send the [Health example](API.md).
+3. Match the response ID and check for an error before interpreting the result.
+4. If the socket closes unexpectedly, reconcile outstanding task IDs before resubmitting work.
 
-The WebSocket server runs inside the `sarembok-runtime` container on port `9000` (proxied by Caddy on port `443`).
-
----
-
-## Connection Lifecyle
-
-1. **Client Handshake**: Client initiates WSS connection (`wss://sarembok.com/`).
-2. **Upgrade & Proxy**: Caddy proxies the connection to `sarembok-runtime:9000`.
-3. **RPC Authenticated Health Check**: Client sends `Health` RPC containing `authToken`.
-4. **Bidirectional Messaging**: Client and server exchange `sarembok.v1` envelopes and JSON-RPC method calls.
-5. **Heartbeat / Ping**: Server maintains a 20-second ping interval and 20-second ping timeout.
-6. **Graceful Close**: On disconnect or shutdown, connection closes cleanly (Close code `1000` or `1013 server_busy`).
-
----
-
-## Canonical Envelope Schema (`sarembok.v1`)
-
-```json
-{
-  "protocol": "sarembok.v1",
-  "id": "cmd-000001",
-  "timestamp": "2026-08-12T14:50:00Z",
-  "command": "Speak",
-  "target": "Avatar",
-  "payload": {
-    "text": "Greetings from Sarembok VE",
-    "emotion": "Joyful"
-  },
-  "context": {
-    "agent": "SarembokReasoner",
-    "trace": "trace-000001",
-    "confidence": 0.95
-  }
-}
-```
+The server source sets the ping interval and timeout to 20 seconds each. Proxy settings and client behavior can also affect connection lifetime. A successful handshake does not verify inference, browser access or GPU availability.
