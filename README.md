@@ -1,6 +1,6 @@
 # SarembokVE (Sarembok)
 
-SarembokVE combines API contract analysis with an execution runtime. This public repository contains the CLI and developer tooling. Hosted Enterprise capabilities depend on the deployed revision.
+SarembokVE is an enterprise software platform for API contract verification and AI workflow orchestration. This public repository contains the CLI and developer tooling. Hosted Enterprise capabilities depend on the deployed revision.
 
 [Documentation](https://sarembok.com/docs) · [Runtime questions and receipts](Docs/RUNTIME_OPERATIONS.md) · [Service status](https://sarembok.com/status) · [Changelog](CHANGELOG.md)
 
