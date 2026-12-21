@@ -42,6 +42,12 @@ def check(root):
     for folder in ["frontend", "public"]:
         name = folder + "/generated/visuals/halt_trace_map.svg"
         require("Threshold: H(X) &gt;= 0.88" not in read(name), name)
+    for name in ["Tools/Visualizer.js", "public/generated/visuals/live_drift_map.svg",
+                 "frontend/generated/visuals/live_drift_map.svg"]:
+        body = read(name)
+        for phrase in ["SYNC: ZERO LOCKING", "CHECKPOINT [VERIFIED]", "Threshold: H(X) &gt;= 0.88",
+                       "executed with zero SQLite-WAL database corruption", "SAFETY LIMIT: 0.88"]:
+            require(phrase not in body, f"{name}: unsupported label {phrase}")
     server = root / "Deployment/cloud/server.py"
     if server.exists():
         source = server.read_text(encoding="utf-8")
