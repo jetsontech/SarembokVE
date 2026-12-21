@@ -1,11 +1,7 @@
-# SarembokVE Open-Core & Commercial Architecture
+# SarembokVE repository boundaries
 
-This public repository contains the **SarembokVE GitHub Marketplace Action, CLI tool, and core engine pipeline**.
+The public repository contains the CLI, Action definition, developer tools and static frontend. See the [license](LICENSE) for use and redistribution terms. The website and runtime have separate deployment steps.
 
-The public static website in `frontend/` remains in this repository and is deployed independently from the runtime containers.
+The Enterprise checkout contains the hosted runtime, worker clients, provider routing and qualification tools. Its OS simulator and Unreal lab are separate development environments. Their presence in source does not establish a deployed kernel or avatar service.
 
-### Proprietary Enterprise Modules (`SarembokVE-Enterprise`)
-To protect commercial intellectual property, the following production cloud and OS components are maintained separately:
-* **Sovereign Cloud Control Plane (`server.py` & `Deployment/cloud/`)** - Multi-region orchestration
-* **Multi-Model Cognitive Router & Backend (`backend/` & `AI/`)** - Hosted multi-LLM inference grid
-* **Sarembok OS & Digital-Human Embodiment (`sarembok-os/` & `labs/unreal/`)** - Real-time spatial engine
+Check [runtime operations](Docs/RUNTIME_OPERATIONS.md) for live diagnostics and [architecture](Docs/Architecture.md) for the request paths. Multi-region operation and regional recovery require deployment-specific evidence.

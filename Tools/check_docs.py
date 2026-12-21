@@ -48,6 +48,24 @@ def check(root):
         for phrase in ["SYNC: ZERO LOCKING", "CHECKPOINT [VERIFIED]", "Threshold: H(X) &gt;= 0.88",
                        "executed with zero SQLite-WAL database corruption", "SAFETY LIMIT: 0.88"]:
             require(phrase not in body, f"{name}: unsupported label {phrase}")
+    for name in ("frontend/legacy.html", "fabric/ui/index.html"):
+        body = read(name)
+        require("SIMULATION · EXAMPLE DATA" in body and "HMAC_SHA256_VERIFIED" not in body, name)
+        require("EXPORT WAL LEDGER" not in body and "sarembok_wal_ledger_" not in body, name)
+    for name in ("frontend", "public"):
+        for component in ("UnifiedCockpit", "AudioWaveVisualizer"):
+            body = read(f"{name}/components/{component}.html")
+            require("SIMULATION · SAMPLE" in body or "DEMO · SAMPLE" in body, component)
+    for name in ("SAREMBOK_PRODUCTION_COMPLETION_REPORT", "SAREMBOK_PRODUCTION_QUALIFICATION_REPORT"):
+        require(read(f"Docs/{name}.md").startswith("> **Historical evidence."), name)
+    require("Replay Live Execution" not in read("frontend/projects.html"), "Label sample replays")
+    require("wss://sarembok.com/ws" in read("Docs/UNREAL_INTEGRATION.md"), "Unreal route")
+    require("db.backup(dest)" in read("Docs/OPERATIONS.md"), "Review backup example")
+    privacy = read("frontend/privacy.html")
+    for phrase in ["Immediate Purge", "dedicated, ephemeral headless Chromium container",
+                   "destroyed in memory immediately"]:
+        require(phrase not in privacy, "Review browser retention wording")
+    require("Data Access and Deletion Requests" in privacy, "Missing data request route")
     server = root / "Deployment/cloud/server.py"
     if server.exists():
         source = server.read_text(encoding="utf-8")
