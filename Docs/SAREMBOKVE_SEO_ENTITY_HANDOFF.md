@@ -1,3 +1,5 @@
+> **Historical publishing brief.** Use the current [About page](https://sarembok.com/about) for platform identity and founder attribution.
+
 # SarembokVE & Sarembok — Technical SEO and Entity Handoff
 
 ## Objective

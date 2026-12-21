@@ -1,3 +1,5 @@
+> **Historical evidence.** Results, addresses and release decisions below belong to the recorded test period. For the deployed build, enter `/qualification` in [Frontier](https://sarembok.com/?chat=1). The current hosted WebSocket path is `/ws`.
+
 # Sarembok Cognitive Reliability Scorecard
 
 **Generated**: 2026-08-10T19:45:27Z  

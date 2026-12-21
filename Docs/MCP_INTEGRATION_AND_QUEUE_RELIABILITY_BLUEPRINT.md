@@ -1,3 +1,5 @@
+> **Design proposal.** Check configured tools and test worker recovery on the target revision before treating this design as operational.
+
 # Architectural Blueprint: MCP Integration & Queue Reliability Remediation
 **Sarembok VE AI-Native Computing Environment**  
 *Document Version: 1.0.0 · Classification: Frontier Systems Architecture*
