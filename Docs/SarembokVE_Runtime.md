@@ -1,3 +1,5 @@
+> **Optional Unreal integration.** Verify the selected Unreal checkout and plugin versions. The hosted service can run independently of a local renderer.
+
 # Sarembok_VE — Digital Human Runtime Documentation
 
 ## Overview
@@ -115,7 +117,7 @@ Corresponding command result response:
 
 ## Hardware-Adaptive Rendering Baseline
 
-The hardware configuration in `Config/DefaultEngine.ini` guarantees compatibility with **Intel Iris Xe integrated graphics**:
+The hardware configuration in `Config/DefaultEngine.ini` targets the following hardware for testing. Verify compatibility on the device before use with **Intel Iris Xe integrated graphics**:
 
 - Target Shader Format: `PCD3D_SM5`
 - Dynamic GI Method: 0 (Disabled / Baseline)

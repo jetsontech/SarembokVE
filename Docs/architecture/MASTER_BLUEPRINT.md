@@ -1,3 +1,5 @@
+> **Design goals.** Check the [implemented architecture](../Architecture.md) and release evidence before relying on a planned component.
+
 # SAREMBOK VE — MASTER TECHNOLOGY & ARCHITECTURE BLUEPRINT
 ## Version 1.0 — Foundational Specification
 **Status:** FOUNDATIONAL / APPROVED  

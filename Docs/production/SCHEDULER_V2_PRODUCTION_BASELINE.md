@@ -1,3 +1,5 @@
+> **Historical evidence.** Results, addresses and release decisions below belong to the recorded test period. For the deployed build, enter `/qualification` in [Frontier](https://sarembok.com/?chat=1). The current hosted WebSocket path is `/ws`.
+
 # Sarembok Scheduler V2 — Production Baseline
 
 **Baseline status:** FROZEN / PRODUCTION VALIDATED  

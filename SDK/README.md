@@ -1,3 +1,5 @@
+> **Local integration examples.** The sample Python client constructs a local socket URL. Frontier uses `wss://sarembok.com/ws` with session authentication. Verify transport and credentials before attempting a hosted connection.
+
 # Sarembok VE Production Edition — External Platform SDKs
 
 The official SDK libraries for interacting with **Sarembok VE Production Edition** via JSON-RPC 2.0 over WebSocket (`ws://127.0.0.1:9000`).

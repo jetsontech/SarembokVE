@@ -1,3 +1,5 @@
+> **Kokoro speech output path.** This diagram covers one synthesis route. Check the active voice configuration for Pocket TTS, browser fallback and two-way Gemini Live. The Compose files referenced here belong to the Enterprise checkout.
+
 # SarembokVE Neural Voice Architecture
 
 SarembokVE uses a private, self-hosted Kokoro TTS service for neural speech output.
