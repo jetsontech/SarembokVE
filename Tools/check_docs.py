@@ -61,6 +61,11 @@ def check(root):
     require("Replay Live Execution" not in read("frontend/projects.html"), "Label sample replays")
     require("wss://sarembok.com/ws" in read("Docs/UNREAL_INTEGRATION.md"), "Unreal route")
     require("db.backup(dest)" in read("Docs/OPERATIONS.md"), "Review backup example")
+    privacy = read("frontend/privacy.html")
+    for phrase in ["Immediate Purge", "dedicated, ephemeral headless Chromium container",
+                   "destroyed in memory immediately"]:
+        require(phrase not in privacy, "Review browser retention wording")
+    require("Data Access and Deletion Requests" in privacy, "Missing data request route")
     server = root / "Deployment/cloud/server.py"
     if server.exists():
         source = server.read_text(encoding="utf-8")
